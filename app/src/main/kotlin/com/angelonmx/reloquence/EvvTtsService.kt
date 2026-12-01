@@ -230,7 +230,10 @@ class EvvTtsService : TextToSpeechService() {
 	 * aviso no haya llegado.
 	 */
 	private fun readyEngine(language: Int, s: Settings?, reqRate: Int, reqPitch: Int): Ready? {
-		val target = ensureEngine(language) ?: return null
+		val target = ensureEngine(
+			language,
+			s?.sampleRateHz ?: Eci.DEFAULT_SAMPLE_RATE
+		) ?: return null
 		if (s == null) {
 			val plan = VoicePlan.plan(
 				voice = 0,
@@ -1066,7 +1069,10 @@ class EvvTtsService : TextToSpeechService() {
 	private fun liveEngines(): Int =
 		if (memoryTight || settings?.autoDetectLanguage != true) 1 else 2
 
-	private fun ensureEngine(language: Int): EvvEngine? {
+	private fun ensureEngine(
+		language: Int,
+		desiredSampleRateHz: Int = settings?.sampleRateHz ?: Eci.DEFAULT_SAMPLE_RATE
+	): EvvEngine? {
 		servedWarm = false
 		// 4.3: última puerta antes del motor. Pedirle una instancia de
 		// un idioma que este binario no trae no da error, da una
@@ -1080,20 +1086,41 @@ class EvvTtsService : TextToSpeechService() {
 		if (language == 0 || !EvvEngine.available.contains(language)) {
 			val fallback = EvvEngine.available.firstOrNull() ?: return null
 			Timber.e("0x%08x no está en este motor; se abre 0x%08x", language, fallback)
-			return ensureEngine(fallback)
+			return ensureEngine(fallback, desiredSampleRateHz)
 		}
-		engine?.takeIf { it.language == language }?.let { return it }
-		// El mapa lo tocan el hilo de síntesis (aquí) y el principal
-		// (onDestroy, onTrimMemory). Sin este candado, un onDestroy
-		// en mitad de una emisión vacía el mapa mientras se recorre
-		// y el servicio se cae con una ConcurrentModification, que es
-		// una de las formas de "se detuvo al abrir el correo".
+		var stale = ArrayList<EvvEngine>()
+		var cached: EvvEngine? = null
+		var made: EvvEngine? = null
 		synchronized(engines) {
-			engines[language]?.let {
-				engine = it
-				return it
+			val current = engines[language] ?: engine?.takeIf { it.language == language }
+			if (current != null) {
+				if (current.sampleRateHz == desiredSampleRateHz) {
+					engine = current
+					cached = current
+				} else {
+					if (engines[language] === current) engines.remove(language)
+					if (engine === current) engine = null
+					stale.add(current)
+				}
+			}
+			if (cached == null && warm != null && warmLanguage == language) {
+				val held = warm
+				warm = null
+				warmLanguage = 0
+				if (held != null && held.sampleRateHz == desiredSampleRateHz) {
+					made = held
+					servedWarm = true
+				} else {
+					held?.let { stale.add(it) }
+				}
 			}
 		}
+		for (one in stale.distinctBy { it.id }) {
+			dictionaryStates.forget(one)
+			if (loadedEngine === one) loadedEngine = null
+			one.close()
+		}
+		cached?.let { return it }
 		// 4.3: si la instancia calentada es del idioma pedido, se
 		// usa. Abrir el motor es lo caro que hay entre pedir una frase
 		// y oírla, y [prewarm] ya lo hizo mientras no había nada que
@@ -1108,19 +1135,8 @@ class EvvTtsService : TextToSpeechService() {
 		// recién abierto se guarda antes, [prewarm] descarta el suyo al
 		// verlo. Se paga una apertura de más, nunca un silencio. Se
 		// prefiere eso a retrasar lo que el usuario ya pidió decir.
-		val rate = settings?.sampleRateHz ?: Eci.DEFAULT_SAMPLE_RATE
-		var made: EvvEngine? = null
-		synchronized(engines) {
-			val held = warm
-			if (held != null && warmLanguage == language && engines[language] == null) {
-				warm = null
-				warmLanguage = 0
-				made = held
-				servedWarm = true
-			}
-		}
 		if (made == null) {
-			made = EvvEngine.open(language, rate)
+			made = EvvEngine.open(language, desiredSampleRateHz)
 			if (made == null) {
 				diag(
 					"engine", "event" to "open_failed",
@@ -1132,7 +1148,7 @@ class EvvTtsService : TextToSpeechService() {
 				"engine", "event" to "open",
 				"language" to (Eci.bcp47Of(language) ?: "?"),
 				"engine" to identity(made),
-				"rate" to rate.toString(),
+				"rate" to desiredSampleRateHz.toString(),
 				"warm" to servedWarm.toString()
 			)
 		} else {
@@ -1157,21 +1173,27 @@ class EvvTtsService : TextToSpeechService() {
 		// cada parada.
 		val s = settings
 		if (s != null) {
-			fresh.setSampleRate(s.sampleRateHz)
 			fresh.setAbbreviations(s.abbreviations)
 		}
 		val drop = ArrayList<EvvEngine>()
 		var use: EvvEngine
 		var adoptedWarm = false
 		synchronized(engines) {
-			val existing = engines[language]
+			var existing = engines[language]
+			if (existing != null && existing.sampleRateHz != desiredSampleRateHz) {
+				engines.remove(language)
+				drop.add(existing)
+				existing = null
+			}
 			val held = warm
-			if (existing != null) {
+			if (existing != null && existing.sampleRateHz == desiredSampleRateHz) {
 				// Otra vía abrió el mismo idioma mientras tanto. Gana
 				// la que ya estaba; [made] se cierra fuera.
 				drop.add(fresh)
 				use = existing
-			} else if (held != null && warmLanguage == language) {
+			} else if (held != null && warmLanguage == language &&
+				held.sampleRateHz == desiredSampleRateHz
+			) {
 				// 5.4: el calentado llegó justo mientras se abría
 				// este. Se queda el calentado (ya abierto, sin aplicar
 				// el plan de voz: eso lo hace la emisión), y el recién
@@ -1186,6 +1208,11 @@ class EvvTtsService : TextToSpeechService() {
 				adoptedWarm = true
 				servedWarm = true
 			} else {
+				if (held != null && warmLanguage == language) {
+					warm = null
+					warmLanguage = 0
+					drop.add(held)
+				}
 				engines[language] = fresh
 				use = fresh
 			}

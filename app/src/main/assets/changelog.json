@@ -3,6 +3,25 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.1.6",
+        "versionCode": 1106,
+        "date": "2026-12-01",
+        "notes": {
+          "es": [
+            "La lectura inteligente conserva los decimales, pronuncia sus cifras una por una y convierte fechas comunes a una forma natural.",
+            "Las duraciones HH:MM:SS se leen como horas, minutos y segundos transcurridos; 00:04:14 ya no se interpreta como una hora del reloj.",
+            "Cambiar la frecuencia ahora abre el motor con la tasa elegida, también hasta 48 kHz, conservando la voz de banda ancha y su mejora HD nativa.",
+            "Sidon ONNX no se activa en la síntesis en directo: el modelo disponible está diseñado para restauración por lotes y su variante cuantizada ocupa unos 286 MB y procesa en torno a 4 veces más lento que tiempo real en CPU."
+          ],
+          "en": [
+            "Smart reading preserves decimals, speaks their fractional digits individually, and renders common dates naturally.",
+            "HH:MM:SS durations are read as elapsed hours, minutes, and seconds; 00:04:14 is no longer treated as a clock time.",
+            "Changing the sample rate now opens the engine at the selected rate, including up to 48 kHz, while preserving the native wideband voice and HD enhancement.",
+            "Sidon ONNX is not enabled in live synthesis: the available model is designed for offline restoration, and its quantized variant is about 286 MB and runs at roughly 4x real time on CPU."
+          ]
+        }
+      },
+      {
         "versionName": "1.1.5",
         "versionCode": 1105,
         "date": "2026-11-19",
@@ -121,6 +140,25 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.1.6",
+        "versionCode": 1106,
+        "date": "2026-12-01",
+        "notes": {
+          "es": [
+            "La lectura inteligente conserva los decimales, pronuncia sus cifras una por una y convierte fechas comunes a una forma natural.",
+            "Las duraciones HH:MM:SS se leen como horas, minutos y segundos transcurridos; 00:04:14 ya no se interpreta como una hora del reloj.",
+            "Cambiar la frecuencia ahora abre el motor con la tasa elegida, también hasta 48 kHz, conservando la voz de banda ancha y su mejora HD nativa.",
+            "Sidon ONNX no se activa en la síntesis en directo: el modelo disponible está diseñado para restauración por lotes y su variante cuantizada ocupa unos 286 MB y procesa en torno a 4 veces más lento que tiempo real en CPU."
+          ],
+          "en": [
+            "Smart reading preserves decimals, speaks their fractional digits individually, and renders common dates naturally.",
+            "HH:MM:SS durations are read as elapsed hours, minutes, and seconds; 00:04:14 is no longer treated as a clock time.",
+            "Changing the sample rate now opens the engine at the selected rate, including up to 48 kHz, while preserving the native wideband voice and HD enhancement.",
+            "Sidon ONNX is not enabled in live synthesis: the available model is designed for offline restoration, and its quantized variant is about 286 MB and runs at roughly 4x real time on CPU."
+          ]
+        }
+      },
       {
         "versionName": "1.1.5",
         "versionCode": 1105,

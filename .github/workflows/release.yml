@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Etiqueta de la release (ej. v1.1.5)'
+        description: 'Etiqueta de la release (ej. v1.1.6)'
         required: true
-        default: 'v1.1.5'
+        default: 'v1.1.6'
 
 permissions:
   contents: write
@@ -120,9 +120,11 @@ jobs:
           tag_name: ${{ github.event.inputs.tag }}
           name: Reloquence ${{ github.event.inputs.tag }}
           body: |
-            Versión 1.1.5 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions (no en PC local).
+            Versión 1.1.6 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions (no en PC local).
 
-            Voces más nítidas en todos los idiomas y variantes: el realce de consonantes también funciona a 8.000 y 11.025 Hz, sin alterar los graves. Las pausas distinguen comas, separadores y finales de frase para una lectura más natural.
+            Lectura más inteligente de decimales, fechas y duraciones HH:MM:SS; los cambios de frecuencia se aplican al abrir un motor con la tasa elegida, incluida la salida de banda ancha hasta 48 kHz.
+
+            La mejora HD conserva la variante de banda ancha nativa. Sidon ONNX no se habilita en la síntesis en directo porque el modelo disponible es una restauración por lotes, no un procesador de voz en streaming.
 
             - Full: `com.angelonmx.reloquence`
             - Lite: `com.angelonmx.reloquence.lite`
