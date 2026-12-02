@@ -3,6 +3,23 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.1.8",
+        "versionCode": 1108,
+        "date": "2026-12-02",
+        "notes": {
+          "es": [
+            "Sidon se prepara y pasa una prueba de inferencia antes de activarse; el modelo permanece apagado si faltan recursos o falla el runtime.",
+            "La carga de Sidon ocurre fuera del callback de síntesis. Si falla durante una emisión, se conserva la voz original, se desactiva y no se reintenta en cada frase.",
+            "El runtime ONNX usa ejecución secuencial, un límite de dos hilos y arenas/patrones de memoria desactivados; los diagnósticos ahora registran el estado de Sidon sin guardar texto hablado."
+          ],
+          "en": [
+            "Sidon is prepared and passes an inference smoke test before activation; it stays off if resources are insufficient or the runtime fails.",
+            "Sidon loads outside the synthesis callback. If it fails during speech, the original voice is preserved, Sidon is disabled, and it is not retried on every phrase.",
+            "ONNX uses sequential execution, at most two threads, and disabled memory arenas/patterns; diagnostics now record Sidon state without storing spoken text."
+          ]
+        }
+      },
+      {
         "versionName": "1.1.7",
         "versionCode": 1107,
         "date": "2026-12-02",
@@ -157,6 +174,23 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.1.8",
+        "versionCode": 1108,
+        "date": "2026-12-02",
+        "notes": {
+          "es": [
+            "Sidon se prepara y pasa una prueba de inferencia antes de activarse; el modelo permanece apagado si faltan recursos o falla el runtime.",
+            "La carga de Sidon ocurre fuera del callback de síntesis. Si falla durante una emisión, se conserva la voz original, se desactiva y no se reintenta en cada frase.",
+            "El runtime ONNX usa ejecución secuencial, un límite de dos hilos y arenas/patrones de memoria desactivados; los diagnósticos registran el estado sin guardar texto hablado."
+          ],
+          "en": [
+            "Sidon is prepared and passes an inference smoke test before activation; it stays off if resources are insufficient or the runtime fails.",
+            "Sidon loads outside the synthesis callback. If it fails during speech, the original voice is preserved, Sidon is disabled, and it is not retried on every phrase.",
+            "ONNX uses sequential execution, at most two threads, and disabled memory arenas/patterns; diagnostics record state without storing spoken text."
+          ]
+        }
+      },
       {
         "versionName": "1.1.7",
         "versionCode": 1107,

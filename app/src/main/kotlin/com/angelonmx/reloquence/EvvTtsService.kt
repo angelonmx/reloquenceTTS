@@ -22,7 +22,7 @@ import java.util.Locale
 class EvvTtsService : TextToSpeechService() {
 
 	private var settings: Settings? = null
-	@Volatile private var sidonRestorer: SidonRestorer? = null
+	@Volatile private var sidonReleaseScheduled = false
 
 	@Volatile
 	private var engine: EvvEngine? = null
@@ -420,6 +420,27 @@ class EvvTtsService : TextToSpeechService() {
 		settings = Settings(this)
 		CldrData.install(this)
 		super.onCreate()
+		diag(
+			"sidon", "event" to "service_start",
+			"enabled" to (settings?.sidonEnhance == true).toString(),
+			"hd_enabled" to (settings?.hdEnhance == true).toString(),
+			"model_installed" to SidonModels.isInstalled(this).toString()
+		)
+		if (settings?.sidonEnhance == true && SidonModels.isInstalled(this)) {
+			Thread({
+				diag("sidon", "event" to "prepare_start")
+				try {
+					SidonRuntime.prepare(this)
+					diag("sidon", "event" to "ready")
+				} catch (failure: Throwable) {
+					Timber.e(failure, "falló la preparación inicial de Sidon; se conserva la síntesis normal")
+					settings?.sidonEnhance = false
+					diagError("sidon_prepare_failed", failure)
+					diag("sidon", "event" to "disabled_after_prepare_failure")
+					releaseSidonRestorer()
+				}
+			}, "sidon-prewarm").apply { isDaemon = true }.start()
+		}
 		foreground = TtsForeground(this)
 		TtsHealth.service(true)
 		// 1.1: la versión del motor se pide en segundo plano.
@@ -783,12 +804,6 @@ class EvvTtsService : TextToSpeechService() {
 		}
 		for (one in held) one.close()
 		engine = null
-		val restorer = synchronized(this) {
-			sidonRestorer.also { sidonRestorer = null }
-		}
-		if (restorer != null) {
-			Thread({ restorer.close() }, "sidon-close").apply { isDaemon = true }.start()
-		}
 		dictionaryStates.clear()
 		loadedEngine = null
 		diag(
@@ -2244,7 +2259,7 @@ class EvvTtsService : TextToSpeechService() {
 		if (bufferB.size < size) bufferB = ByteArray(size)
 		val restoreWithSidon = settings?.sidonEnhance == true && settings?.hdEnhance == true &&
 			SidonModels.isInstalled(this)
-		if (!restoreWithSidon) releaseSidonRestorer()
+		if (settings?.sidonEnhance != true) releaseSidonRestorer()
 		val bufferedAudio = if (restoreWithSidon) ByteArrayOutputStream() else null
 		var natural = false
 		try {
@@ -2324,6 +2339,23 @@ class EvvTtsService : TextToSpeechService() {
 				} catch (failure: Exception) {
 					Timber.e(failure, "falló la restauración Sidon; se conserva el audio original")
 					diagError("sidon_restore_failed", failure, "rate" to target.sampleRateHz.toString())
+					settings?.sidonEnhance = false
+					releaseSidonRestorer()
+					diag("sidon", "event" to "disabled_after_restore_failure")
+					input
+				} catch (failure: LinkageError) {
+					Timber.e(failure, "falló el runtime nativo Sidon; se conserva el audio original")
+					diagError("sidon_runtime_failed", failure, "rate" to target.sampleRateHz.toString())
+					settings?.sidonEnhance = false
+					releaseSidonRestorer()
+					diag("sidon", "event" to "disabled_after_runtime_failure")
+					input
+				} catch (failure: OutOfMemoryError) {
+					Timber.e(failure, "Sidon agotó la memoria; se conserva el audio original")
+					diagError("sidon_memory_failed", failure, "rate" to target.sampleRateHz.toString())
+					settings?.sidonEnhance = false
+					releaseSidonRestorer()
+					diag("sidon", "event" to "disabled_after_memory_failure")
 					input
 				} finally {
 					heartbeat.cancel(false)
@@ -2367,20 +2399,21 @@ class EvvTtsService : TextToSpeechService() {
 		}
 	}
 
-	private fun getSidonRestorer(): SidonRestorer? {
-		sidonRestorer?.let { return it }
-		if (!SidonModels.isInstalled(this)) return null
-		synchronized(this) {
-			sidonRestorer?.let { return it }
-			return SidonRestorer(SidonModels.files(this)).also { sidonRestorer = it }
-		}
-	}
+	private fun getSidonRestorer(): SidonRestorer? = SidonRuntime.ready()
 
 	private fun releaseSidonRestorer() {
-		val restorer = synchronized(this) {
-			sidonRestorer.also { sidonRestorer = null }
+		if (SidonRuntime.ready() == null || sidonReleaseScheduled) return
+		synchronized(this) {
+			if (SidonRuntime.ready() == null || sidonReleaseScheduled) return
+			sidonReleaseScheduled = true
+			Thread({
+				try {
+					SidonRuntime.release(this@EvvTtsService)
+				} finally {
+					sidonReleaseScheduled = false
+				}
+			}, "sidon-close").apply { isDaemon = true }.start()
 		}
-		restorer?.close()
 	}
 
 	private fun remember(pace: TtsPacer) {

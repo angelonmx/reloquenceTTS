@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -259,6 +260,8 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	var sidonModelAvailable by mutableStateOf(SidonModels.isInstalled(app))
 		private set
 	var sidonDownloadActive by mutableStateOf(false)
+		private set
+	var sidonPreparing by mutableStateOf(false)
 		private set
 	var sidonDownloadComplete by mutableStateOf(false)
 		private set
@@ -2111,20 +2114,25 @@ class SettingsModel(private val app: Application) : ViewModel() {
 
 	fun chooseSidonEnhance(on: Boolean) {
 		if (on && !sidonModelAvailable) return
+		if (on && SidonRuntime.ready() == null) return
 		sidonEnhance = on
 		settings.sidonEnhance = on
 		markVoiceManual()
+		if (!on) viewModelScope.launch(Dispatchers.IO) { SidonRuntime.release(app) }
+		diag("sidon", "event" to if (on) "enabled" else "disabled")
 	}
 
 	fun downloadSidonAndEnable() {
-		if (sidonDownloadActive || sidonModelAvailable) {
-			if (sidonModelAvailable) chooseSidonEnhance(true)
+		if (sidonDownloadActive) return
+		if (sidonModelAvailable) {
+			prepareSidonAndEnable()
 			return
 		}
 		sidonDownloadError = null
 		sidonDownloadComplete = false
 		sidonDownloadPercent = 0
 		sidonDownloadActive = true
+		sidonPreparing = false
 		sidonDownloadJob = viewModelScope.launch {
 			try {
 				SidonModels.download(app) { downloaded, total ->
@@ -2134,18 +2142,62 @@ class SettingsModel(private val app: Application) : ViewModel() {
 					}
 				}
 				sidonModelAvailable = true
+				prepareSidonRuntime()
 				chooseSidonEnhance(true)
 				sidonDownloadComplete = true
 			} catch (cancelled: CancellationException) {
+				withContext(NonCancellable + Dispatchers.IO) { SidonRuntime.release(app) }
 				throw cancelled
-			} catch (failure: Exception) {
+			} catch (failure: Throwable) {
 				if (sidonDownloadJob?.isCancelled == true) return@launch
 				Timber.e(failure, "falló la descarga del modelo Sidon")
 				sidonDownloadError = failure.message ?: app.getString(R.string.sidon_download_error)
 			} finally {
 				sidonDownloadActive = false
+				sidonPreparing = false
 				sidonDownloadJob = null
 			}
+		}
+	}
+
+	fun prepareSidonAndEnable() {
+		if (sidonDownloadActive || !sidonModelAvailable) return
+		sidonDownloadError = null
+		sidonDownloadComplete = false
+		sidonDownloadActive = true
+		sidonPreparing = true
+		sidonDownloadJob = viewModelScope.launch {
+			try {
+				prepareSidonRuntime()
+				chooseSidonEnhance(true)
+				sidonDownloadComplete = true
+			} catch (cancelled: CancellationException) {
+				withContext(NonCancellable + Dispatchers.IO) { SidonRuntime.release(app) }
+				throw cancelled
+			} catch (failure: Throwable) {
+				if (sidonDownloadJob?.isCancelled == true) return@launch
+				Timber.e(failure, "falló la preparación del modelo Sidon")
+				sidonDownloadError = failure.message ?: app.getString(R.string.sidon_download_error)
+			} finally {
+				sidonDownloadActive = false
+				sidonPreparing = false
+				sidonDownloadJob = null
+			}
+		}
+	}
+
+	private suspend fun prepareSidonRuntime() {
+		sidonPreparing = true
+		diag("sidon", "event" to "prepare_start")
+		try {
+			withContext(Dispatchers.IO) { SidonRuntime.prepare(app) }
+			diag("sidon", "event" to "ready")
+		} catch (failure: Throwable) {
+			diag(
+				"sidon", "event" to "prepare_failed",
+				"error" to failure.javaClass.simpleName
+			)
+			throw failure
 		}
 	}
 

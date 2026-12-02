@@ -3239,7 +3239,7 @@ private fun SidonEnhancementRow(state: SettingsModel) {
 		checked = state.sidonEnhance,
 		onChange = { enabled ->
 			if (!enabled) state.chooseSidonEnhance(false)
-			else if (state.sidonModelAvailable) state.chooseSidonEnhance(true)
+			else if (state.sidonModelAvailable) state.prepareSidonAndEnable()
 			else confirmDownload = true
 		}
 	)
@@ -3270,17 +3270,18 @@ private fun SidonEnhancementRow(state: SettingsModel) {
 		)
 	}
 	if (state.sidonDownloadActive || state.sidonDownloadComplete || state.sidonDownloadError != null) {
-		val downloading = state.sidonDownloadActive
+		val busy = state.sidonDownloadActive
 		AlertDialog(
 			onDismissRequest = {
-				if (downloading) state.cancelSidonDownload()
+				if (busy) state.cancelSidonDownload()
 				else state.dismissSidonDownloadMessage()
 			},
 			title = {
 				Text(
 					stringResource(
 						when {
-							downloading -> R.string.sidon_download_title
+							state.sidonPreparing -> R.string.sidon_prepare_title
+							busy -> R.string.sidon_download_title
 							state.sidonDownloadError != null -> R.string.sidon_download_failed
 							else -> R.string.sidon_download_complete
 						}
@@ -3290,7 +3291,11 @@ private fun SidonEnhancementRow(state: SettingsModel) {
 			text = {
 				Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
 					when {
-						downloading -> {
+						state.sidonPreparing -> {
+							LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+							Text(stringResource(R.string.sidon_preparing))
+						}
+						busy -> {
 							LinearProgressIndicator(
 								progress = { state.sidonDownloadPercent / 100f },
 								modifier = Modifier.fillMaxWidth()
@@ -3305,10 +3310,10 @@ private fun SidonEnhancementRow(state: SettingsModel) {
 			},
 			confirmButton = {
 				TextButton(onClick = {
-					if (downloading) state.cancelSidonDownload()
+					if (busy) state.cancelSidonDownload()
 					else state.dismissSidonDownloadMessage()
 				}) {
-					Text(stringResource(if (downloading) R.string.cancel else R.string.about_close))
+					Text(stringResource(if (busy) R.string.cancel else R.string.about_close))
 				}
 			}
 		)

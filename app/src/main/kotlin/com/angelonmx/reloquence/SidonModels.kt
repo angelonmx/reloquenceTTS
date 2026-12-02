@@ -1,5 +1,6 @@
 package com.angelonmx.reloquence
 
+import android.app.ActivityManager
 import android.content.Context
 import android.os.StatFs
 import ai.onnxruntime.OnnxTensor
@@ -209,8 +210,11 @@ internal class SidonRestorer(private val model: SidonModels.Files) : AutoCloseab
 
 	init {
 		val options = OrtSession.SessionOptions().apply {
+			setExecutionMode(OrtSession.SessionOptions.ExecutionMode.SEQUENTIAL)
 			setIntraOpNumThreads(2)
 			setInterOpNumThreads(1)
+			setCPUArenaAllocator(false)
+			setMemoryPatternOptimization(false)
 		}
 		var openedPredictor: OrtSession? = null
 		try {
@@ -218,9 +222,17 @@ internal class SidonRestorer(private val model: SidonModels.Files) : AutoCloseab
 			openedPredictor = opened
 			predictor = opened
 			vocoder = environment.createSession(model.vocoder.absolutePath, options)
-		} catch (failure: Exception) {
-			openedPredictor?.close()
-			options.close()
+		} catch (failure: Throwable) {
+			try {
+				openedPredictor?.close()
+			} catch (closeFailure: Throwable) {
+				failure.addSuppressed(closeFailure)
+			}
+			try {
+				options.close()
+			} catch (closeFailure: Throwable) {
+				failure.addSuppressed(closeFailure)
+			}
 			throw failure
 		}
 		options.close()
@@ -321,6 +333,52 @@ internal class SidonRestorer(private val model: SidonModels.Files) : AutoCloseab
 		const val FEATURE_DIM = 160
 		const val HIDDEN_DIM = 1_024
 		const val CHUNK_SECONDS = 10
+	}
+}
+
+internal object SidonRuntime {
+	private const val MIN_FREE_MEMORY_BYTES = 1536L * 1024 * 1024
+	private val lock = Any()
+	@Volatile private var restorer: SidonRestorer? = null
+
+	fun ready(): SidonRestorer? = restorer
+
+	fun prepare(context: Context): SidonRestorer {
+		synchronized(lock) {
+			restorer?.let { return it }
+			val memory = ActivityManager.MemoryInfo()
+			(context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager)
+				.getMemoryInfo(memory)
+			if (memory.availMem < MIN_FREE_MEMORY_BYTES) {
+				throw IOException(context.getString(R.string.sidon_insufficient_memory))
+			}
+
+			val opened = SidonRestorer(SidonModels.files(context))
+			try {
+				val smokeAudio = opened.restore(ByteArray(32_000), 16_000)
+				if (smokeAudio.size != 32_000) {
+					throw IOException("Sidon no generó una salida válida.")
+				}
+			} catch (failure: Throwable) {
+				try {
+					opened.close()
+				} catch (closeFailure: Throwable) {
+					failure.addSuppressed(closeFailure)
+				}
+				throw failure
+			}
+			restorer = opened
+			return opened
+		}
+	}
+
+	fun release(context: Context) {
+		synchronized(lock) {
+			if (Settings(context).sidonEnhance) return
+			val previous = restorer
+			restorer = null
+			previous?.close()
+		}
 	}
 }
 
