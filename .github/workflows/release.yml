@@ -144,6 +144,8 @@ jobs:
           TAG: ${{ github.event.inputs.tag }}
         run: |
           set -euo pipefail
+          git fetch origin main
+          git merge --no-edit origin/main
           BASE="https://github.com/${REPO}/releases/download/${TAG}"
           export BASE TAG
           # El formato lo fija app/src/main/kotlin/.../UpdateManifest.kt:
