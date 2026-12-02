@@ -2,6 +2,7 @@ package com.angelonmx.reloquence
 
 import android.app.ActivityManager
 import android.content.Context
+import android.os.SystemClock
 import android.os.StatFs
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
@@ -345,7 +346,10 @@ internal object SidonRuntime {
 
 	fun prepare(context: Context): SidonRestorer {
 		synchronized(lock) {
-			restorer?.let { return it }
+			restorer?.let {
+				Diagnostics.log(context, "sidon", "event" to "ready_cached")
+				return it
+			}
 			val memory = ActivityManager.MemoryInfo()
 			(context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager)
 				.getMemoryInfo(memory)
@@ -353,8 +357,12 @@ internal object SidonRuntime {
 				throw IOException(context.getString(R.string.sidon_insufficient_memory))
 			}
 
+			val startedAt = SystemClock.elapsedRealtime()
+			Diagnostics.log(context, "sidon", "event" to "sessions_opening")
 			val opened = SidonRestorer(SidonModels.files(context))
 			try {
+				Diagnostics.log(context, "sidon", "event" to "sessions_ready")
+				Diagnostics.log(context, "sidon", "event" to "smoke_test_start")
 				val smokeAudio = opened.restore(ByteArray(32_000), 16_000)
 				if (smokeAudio.size != 32_000) {
 					throw IOException("Sidon no generó una salida válida.")
@@ -368,6 +376,11 @@ internal object SidonRuntime {
 				throw failure
 			}
 			restorer = opened
+			Diagnostics.log(
+				context, "sidon",
+				"event" to "inference_ready",
+				"elapsed_ms" to (SystemClock.elapsedRealtime() - startedAt).toString()
+			)
 			return opened
 		}
 	}

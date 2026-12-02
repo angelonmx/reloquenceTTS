@@ -3,6 +3,23 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.1.9",
+        "versionCode": 1109,
+        "date": "2026-12-02",
+        "notes": {
+          "es": [
+            "La preparación de Sidon ya no se cancela al salir de la pantalla de Ajustes; solo se detiene si se cancela explícitamente.",
+            "El primer inicio indica que puede tardar y registra las etapas de apertura de sesiones, prueba de inferencia y tiempo hasta quedar listo.",
+            "Se conserva la variante oficial int8 más pequeña; no se sustituye por un denoiser que no restaura el ancho de banda de Sidon."
+          ],
+          "en": [
+            "Sidon preparation no longer cancels when leaving Settings; it stops only when explicitly cancelled.",
+            "First startup now explains that it may take a while and logs session opening, inference testing, and time to readiness.",
+            "Keeps the smallest official int8 variant instead of replacing Sidon with a denoiser that does not restore its bandwidth."
+          ]
+        }
+      },
+      {
         "versionName": "1.1.8",
         "versionCode": 1108,
         "date": "2026-12-02",
@@ -174,6 +191,23 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.1.9",
+        "versionCode": 1109,
+        "date": "2026-12-02",
+        "notes": {
+          "es": [
+            "La preparación de Sidon ya no se cancela al salir de la pantalla de Ajustes; solo se detiene si se cancela explícitamente.",
+            "El primer inicio indica que puede tardar y registra las etapas de apertura de sesiones, prueba de inferencia y tiempo hasta quedar listo.",
+            "Se conserva la variante oficial int8 más pequeña; no se sustituye por un denoiser que no restaura el ancho de banda de Sidon."
+          ],
+          "en": [
+            "Sidon preparation no longer cancels when leaving Settings; it stops only when explicitly cancelled.",
+            "First startup now explains that it may take a while and logs session opening, inference testing, and time to readiness.",
+            "Keeps the smallest official int8 variant instead of replacing Sidon with a denoiser that does not restore its bandwidth."
+          ]
+        }
+      },
       {
         "versionName": "1.1.8",
         "versionCode": 1108,

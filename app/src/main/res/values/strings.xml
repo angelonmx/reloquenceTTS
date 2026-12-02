@@ -326,7 +326,7 @@
 	<string name="sidon_download_warning">Se descargarán unos 286 MiB de modelos de voz desde Hugging Face y se guardarán en este dispositivo. La descarga puede cancelarse; Sidon solo se activará tras verificar los modelos, abrir el runtime y completar una prueba de voz. Se necesitan aproximadamente 1,5 GiB de memoria libre para iniciarlo. La mejora procesa cada fragmento de voz y puede tardar más que la síntesis normal.</string>
 	<string name="sidon_accept">Aceptar y descargar</string>
 	<string name="sidon_prepare_title">Preparar Sidon</string>
-	<string name="sidon_preparing">Abriendo y probando el modelo. Sidon permanecerá apagado hasta que la prueba termine.</string>
+	<string name="sidon_preparing">La primera carga puede tardar: se abrirán los dos modelos y se probará una inferencia. Sidon seguirá apagado hasta que termine; puedes cancelar.</string>
 	<string name="sidon_insufficient_memory">Se necesitan al menos 1,5 GiB de memoria libre para iniciar Sidon.</string>
 	<string name="sidon_download_progress">Descargando: %1$d%%</string>
 	<string name="sidon_download_complete">Descarga completada</string>

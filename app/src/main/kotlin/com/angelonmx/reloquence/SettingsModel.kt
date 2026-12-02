@@ -9,8 +9,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -61,6 +63,8 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	private var pendingSync: kotlinx.coroutines.Job? = null
 	private var pendingDictionary = false
 	private var sidonDownloadJob: Job? = null
+	private val sidonOperationScope =
+		CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
 	/**
 	 * 4.3: la pantalla esta atenta a los cambios de los ajustes, y no
@@ -102,7 +106,6 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		SettingsSignal.removeWatcher(onSettingsChanged)
 		pendingSync?.cancel()
 		pendingSync = null
-		cancelSidonDownload()
 		preview?.close()
 		preview = null
 	}
@@ -2133,7 +2136,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		sidonDownloadPercent = 0
 		sidonDownloadActive = true
 		sidonPreparing = false
-		sidonDownloadJob = viewModelScope.launch {
+		sidonDownloadJob = sidonOperationScope.launch {
 			try {
 				SidonModels.download(app) { downloaded, total ->
 					withContext(Dispatchers.Main.immediate) {
@@ -2166,7 +2169,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		sidonDownloadComplete = false
 		sidonDownloadActive = true
 		sidonPreparing = true
-		sidonDownloadJob = viewModelScope.launch {
+		sidonDownloadJob = sidonOperationScope.launch {
 			try {
 				prepareSidonRuntime()
 				chooseSidonEnhance(true)
@@ -2192,6 +2195,9 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		try {
 			withContext(Dispatchers.IO) { SidonRuntime.prepare(app) }
 			diag("sidon", "event" to "ready")
+		} catch (cancelled: CancellationException) {
+			diag("sidon", "event" to "prepare_cancelled")
+			throw cancelled
 		} catch (failure: Throwable) {
 			diag(
 				"sidon", "event" to "prepare_failed",

@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Etiqueta de la release (ej. v1.1.8)'
+        description: 'Etiqueta de la release (ej. v1.1.9)'
         required: true
-        default: 'v1.1.8'
+        default: 'v1.1.9'
 
 permissions:
   contents: write
@@ -121,13 +121,13 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Reloquence ${{ github.event.inputs.tag }}
           body: |
-            Versión 1.1.8 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions (no en PC local).
+            Versión 1.1.9 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions (no en PC local).
 
-            Sidon se activa solo después de abrir los modelos ONNX y completar una prueba de inferencia. Si la preparación o restauración falla, Sidon se apaga y la síntesis conserva la voz original. Su carga no bloquea el callback de voz.
+            La preparación de Sidon continúa aunque se salga de Ajustes y se cancela solo con una acción explícita. El primer inicio puede tardar: abre ambos modelos ONNX, ejecuta una prueba y registra cada etapa. Sidon permanece desactivado hasta superar la prueba.
 
-            ONNX se ejecuta en modo secuencial con un máximo de dos hilos y opciones de memoria reducidas. Sidon necesita aproximadamente 1,5 GiB de memoria libre para iniciarse. Los diagnósticos incluyen eventos de preparación y fallos, pero nunca guardan el texto hablado.
+            Se conserva el modelo oficial int8 más pequeño disponible (unos 286 MiB), pues los modelos pequeños de denoising no ofrecen la restauración de ancho de banda de Sidon. ONNX se ejecuta en modo secuencial con un máximo de dos hilos; si falla, la voz original se conserva y Sidon se desactiva.
 
-            Incluye las mejoras de lectura, frecuencia de muestreo y banda ancha de las versiones anteriores. Los modelos Sidon de Wataru Nakata y Yuki Saito y ONNX Runtime de Microsoft se distribuyen bajo licencia MIT.
+            Los diagnósticos muestran apertura, prueba, resultado y duración sin guardar texto hablado. Los modelos Sidon de Wataru Nakata y Yuki Saito y ONNX Runtime de Microsoft se distribuyen bajo licencia MIT.
 
             - Full: `com.angelonmx.reloquence`
             - Lite: `com.angelonmx.reloquence.lite`
