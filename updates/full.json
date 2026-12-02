@@ -2,40 +2,40 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence",
   "edition": "full",
-  "versionName": "1.1.9",
-  "versionCode": 1109,
+  "versionName": "1.1.10",
+  "versionCode": 1110,
   "publishedAt": "2026-12-02",
   "minSdk": 23,
   "notes": {
     "es": [
-      "La preparación de Sidon ya no se cancela al salir de la pantalla de Ajustes; solo se detiene si se cancela explícitamente.",
-      "El primer inicio indica que puede tardar y registra las etapas de apertura de sesiones, prueba de inferencia y tiempo hasta quedar listo.",
-      "Se conserva la variante oficial int8 más pequeña; no se sustituye por un denoiser que no restaura el ancho de banda de Sidon."
+      "Se retira Sidon y ONNX Runtime: la síntesis HD vuelve al flujo continuo, sin descargar modelos ni esperar al procesamiento por lotes.",
+      "Se conservan el realce HD nativo y el cuerpo de voz como opciones, con salida hasta 48 kHz; al iniciar, se eliminan los modelos antiguos descargados.",
+      "No se añade otro modelo de IA: los modelos ligeros de reducción de ruido no restauran ancho de banda y pueden degradar voz TTS limpia."
     ],
     "en": [
-      "Sidon preparation no longer cancels when leaving Settings; it stops only when explicitly cancelled.",
-      "First startup now explains that it may take a while and logs session opening, inference testing, and time to readiness.",
-      "Keeps the smallest official int8 variant instead of replacing Sidon with a denoiser that does not restore its bandwidth."
+      "Sidon and ONNX Runtime are removed: HD synthesis returns to continuous streaming without model downloads or batch-processing delays.",
+      "Native HD clarity and voice body remain available as options, with output up to 48 kHz; previously downloaded models are removed on startup.",
+      "No replacement AI model is added: lightweight denoisers do not restore bandwidth and can degrade clean TTS speech."
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.9/reloquence-full-1.1.9-1109-arm64-v8a-release.apk",
-      "sha256": "ff9c9cd9251ce5e5cbee127abc91fd1eafb0c9d17c389d26c6dac1388092a011",
-      "size": 32489923
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.10/reloquence-full-1.1.10-1110-arm64-v8a-release.apk",
+      "sha256": "8d1a8630389275f5359b130770d94a3eecf37f02b406db5cd23ca6dd8b5a101b",
+      "size": 26793601
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.9/reloquence-full-1.1.9-1109-armeabi-v7a-release.apk",
-      "sha256": "326116cf4e6e17f9d55d1bb6a6121df5479d24b508ca4045d64441efdac2a92b",
-      "size": 28767257
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.10/reloquence-full-1.1.10-1110-armeabi-v7a-release.apk",
+      "sha256": "5fbf4aaf8f91fe2946d2c530e5572c09cec756868a7936919d8b746af14d2e18",
+      "size": 23699960
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.9/reloquence-full-1.1.9-1109-universal-release.apk",
-      "sha256": "229e31ade27be0951eb31b45cd9a86201f23966be83724bf8f56e818104a95fb",
-      "size": 56115829
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.10/reloquence-full-1.1.10-1110-universal-release.apk",
+      "sha256": "d0ff18464de6b73321827176a3dd845f647d138cc50029b10f37c9445d801b2f",
+      "size": 45387990
     }
   ]
 }
