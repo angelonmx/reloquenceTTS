@@ -2,38 +2,40 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence.lite",
   "edition": "lite",
-  "versionName": "1.1.5",
-  "versionCode": 1105,
-  "publishedAt": "2026-11-19",
+  "versionName": "1.1.7",
+  "versionCode": 1107,
+  "publishedAt": "2026-12-02",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Voces más nítidas en todas las variantes: el realce de consonantes también funciona con las salidas de 8.000 y 11.025 Hz, sin alterar los graves.",
-      "Las pausas ahora distinguen comas, separadores y finales de frase para una lectura más natural."
+      "Sidon se ofrece como una mejora opcional: confirma la descarga de unos 286 MiB; se muestra el progreso y solo se activa al verificarse ambos modelos.",
+      "Con Sidon activado, la restauración procesa la voz junto con el realce HD; al ser procesamiento por lotes puede añadir demora. Desactivado, la síntesis conserva su flujo habitual.",
+      "Incluye además la lectura inteligente de decimales, fechas y duraciones HH:MM:SS, y la aplicación fiable de frecuencia hasta 48 kHz."
     ],
     "en": [
-      "Clearer voices across variants: consonant enhancement now also works at 8,000 and 11,025 Hz, without changing bass.",
-      "Pauses now distinguish commas, clause separators and sentence endings for more natural reading."
+      "Sidon is an optional enhancement: confirm a download of about 286 MiB; progress is shown and it activates only after both models verify.",
+      "When enabled, Sidon restores speech alongside HD enhancement; batch processing may add latency. When disabled, synthesis keeps its usual flow.",
+      "Also includes smart reading for decimals, dates and HH:MM:SS durations, and reliable sample-rate changes up to 48 kHz."
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.5/reloquence-lite-1.1.5-1105-arm64-v8a-release.apk",
-      "sha256": "4fad67b5f8a12793f0967ee7cbe7d51efd7fb7f0192c45225b41ef7a4a9deddd",
-      "size": 7197465
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-lite-1.1.7-1107-arm64-v8a-release.apk",
+      "sha256": "25f5e6050bdd41c3dd8ef3130fbd4d2a0202e556b6ad76ee738da7c129eee204",
+      "size": 12890370
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.5/reloquence-lite-1.1.5-1105-armeabi-v7a-release.apk",
-      "sha256": "bc410684c30dc9ef196d81038a94358706a7e0904294bce393a403fddd80b9bd",
-      "size": 6763138
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-lite-1.1.7-1107-armeabi-v7a-release.apk",
+      "sha256": "3d7ff8bae0a2bf53cc99a17a312c18a760f4242246673a073f3a62f305154542",
+      "size": 11827011
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.5/reloquence-lite-1.1.5-1105-universal-release.apk",
-      "sha256": "36b896765bf8d2f88fe8cd01c802b125b9c10636ea4d2076e5c1d457ccab7895",
-      "size": 9205760
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-lite-1.1.7-1107-universal-release.apk",
+      "sha256": "cdb25cf0b69c4ad52351fed5043f4befdc5e2e163c054291ec16524b30b9f7da",
+      "size": 19930198
     }
   ]
 }
