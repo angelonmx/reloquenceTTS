@@ -144,6 +144,8 @@ jobs:
           TAG: ${{ github.event.inputs.tag }}
         run: |
           set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git merge --no-edit origin/main
           BASE="https://github.com/${REPO}/releases/download/${TAG}"
@@ -219,8 +221,6 @@ jobs:
           PY
           cat updates/full.json
           cat updates/lite.json
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
           git add updates/full.json updates/lite.json
           git commit -m "Actualiza manifiestos updates/ para ${TAG}" || echo "No hubo cambios en los manifiestos"
