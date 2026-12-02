@@ -2,40 +2,40 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence.lite",
   "edition": "lite",
-  "versionName": "1.1.7",
-  "versionCode": 1107,
+  "versionName": "1.1.8",
+  "versionCode": 1108,
   "publishedAt": "2026-12-02",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Sidon se ofrece como una mejora opcional: confirma la descarga de unos 286 MiB; se muestra el progreso y solo se activa al verificarse ambos modelos.",
-      "Con Sidon activado, la restauración procesa la voz junto con el realce HD; al ser procesamiento por lotes puede añadir demora. Desactivado, la síntesis conserva su flujo habitual.",
-      "Incluye además la lectura inteligente de decimales, fechas y duraciones HH:MM:SS, y la aplicación fiable de frecuencia hasta 48 kHz."
+      "Sidon se prepara y pasa una prueba de inferencia antes de activarse; el modelo permanece apagado si faltan recursos o falla el runtime.",
+      "La carga de Sidon ocurre fuera del callback de síntesis. Si falla durante una emisión, se conserva la voz original, se desactiva y no se reintenta en cada frase.",
+      "El runtime ONNX usa ejecución secuencial, un límite de dos hilos y arenas/patrones de memoria desactivados; los diagnósticos registran el estado sin guardar texto hablado."
     ],
     "en": [
-      "Sidon is an optional enhancement: confirm a download of about 286 MiB; progress is shown and it activates only after both models verify.",
-      "When enabled, Sidon restores speech alongside HD enhancement; batch processing may add latency. When disabled, synthesis keeps its usual flow.",
-      "Also includes smart reading for decimals, dates and HH:MM:SS durations, and reliable sample-rate changes up to 48 kHz."
+      "Sidon is prepared and passes an inference smoke test before activation; it stays off if resources are insufficient or the runtime fails.",
+      "Sidon loads outside the synthesis callback. If it fails during speech, the original voice is preserved, Sidon is disabled, and it is not retried on every phrase.",
+      "ONNX uses sequential execution, at most two threads, and disabled memory arenas/patterns; diagnostics record state without storing spoken text."
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-lite-1.1.7-1107-arm64-v8a-release.apk",
-      "sha256": "25f5e6050bdd41c3dd8ef3130fbd4d2a0202e556b6ad76ee738da7c129eee204",
-      "size": 12890370
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.8/reloquence-lite-1.1.8-1108-arm64-v8a-release.apk",
+      "sha256": "2674a502b31abed7819e754ace65b23bcce548a030fe19201501b32730bc1b7b",
+      "size": 12897292
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-lite-1.1.7-1107-armeabi-v7a-release.apk",
-      "sha256": "3d7ff8bae0a2bf53cc99a17a312c18a760f4242246673a073f3a62f305154542",
-      "size": 11827011
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.8/reloquence-lite-1.1.8-1108-armeabi-v7a-release.apk",
+      "sha256": "2ba6efd105049810bf6edd45f391437dfac773d3d8d6d0d728f99eac625a2c14",
+      "size": 11833944
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-lite-1.1.7-1107-universal-release.apk",
-      "sha256": "cdb25cf0b69c4ad52351fed5043f4befdc5e2e163c054291ec16524b30b9f7da",
-      "size": 19930198
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.8/reloquence-lite-1.1.8-1108-universal-release.apk",
+      "sha256": "5423ed4b919908613de03b8dd1894bfc5b0d022df65fbc142cbea1e0c7911a48",
+      "size": 19937126
     }
   ]
 }
