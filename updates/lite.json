@@ -2,38 +2,42 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence.lite",
   "edition": "lite",
-  "versionName": "1.1.5",
-  "versionCode": 1105,
-  "publishedAt": "2026-11-19",
+  "versionName": "1.1.6",
+  "versionCode": 1106,
+  "publishedAt": "2026-12-02",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Voces más nítidas en todas las variantes: el realce de consonantes también funciona con las salidas de 8.000 y 11.025 Hz, sin alterar los graves.",
-      "Las pausas ahora distinguen comas, separadores y finales de frase para una lectura más natural."
+      "La lectura inteligente conserva los decimales, pronuncia sus cifras una por una y convierte fechas comunes a una forma natural.",
+      "Las duraciones HH:MM:SS se leen como horas, minutos y segundos transcurridos; 00:04:14 ya no se interpreta como una hora del reloj.",
+      "Cambiar la frecuencia ahora abre el motor con la tasa elegida, también hasta 48 kHz, conservando la voz de banda ancha y su mejora HD nativa.",
+      "Sidon ONNX no se activa en la síntesis en directo: el modelo disponible está diseñado para restauración por lotes y su variante cuantizada ocupa unos 286 MB y procesa en torno a 4 veces más lento que tiempo real en CPU."
     ],
     "en": [
-      "Clearer voices across variants: consonant enhancement now also works at 8,000 and 11,025 Hz, without changing bass.",
-      "Pauses now distinguish commas, clause separators and sentence endings for more natural reading."
+      "Smart reading preserves decimals, speaks their fractional digits individually, and renders common dates naturally.",
+      "HH:MM:SS durations are read as elapsed hours, minutes, and seconds; 00:04:14 is no longer treated as a clock time.",
+      "Changing the sample rate now opens the engine at the selected rate, including up to 48 kHz, while preserving the native wideband voice and HD enhancement.",
+      "Sidon ONNX is not enabled in live synthesis: the available model is designed for offline restoration, and its quantized variant is about 286 MB and runs at roughly 4x real time on CPU."
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.5/reloquence-lite-1.1.5-1105-arm64-v8a-release.apk",
-      "sha256": "4fad67b5f8a12793f0967ee7cbe7d51efd7fb7f0192c45225b41ef7a4a9deddd",
-      "size": 7197465
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.6/reloquence-lite-1.1.6-1106-arm64-v8a-release.apk",
+      "sha256": "7b6775fbd5301a20394345726ba3bc8c85c4bb32a55dac3466597b5a21e33d00",
+      "size": 7200655
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.5/reloquence-lite-1.1.5-1105-armeabi-v7a-release.apk",
-      "sha256": "bc410684c30dc9ef196d81038a94358706a7e0904294bce393a403fddd80b9bd",
-      "size": 6763138
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.6/reloquence-lite-1.1.6-1106-armeabi-v7a-release.apk",
+      "sha256": "4bc0b1ecbd808e97acadf5357cf0a0ed60fac27fe73398a9dcb0915aaae35879",
+      "size": 6766334
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.5/reloquence-lite-1.1.5-1105-universal-release.apk",
-      "sha256": "36b896765bf8d2f88fe8cd01c802b125b9c10636ea4d2076e5c1d457ccab7895",
-      "size": 9205760
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.6/reloquence-lite-1.1.6-1106-universal-release.apk",
+      "sha256": "747403e303769fae436181bc4293662ef785077421be7b4b3936b2788ca7375c",
+      "size": 9208944
     }
   ]
 }
