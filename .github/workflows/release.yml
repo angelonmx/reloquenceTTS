@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Etiqueta de la release (ej. v1.1.9)'
+        description: 'Etiqueta de la release (ej. v1.1.10)'
         required: true
-        default: 'v1.1.9'
+        default: 'v1.1.10'
 
 permissions:
   contents: write
@@ -121,13 +121,11 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Reloquence ${{ github.event.inputs.tag }}
           body: |
-            Versión 1.1.9 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions (no en PC local).
+            Versión 1.1.10 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions.
 
-            La preparación de Sidon continúa aunque se salga de Ajustes y se cancela solo con una acción explícita. El primer inicio puede tardar: abre ambos modelos ONNX, ejecuta una prueba y registra cada etapa. Sidon permanece desactivado hasta superar la prueba.
+            Se retiran Sidon y ONNX Runtime. La síntesis conserva el realce HD nativo y el cuerpo de voz, y vuelve al flujo continuo para reducir latencia, memoria y fallos durante la reproducción.
 
-            Se conserva el modelo oficial int8 más pequeño disponible (unos 286 MiB), pues los modelos pequeños de denoising no ofrecen la restauración de ancho de banda de Sidon. ONNX se ejecuta en modo secuencial con un máximo de dos hilos; si falla, la voz original se conserva y Sidon se desactiva.
-
-            Los diagnósticos muestran apertura, prueba, resultado y duración sin guardar texto hablado. Los modelos Sidon de Wataru Nakata y Yuki Saito y ONNX Runtime de Microsoft se distribuyen bajo licencia MIT.
+            Se eliminan del dispositivo los modelos Sidon descargados en versiones anteriores. No se sustituye por un denoiser de IA: esos modelos no restauran ancho de banda y pueden degradar voz TTS limpia. Se conserva la salida de hasta 48 kHz.
 
             - Full: `com.angelonmx.reloquence`
             - Lite: `com.angelonmx.reloquence.lite`

@@ -1,6 +1,7 @@
 package com.angelonmx.reloquence
 
 import android.app.Application
+import java.io.File
 import timber.log.Timber
 
 /**
@@ -16,5 +17,16 @@ class ReloquenceApp : Application() {
 	override fun onCreate() {
 		super.onCreate()
 		if (Timber.forest().isEmpty()) Timber.plant(Timber.DebugTree())
+		DirectBoot.storage(this)
+			.getSharedPreferences("${packageName}_preferences", MODE_PRIVATE)
+			.edit()
+			.remove("sidon_enhance")
+			.apply()
+		Thread({
+			val legacyModels = File(noBackupFilesDir, "sidon-int8")
+			if (legacyModels.exists() && !legacyModels.deleteRecursively()) {
+				Timber.w("No se pudieron eliminar los modelos Sidon obsoletos")
+			}
+		}, "legacy-model-cleanup").apply { isDaemon = true }.start()
 	}
 }

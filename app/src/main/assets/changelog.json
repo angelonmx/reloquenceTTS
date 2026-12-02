@@ -3,6 +3,23 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.1.10",
+        "versionCode": 1110,
+        "date": "2026-12-02",
+        "notes": {
+          "es": [
+            "Se retira Sidon y ONNX Runtime: la síntesis HD vuelve al flujo continuo, sin descargar modelos ni esperar al procesamiento por lotes.",
+            "Se conservan el realce HD nativo y el cuerpo de voz como opciones, con salida hasta 48 kHz; al iniciar, se eliminan los modelos antiguos descargados.",
+            "No se añade otro modelo de IA: los modelos ligeros de reducción de ruido no restauran ancho de banda y pueden degradar voz TTS limpia."
+          ],
+          "en": [
+            "Sidon and ONNX Runtime are removed: HD synthesis returns to continuous streaming without model downloads or batch-processing delays.",
+            "Native HD clarity and voice body remain available as options, with output up to 48 kHz; previously downloaded models are removed on startup.",
+            "No replacement AI model is added: lightweight denoisers do not restore bandwidth and can degrade clean TTS speech."
+          ]
+        }
+      },
+      {
         "versionName": "1.1.9",
         "versionCode": 1109,
         "date": "2026-12-02",
@@ -191,6 +208,23 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.1.10",
+        "versionCode": 1110,
+        "date": "2026-12-02",
+        "notes": {
+          "es": [
+            "Se retira Sidon y ONNX Runtime: la síntesis HD vuelve al flujo continuo, sin descargar modelos ni esperar al procesamiento por lotes.",
+            "Se conservan el realce HD nativo y el cuerpo de voz como opciones, con salida hasta 48 kHz; al iniciar, se eliminan los modelos antiguos descargados.",
+            "No se añade otro modelo de IA: los modelos ligeros de reducción de ruido no restauran ancho de banda y pueden degradar voz TTS limpia."
+          ],
+          "en": [
+            "Sidon and ONNX Runtime are removed: HD synthesis returns to continuous streaming without model downloads or batch-processing delays.",
+            "Native HD clarity and voice body remain available as options, with output up to 48 kHz; previously downloaded models are removed on startup.",
+            "No replacement AI model is added: lightweight denoisers do not restore bandwidth and can degrade clean TTS speech."
+          ]
+        }
+      },
       {
         "versionName": "1.1.9",
         "versionCode": 1109,

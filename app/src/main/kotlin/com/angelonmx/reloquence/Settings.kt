@@ -430,11 +430,6 @@ class Settings(context: Context) {
 		get() = prefs.getBoolean(KEY_HD_ENHANCE, true)
 		set(value) = prefs.edit().putBoolean(KEY_HD_ENHANCE, value).apply()
 
-	/** Restauración Sidon opcional; requiere descargar y verificar sus modelos. */
-	var sidonEnhance: Boolean
-		get() = prefs.getBoolean(KEY_SIDON_ENHANCE, false)
-		set(value) = prefs.edit().putBoolean(KEY_SIDON_ENHANCE, value).apply()
-
 	/** Nombre del perfil de efectos en vigor, o nada (manual). */
 	var fxProfile: String?
 		get() = prefs.getString(KEY_FX_PROFILE, null)
@@ -1318,7 +1313,6 @@ class Settings(context: Context) {
 		const val KEY_EXCITER = "exciter"
 		const val KEY_WARMTH = "warmth"
 		const val KEY_HD_ENHANCE = "hd_enhance"
-		const val KEY_SIDON_ENHANCE = "sidon_enhance"
 		const val KEY_FX_PROFILE = "fx_profile"
 		const val KEY_FX_PROFILES = "fx_profiles"
 		const val KEY_VOICE_PROFILE = "voice_profile"
