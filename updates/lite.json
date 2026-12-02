@@ -2,40 +2,40 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence.lite",
   "edition": "lite",
-  "versionName": "1.1.8",
-  "versionCode": 1108,
+  "versionName": "1.1.9",
+  "versionCode": 1109,
   "publishedAt": "2026-12-02",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Sidon se prepara y pasa una prueba de inferencia antes de activarse; el modelo permanece apagado si faltan recursos o falla el runtime.",
-      "La carga de Sidon ocurre fuera del callback de síntesis. Si falla durante una emisión, se conserva la voz original, se desactiva y no se reintenta en cada frase.",
-      "El runtime ONNX usa ejecución secuencial, un límite de dos hilos y arenas/patrones de memoria desactivados; los diagnósticos registran el estado sin guardar texto hablado."
+      "La preparación de Sidon ya no se cancela al salir de la pantalla de Ajustes; solo se detiene si se cancela explícitamente.",
+      "El primer inicio indica que puede tardar y registra las etapas de apertura de sesiones, prueba de inferencia y tiempo hasta quedar listo.",
+      "Se conserva la variante oficial int8 más pequeña; no se sustituye por un denoiser que no restaura el ancho de banda de Sidon."
     ],
     "en": [
-      "Sidon is prepared and passes an inference smoke test before activation; it stays off if resources are insufficient or the runtime fails.",
-      "Sidon loads outside the synthesis callback. If it fails during speech, the original voice is preserved, Sidon is disabled, and it is not retried on every phrase.",
-      "ONNX uses sequential execution, at most two threads, and disabled memory arenas/patterns; diagnostics record state without storing spoken text."
+      "Sidon preparation no longer cancels when leaving Settings; it stops only when explicitly cancelled.",
+      "First startup now explains that it may take a while and logs session opening, inference testing, and time to readiness.",
+      "Keeps the smallest official int8 variant instead of replacing Sidon with a denoiser that does not restore its bandwidth."
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.8/reloquence-lite-1.1.8-1108-arm64-v8a-release.apk",
-      "sha256": "2674a502b31abed7819e754ace65b23bcce548a030fe19201501b32730bc1b7b",
-      "size": 12897292
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.9/reloquence-lite-1.1.9-1109-arm64-v8a-release.apk",
+      "sha256": "a5a8d2a21702ef62de4600491699f94f02310837a907615c72aed44f59ce0bb8",
+      "size": 12898091
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.8/reloquence-lite-1.1.8-1108-armeabi-v7a-release.apk",
-      "sha256": "2ba6efd105049810bf6edd45f391437dfac773d3d8d6d0d728f99eac625a2c14",
-      "size": 11833944
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.9/reloquence-lite-1.1.9-1109-armeabi-v7a-release.apk",
+      "sha256": "82e315cbd14b1f6f2cdf39070c96fbac9f98a9f8bc5e06f182bf5a5cf35b0f2e",
+      "size": 11834737
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.8/reloquence-lite-1.1.8-1108-universal-release.apk",
-      "sha256": "5423ed4b919908613de03b8dd1894bfc5b0d022df65fbc142cbea1e0c7911a48",
-      "size": 19937126
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.9/reloquence-lite-1.1.9-1109-universal-release.apk",
+      "sha256": "4bb3f2411db561c207cda54904752bda052143d45fcc4c22f95a8c9bbf4d528e",
+      "size": 19937924
     }
   ]
 }
