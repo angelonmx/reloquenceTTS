@@ -2,42 +2,40 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence",
   "edition": "full",
-  "versionName": "1.1.6",
-  "versionCode": 1106,
+  "versionName": "1.1.7",
+  "versionCode": 1107,
   "publishedAt": "2026-12-02",
   "minSdk": 23,
   "notes": {
     "es": [
-      "La lectura inteligente conserva los decimales, pronuncia sus cifras una por una y convierte fechas comunes a una forma natural.",
-      "Las duraciones HH:MM:SS se leen como horas, minutos y segundos transcurridos; 00:04:14 ya no se interpreta como una hora del reloj.",
-      "Cambiar la frecuencia ahora abre el motor con la tasa elegida, también hasta 48 kHz, conservando la voz de banda ancha y su mejora HD nativa.",
-      "Sidon ONNX no se activa en la síntesis en directo: el modelo disponible está diseñado para restauración por lotes y su variante cuantizada ocupa unos 286 MB y procesa en torno a 4 veces más lento que tiempo real en CPU."
+      "Sidon se ofrece como una mejora opcional: confirma la descarga de unos 286 MiB; se muestra el progreso y solo se activa al verificarse ambos modelos.",
+      "Con Sidon activado, la restauración procesa la voz junto con el realce HD; al ser procesamiento por lotes puede añadir demora. Desactivado, la síntesis conserva su flujo habitual.",
+      "Incluye además la lectura inteligente de decimales, fechas y duraciones HH:MM:SS, y la aplicación fiable de frecuencia hasta 48 kHz."
     ],
     "en": [
-      "Smart reading preserves decimals, speaks their fractional digits individually, and renders common dates naturally.",
-      "HH:MM:SS durations are read as elapsed hours, minutes, and seconds; 00:04:14 is no longer treated as a clock time.",
-      "Changing the sample rate now opens the engine at the selected rate, including up to 48 kHz, while preserving the native wideband voice and HD enhancement.",
-      "Sidon ONNX is not enabled in live synthesis: the available model is designed for offline restoration, and its quantized variant is about 286 MB and runs at roughly 4x real time on CPU."
+      "Sidon is an optional enhancement: confirm a download of about 286 MiB; progress is shown and it activates only after both models verify.",
+      "When enabled, Sidon restores speech alongside HD enhancement; batch processing may add latency. When disabled, synthesis keeps its usual flow.",
+      "Also includes smart reading for decimals, dates and HH:MM:SS durations, and reliable sample-rate changes up to 48 kHz."
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.6/reloquence-full-1.1.6-1106-arm64-v8a-release.apk",
-      "sha256": "7b226dfb3e70131625f7430764b30e3108f23230acd8873bb66b5238e77cd6e4",
-      "size": 26790817
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-full-1.1.7-1107-arm64-v8a-release.apk",
+      "sha256": "9b25c7c807ffaacb142ad5124e326bd89c7918f032e389d60e95d855656b051a",
+      "size": 32483662
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.6/reloquence-full-1.1.6-1106-armeabi-v7a-release.apk",
-      "sha256": "542483c0abe03640777ee8d71a07e3f7b386b8fd1b32fe3c05006c4ee9ba1626",
-      "size": 23697184
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-full-1.1.7-1107-armeabi-v7a-release.apk",
+      "sha256": "1f0aae2769d25710420101e1225d534ee0947667b10f0a2719f3000823d95ee1",
+      "size": 28760988
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.6/reloquence-full-1.1.6-1106-universal-release.apk",
-      "sha256": "800c23d955980ca30d690f49b5ae67b8ffd4faed84d4041373017aa33672ee96",
-      "size": 45385208
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-full-1.1.7-1107-universal-release.apk",
+      "sha256": "061deaac91aff2e8414265252dbc9d4c771483b72fd3dbd9ca4e8579b7a2aaa2",
+      "size": 56109571
     }
   ]
 }

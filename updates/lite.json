@@ -2,42 +2,40 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence.lite",
   "edition": "lite",
-  "versionName": "1.1.6",
-  "versionCode": 1106,
+  "versionName": "1.1.7",
+  "versionCode": 1107,
   "publishedAt": "2026-12-02",
   "minSdk": 23,
   "notes": {
     "es": [
-      "La lectura inteligente conserva los decimales, pronuncia sus cifras una por una y convierte fechas comunes a una forma natural.",
-      "Las duraciones HH:MM:SS se leen como horas, minutos y segundos transcurridos; 00:04:14 ya no se interpreta como una hora del reloj.",
-      "Cambiar la frecuencia ahora abre el motor con la tasa elegida, también hasta 48 kHz, conservando la voz de banda ancha y su mejora HD nativa.",
-      "Sidon ONNX no se activa en la síntesis en directo: el modelo disponible está diseñado para restauración por lotes y su variante cuantizada ocupa unos 286 MB y procesa en torno a 4 veces más lento que tiempo real en CPU."
+      "Sidon se ofrece como una mejora opcional: confirma la descarga de unos 286 MiB; se muestra el progreso y solo se activa al verificarse ambos modelos.",
+      "Con Sidon activado, la restauración procesa la voz junto con el realce HD; al ser procesamiento por lotes puede añadir demora. Desactivado, la síntesis conserva su flujo habitual.",
+      "Incluye además la lectura inteligente de decimales, fechas y duraciones HH:MM:SS, y la aplicación fiable de frecuencia hasta 48 kHz."
     ],
     "en": [
-      "Smart reading preserves decimals, speaks their fractional digits individually, and renders common dates naturally.",
-      "HH:MM:SS durations are read as elapsed hours, minutes, and seconds; 00:04:14 is no longer treated as a clock time.",
-      "Changing the sample rate now opens the engine at the selected rate, including up to 48 kHz, while preserving the native wideband voice and HD enhancement.",
-      "Sidon ONNX is not enabled in live synthesis: the available model is designed for offline restoration, and its quantized variant is about 286 MB and runs at roughly 4x real time on CPU."
+      "Sidon is an optional enhancement: confirm a download of about 286 MiB; progress is shown and it activates only after both models verify.",
+      "When enabled, Sidon restores speech alongside HD enhancement; batch processing may add latency. When disabled, synthesis keeps its usual flow.",
+      "Also includes smart reading for decimals, dates and HH:MM:SS durations, and reliable sample-rate changes up to 48 kHz."
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.6/reloquence-lite-1.1.6-1106-arm64-v8a-release.apk",
-      "sha256": "7b6775fbd5301a20394345726ba3bc8c85c4bb32a55dac3466597b5a21e33d00",
-      "size": 7200655
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-lite-1.1.7-1107-arm64-v8a-release.apk",
+      "sha256": "25f5e6050bdd41c3dd8ef3130fbd4d2a0202e556b6ad76ee738da7c129eee204",
+      "size": 12890370
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.6/reloquence-lite-1.1.6-1106-armeabi-v7a-release.apk",
-      "sha256": "4bc0b1ecbd808e97acadf5357cf0a0ed60fac27fe73398a9dcb0915aaae35879",
-      "size": 6766334
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-lite-1.1.7-1107-armeabi-v7a-release.apk",
+      "sha256": "3d7ff8bae0a2bf53cc99a17a312c18a760f4242246673a073f3a62f305154542",
+      "size": 11827011
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.6/reloquence-lite-1.1.6-1106-universal-release.apk",
-      "sha256": "747403e303769fae436181bc4293662ef785077421be7b4b3936b2788ca7375c",
-      "size": 9208944
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.7/reloquence-lite-1.1.7-1107-universal-release.apk",
+      "sha256": "cdb25cf0b69c4ad52351fed5043f4befdc5e2e163c054291ec16524b30b9f7da",
+      "size": 19930198
     }
   ]
 }
