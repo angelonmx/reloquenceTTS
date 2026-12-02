@@ -3,9 +3,26 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.1.7",
+        "versionCode": 1107,
+        "date": "2026-12-02",
+        "notes": {
+          "es": [
+            "Sidon se ofrece como una mejora opcional: confirma la descarga de unos 286 MiB; se muestra el progreso y solo se activa al verificarse ambos modelos.",
+            "Con Sidon activado, la restauración procesa la voz junto con el realce HD; al ser procesamiento por lotes puede añadir demora. Desactivado, la síntesis conserva su flujo habitual.",
+            "Incluye además la lectura inteligente de decimales, fechas y duraciones HH:MM:SS, y la aplicación fiable de frecuencia hasta 48 kHz."
+          ],
+          "en": [
+            "Sidon is an optional enhancement: confirm a download of about 286 MiB; progress is shown and it activates only after both models verify.",
+            "When enabled, Sidon restores speech alongside HD enhancement; batch processing may add latency. When disabled, synthesis keeps its usual flow.",
+            "Also includes smart reading for decimals, dates and HH:MM:SS durations, and reliable sample-rate changes up to 48 kHz."
+          ]
+        }
+      },
+      {
         "versionName": "1.1.6",
         "versionCode": 1106,
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "notes": {
           "es": [
             "La lectura inteligente conserva los decimales, pronuncia sus cifras una por una y convierte fechas comunes a una forma natural.",
@@ -140,6 +157,23 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.1.7",
+        "versionCode": 1107,
+        "date": "2026-12-01",
+        "notes": {
+          "es": [
+            "Sidon se ofrece como una mejora opcional: confirma la descarga de unos 286 MiB; se muestra el progreso y solo se activa al verificarse ambos modelos.",
+            "Con Sidon activado, la restauración procesa la voz junto con el realce HD; al ser procesamiento por lotes puede añadir demora. Desactivado, la síntesis conserva su flujo habitual.",
+            "Incluye además la lectura inteligente de decimales, fechas y duraciones HH:MM:SS, y la aplicación fiable de frecuencia hasta 48 kHz."
+          ],
+          "en": [
+            "Sidon is an optional enhancement: confirm a download of about 286 MiB; progress is shown and it activates only after both models verify.",
+            "When enabled, Sidon restores speech alongside HD enhancement; batch processing may add latency. When disabled, synthesis keeps its usual flow.",
+            "Also includes smart reading for decimals, dates and HH:MM:SS durations, and reliable sample-rate changes up to 48 kHz."
+          ]
+        }
+      },
       {
         "versionName": "1.1.6",
         "versionCode": 1106,

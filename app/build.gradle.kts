@@ -559,6 +559,7 @@ dependencies {
 	implementation(libs.androidx.lifecycle.runtime.ktx)
 	implementation(libs.androidx.navigation.compose)
 	implementation(libs.kotlinx.serialization.json)
+	implementation("com.microsoft.onnxruntime:onnxruntime-android:1.18.0")
 	implementation(libs.timber)
 	implementation(libs.commons.text)
 	// 4.4: ML Kit se enlaza siempre, pero en la edición Lite el

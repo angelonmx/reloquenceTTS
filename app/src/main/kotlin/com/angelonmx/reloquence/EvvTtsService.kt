@@ -6,6 +6,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.TextToSpeechService
 import android.speech.tts.Voice
 import timber.log.Timber
+import java.io.ByteArrayOutputStream
 import java.util.Locale
 
 /**
@@ -21,6 +22,7 @@ import java.util.Locale
 class EvvTtsService : TextToSpeechService() {
 
 	private var settings: Settings? = null
+	@Volatile private var sidonRestorer: SidonRestorer? = null
 
 	@Volatile
 	private var engine: EvvEngine? = null
@@ -781,6 +783,12 @@ class EvvTtsService : TextToSpeechService() {
 		}
 		for (one in held) one.close()
 		engine = null
+		val restorer = synchronized(this) {
+			sidonRestorer.also { sidonRestorer = null }
+		}
+		if (restorer != null) {
+			Thread({ restorer.close() }, "sidon-close").apply { isDaemon = true }.start()
+		}
 		dictionaryStates.clear()
 		loadedEngine = null
 		diag(
@@ -2234,6 +2242,10 @@ class EvvTtsService : TextToSpeechService() {
 		val size = (minOf(limit, MAX_CHUNK) and 1.inv()).coerceAtLeast(2)
 		if (bufferA.size < size) bufferA = ByteArray(size)
 		if (bufferB.size < size) bufferB = ByteArray(size)
+		val restoreWithSidon = settings?.sidonEnhance == true && settings?.hdEnhance == true &&
+			SidonModels.isInstalled(this)
+		if (!restoreWithSidon) releaseSidonRestorer()
+		val bufferedAudio = if (restoreWithSidon) ByteArrayOutputStream() else null
 		var natural = false
 		try {
 			if (!session.alive) return false
@@ -2260,26 +2272,33 @@ class EvvTtsService : TextToSpeechService() {
 					return false
 				}
 				val isLast = m <= 0
-				if (!output.open(target.sampleRateHz)) {
-					target.stop()
-					return false
-				}
 				if (first) {
 					first = false
-					if (fadeIn) AudioFx.fadeIn(current, n, target.sampleRateHz)
+					if (bufferedAudio == null && fadeIn) {
+						AudioFx.fadeIn(current, n, target.sampleRateHz)
+					}
 				}
-				AudioFx.gain(current, n, target.volumeGain)
-				fx?.process(current, n)
-				if (isLast && fadeOutLast) {
-					AudioFx.fadeOut(current, n, target.sampleRateHz)
+				if (bufferedAudio != null) {
+					bufferedAudio.write(current, 0, n)
+					session.progress()
+				} else {
+					if (!output.open(target.sampleRateHz)) {
+						target.stop()
+						return false
+					}
+					AudioFx.gain(current, n, target.volumeGain)
+					fx?.process(current, n)
+					if (isLast && fadeOutLast) {
+						AudioFx.fadeOut(current, n, target.sampleRateHz)
+					}
+					if (!output.audio(current, 0, n)) {
+						target.stop()
+						return false
+					}
+					pace.handed(n)
+					session.progress()
+					hold(pace, session)
 				}
-				if (!output.audio(current, 0, n)) {
-					target.stop()
-					return false
-				}
-				pace.handed(n)
-				session.progress()
-				hold(pace, session)
 				if (isLast) {
 					natural = session.alive
 					break
@@ -2289,6 +2308,55 @@ class EvvTtsService : TextToSpeechService() {
 				next = tmp
 				n = m
 			}
+			if (natural && session.alive && bufferedAudio != null) {
+				val input = bufferedAudio.toByteArray()
+				// Sidon intentionally processes a synthesized clip in batches;
+				// keep the stalled-audio watchdog from cancelling that work.
+				val heartbeat = watchdog.scheduleWithFixedDelay(
+					{ if (session.alive) session.progress() },
+					WATCHDOG_MS / 3,
+					WATCHDOG_MS / 3,
+					java.util.concurrent.TimeUnit.MILLISECONDS
+				)
+				val processed = try {
+					getSidonRestorer()?.restore(input, target.sampleRateHz)
+						?: throw IllegalStateException("Sidon no pudo abrir sus modelos.")
+				} catch (failure: Exception) {
+					Timber.e(failure, "falló la restauración Sidon; se conserva el audio original")
+					diagError("sidon_restore_failed", failure, "rate" to target.sampleRateHz.toString())
+					input
+				} finally {
+					heartbeat.cancel(false)
+				}
+				var offset = 0
+				var firstOutput = true
+				while (session.alive && offset < processed.size) {
+					val count = minOf(size, processed.size - offset) and 1.inv()
+					if (count <= 0) break
+					System.arraycopy(processed, offset, current, 0, count)
+					if (!output.open(target.sampleRateHz)) {
+						target.stop()
+						return false
+					}
+					if (firstOutput) {
+						firstOutput = false
+						if (fadeIn) AudioFx.fadeIn(current, count, target.sampleRateHz)
+					}
+					AudioFx.gain(current, count, target.volumeGain)
+					fx?.process(current, count)
+					if (offset + count >= processed.size && fadeOutLast) {
+						AudioFx.fadeOut(current, count, target.sampleRateHz)
+					}
+					if (!output.audio(current, 0, count)) {
+						target.stop()
+						return false
+					}
+					pace.handed(count)
+					session.progress()
+					hold(pace, session)
+					offset += count
+				}
+			}
 			bufferA = current
 			bufferB = next
 			return natural
@@ -2297,6 +2365,22 @@ class EvvTtsService : TextToSpeechService() {
 			// de aborto y avisa, y `speak` la borra al empezar.
 			if (!natural) target.stop()
 		}
+	}
+
+	private fun getSidonRestorer(): SidonRestorer? {
+		sidonRestorer?.let { return it }
+		if (!SidonModels.isInstalled(this)) return null
+		synchronized(this) {
+			sidonRestorer?.let { return it }
+			return SidonRestorer(SidonModels.files(this)).also { sidonRestorer = it }
+		}
+	}
+
+	private fun releaseSidonRestorer() {
+		val restorer = synchronized(this) {
+			sidonRestorer.also { sidonRestorer = null }
+		}
+		restorer?.close()
 	}
 
 	private fun remember(pace: TtsPacer) {

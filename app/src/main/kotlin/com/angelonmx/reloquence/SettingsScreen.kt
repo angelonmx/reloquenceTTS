@@ -29,6 +29,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -442,6 +443,7 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 			checked = state.hdEnhance,
 			onChange = state::chooseHdEnhance
 		)
+		SidonEnhancementRow(state)
 		SwitchRow(
 			label = stringResource(R.string.body_label),
 			checked = state.bodyEnabled,
@@ -2955,6 +2957,14 @@ private fun AboutScreen(state: SettingsModel, modifier: Modifier = Modifier, onB
 			style = MaterialTheme.typography.bodyMedium,
 			modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
 		)
+		Text(
+			text = stringResource(R.string.about_sidon_notice),
+			style = MaterialTheme.typography.bodyMedium,
+			modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+		)
+		ActionRow(stringResource(R.string.sidon_model_source)) {
+			openUrl("https://huggingface.co/soniqo/Sidon-ONNX")
+		}
 		ActionRow(stringResource(R.string.about_tarsos_source)) {
 			openUrl("https://github.com/angelonmx/reloquenceTTS")
 		}
@@ -3218,6 +3228,90 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
 			modifier = Modifier.weight(1f)
 		)
 		Switch(checked = checked, onCheckedChange = null)
+	}
+}
+
+@Composable
+private fun SidonEnhancementRow(state: SettingsModel) {
+	var confirmDownload by remember { mutableStateOf(false) }
+	SwitchRow(
+		label = stringResource(R.string.sidon_label),
+		checked = state.sidonEnhance,
+		onChange = { enabled ->
+			if (!enabled) state.chooseSidonEnhance(false)
+			else if (state.sidonModelAvailable) state.chooseSidonEnhance(true)
+			else confirmDownload = true
+		}
+	)
+	Text(
+		text = stringResource(
+			if (state.sidonModelAvailable) R.string.sidon_hint_ready else R.string.sidon_hint
+		),
+		style = MaterialTheme.typography.bodySmall,
+		color = MaterialTheme.colorScheme.onSurfaceVariant,
+		modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+	)
+	if (confirmDownload) {
+		AlertDialog(
+			onDismissRequest = { confirmDownload = false },
+			title = { Text(stringResource(R.string.sidon_download_title)) },
+			text = { Text(stringResource(R.string.sidon_download_warning)) },
+			confirmButton = {
+				TextButton(onClick = {
+					confirmDownload = false
+					state.downloadSidonAndEnable()
+				}) { Text(stringResource(R.string.sidon_accept)) }
+			},
+			dismissButton = {
+				TextButton(onClick = { confirmDownload = false }) {
+					Text(stringResource(R.string.cancel))
+				}
+			}
+		)
+	}
+	if (state.sidonDownloadActive || state.sidonDownloadComplete || state.sidonDownloadError != null) {
+		val downloading = state.sidonDownloadActive
+		AlertDialog(
+			onDismissRequest = {
+				if (downloading) state.cancelSidonDownload()
+				else state.dismissSidonDownloadMessage()
+			},
+			title = {
+				Text(
+					stringResource(
+						when {
+							downloading -> R.string.sidon_download_title
+							state.sidonDownloadError != null -> R.string.sidon_download_failed
+							else -> R.string.sidon_download_complete
+						}
+					)
+				)
+			},
+			text = {
+				Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+					when {
+						downloading -> {
+							LinearProgressIndicator(
+								progress = { state.sidonDownloadPercent / 100f },
+								modifier = Modifier.fillMaxWidth()
+							)
+							Text(stringResource(R.string.sidon_download_progress, state.sidonDownloadPercent))
+						}
+						state.sidonDownloadError != null ->
+							Text(stringResource(R.string.sidon_download_error_detail, state.sidonDownloadError!!))
+						else -> Text(stringResource(R.string.sidon_download_activated))
+					}
+				}
+			},
+			confirmButton = {
+				TextButton(onClick = {
+					if (downloading) state.cancelSidonDownload()
+					else state.dismissSidonDownloadMessage()
+				}) {
+					Text(stringResource(if (downloading) R.string.cancel else R.string.about_close))
+				}
+			}
+		)
 	}
 }
 

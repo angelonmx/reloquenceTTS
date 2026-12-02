@@ -8,6 +8,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -57,6 +59,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 
 	private var pendingSync: kotlinx.coroutines.Job? = null
 	private var pendingDictionary = false
+	private var sidonDownloadJob: Job? = null
 
 	/**
 	 * 4.3: la pantalla esta atenta a los cambios de los ajustes, y no
@@ -98,6 +101,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		SettingsSignal.removeWatcher(onSettingsChanged)
 		pendingSync?.cancel()
 		pendingSync = null
+		cancelSidonDownload()
 		preview?.close()
 		preview = null
 	}
@@ -248,6 +252,19 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		private set
 
 	var hdEnhance by mutableStateOf(settings.hdEnhance)
+		private set
+
+	var sidonEnhance by mutableStateOf(settings.sidonEnhance && SidonModels.isInstalled(app))
+		private set
+	var sidonModelAvailable by mutableStateOf(SidonModels.isInstalled(app))
+		private set
+	var sidonDownloadActive by mutableStateOf(false)
+		private set
+	var sidonDownloadComplete by mutableStateOf(false)
+		private set
+	var sidonDownloadError by mutableStateOf<String?>(null)
+		private set
+	var sidonDownloadPercent by mutableStateOf(0)
 		private set
 
 	var appLocale by mutableStateOf(settings.appLocale)
@@ -1651,6 +1668,8 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		warmthEnabled = settings.warmthEnabled
 		deesserEnabled = settings.deesserEnabled
 		hdEnhance = settings.hdEnhance
+		sidonModelAvailable = SidonModels.isInstalled(app)
+		sidonEnhance = settings.sidonEnhance && sidonModelAvailable
 		appLocale = settings.appLocale
 		fxProfile = settings.fxProfile
 		fxProfiles = settings.fxProfiles
@@ -2088,6 +2107,56 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		hdEnhance = on
 		settings.hdEnhance = on
 		markVoiceManual()
+	}
+
+	fun chooseSidonEnhance(on: Boolean) {
+		if (on && !sidonModelAvailable) return
+		sidonEnhance = on
+		settings.sidonEnhance = on
+		markVoiceManual()
+	}
+
+	fun downloadSidonAndEnable() {
+		if (sidonDownloadActive || sidonModelAvailable) {
+			if (sidonModelAvailable) chooseSidonEnhance(true)
+			return
+		}
+		sidonDownloadError = null
+		sidonDownloadComplete = false
+		sidonDownloadPercent = 0
+		sidonDownloadActive = true
+		sidonDownloadJob = viewModelScope.launch {
+			try {
+				SidonModels.download(app) { downloaded, total ->
+					withContext(Dispatchers.Main.immediate) {
+						sidonDownloadPercent =
+							((downloaded * 100L) / total.coerceAtLeast(1L)).toInt().coerceIn(0, 100)
+					}
+				}
+				sidonModelAvailable = true
+				chooseSidonEnhance(true)
+				sidonDownloadComplete = true
+			} catch (cancelled: CancellationException) {
+				throw cancelled
+			} catch (failure: Exception) {
+				if (sidonDownloadJob?.isCancelled == true) return@launch
+				Timber.e(failure, "falló la descarga del modelo Sidon")
+				sidonDownloadError = failure.message ?: app.getString(R.string.sidon_download_error)
+			} finally {
+				sidonDownloadActive = false
+				sidonDownloadJob = null
+			}
+		}
+	}
+
+	fun cancelSidonDownload() {
+		SidonModels.cancelDownload()
+		sidonDownloadJob?.cancel()
+	}
+
+	fun dismissSidonDownloadMessage() {
+		sidonDownloadComplete = false
+		sidonDownloadError = null
 	}
 
 	fun chooseAppLocale(tag: String) {
