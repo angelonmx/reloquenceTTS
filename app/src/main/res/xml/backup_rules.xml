@@ -3,5 +3,4 @@
      el registro de diagnóstico es del aparato y no viaja. -->
 <full-backup-content>
 	<exclude domain="file" path="diagnostico" />
-	<exclude domain="cache" path="." />
 </full-backup-content>
