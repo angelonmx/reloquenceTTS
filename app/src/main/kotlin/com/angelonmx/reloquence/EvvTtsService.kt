@@ -1667,50 +1667,7 @@ class EvvTtsService : TextToSpeechService() {
 		val terminal = if (silentPunct) "`p${pauseMs.coerceIn(1, 2000)}" else "."
 		val prosody = Prosody.natural()
 		val mixWith = s?.takeIf { it.mixEnabled && it.mixPartner != it.voice }
-		val fx = s?.let {
-			val bands = if (it.eqEnabled) it.eqBands() else null
-			val reverb = if (it.reverbEnabled) it.reverbLevel else 0
-			val bass = if (it.eqEnabled) it.bassDb else 0
-			val presence = if (it.eqEnabled) it.presenceDb else 0
-		val echo = if (it.echoEnabled) it.echoLevel else 0
-		AudioFx.Chain(
-				rateHz = target.sampleRateHz,
-				eqDb = bands,
-				reverbMix = reverb,
-				bassDb = bass,
-				presenceDb = presence,
-				echoMix = echo,
-				compress = it.compressorEnabled,
-				boostPercent = it.boostPercent,
-				gate = it.gateEnabled,
-				tremoloMix = it.tremoloLevel,
-				chorus = it.chorusEnabled,
-				crusher = it.crusherEnabled,
-				flanger = it.flangerEnabled,
-				exciterMix = it.exciterLevel,
-				warmth = it.warmthEnabled,
-				hdEnhance = it.hdEnhance,
-				deesser = it.deesserEnabled,
-				body = it.bodyEnabled,
-				echoDelayMs = it.echoTimeMs,
-				tremoloRateHz = it.tremoloRate / 10.0,
-				phaser = it.phaserEnabled,
-				vibratoMix = it.vibratoLevel,
-				ringmodMix = it.ringmodLevel,
-				fuzzMix = it.fuzzLevel,
-				wahMix = it.wahLevel,
-				maximizerMix = it.maximizerLevel,
-				tapeMix = it.tapeMix,
-				subBassMix = it.subBassMix,
-				reverbSize = it.reverbSize,
-				crusherBits = it.crusherBits,
-				deesserDepth = it.deesserDepth,
-				telephone = it.telephoneEnabled,
-				normalizer = it.normalizerEnabled,
-				highpass = it.highpassEnabled,
-				drive = it.driveEnabled
-			).takeUnless { chain -> chain.idle }
-		}
+		val fx = s?.fxChain(target.sampleRateHz)
 		diag(
 			"effects", "event" to "chain",
 			"session" to session.id.toString(),

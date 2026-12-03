@@ -64,7 +64,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
@@ -218,7 +222,7 @@ private fun SubHeader(title: String, onBack: () -> Unit) {
 			text = title,
 			style = MaterialTheme.typography.titleLarge,
 			textAlign = TextAlign.Center,
-			modifier = Modifier.weight(1f).padding(end = 16.dp)
+			modifier = Modifier.weight(1f).padding(end = 16.dp).semantics { heading() }
 		)
 	}
 }
@@ -235,7 +239,7 @@ private fun SectionHeader(title: String) {
 			.fillMaxWidth()
 			.background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
 			.padding(horizontal = 16.dp, vertical = 10.dp)
-			.clearAndSetSemantics { contentDescription = title }
+			.semantics { heading() }
 	)
 }
 
@@ -322,7 +326,7 @@ private fun CategoryCard(
 	Card(
 		modifier = Modifier
 			.fillMaxWidth()
-			.clickable(onClick = onClick)
+			.clickable(onClickLabel = stringResource(R.string.action_open), onClick = onClick)
 			.clearAndSetSemantics {
 				contentDescription = "$title. $subtitle"
 				role = Role.Button
@@ -1221,7 +1225,9 @@ private fun FxScreen(state: SettingsModel, modifier: Modifier = Modifier, onBack
 			Text(
 				text = msg,
 				style = MaterialTheme.typography.bodyMedium,
-				modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+				modifier = Modifier
+					.padding(horizontal = 16.dp, vertical = 4.dp)
+					.semantics { liveRegion = LiveRegionMode.Polite }
 			)
 		}
 		ActionRow(stringResource(R.string.fx_off_all), state::resetFx)
@@ -2549,6 +2555,7 @@ private fun UpdatesScreen(
 				modifier = Modifier
 					.fillMaxWidth()
 					.padding(horizontal = 16.dp, vertical = 12.dp)
+					.semantics { liveRegion = LiveRegionMode.Polite }
 			)
 		}
 		if (updates.available != null && !updates.busy) {
@@ -3038,7 +3045,7 @@ private val PAUSE_OPTIONS = listOf(0, 50, 100, 150, 200, 250, 300, 400, 500, 750
 
 private val EQ_DB_OPTIONS = (-12..12).toList()
 
-private val BITS_OPTIONS = listOf(4, 6, 8, 11, 14, 16)
+private val BITS_OPTIONS = listOf(4, 6, 8, 11, 14)
 
 private val REVERB_OPTIONS = (0..100 step 5).toList()
 
@@ -3142,7 +3149,7 @@ private fun ChoiceRow(
 		style = MaterialTheme.typography.bodyLarge,
 		modifier = Modifier
 			.fillMaxWidth()
-			.clickable { open = true }
+			.clickable(onClickLabel = stringResource(R.string.action_change)) { open = true }
 			.padding(horizontal = 16.dp, vertical = 14.dp)
 			.clearAndSetSemantics {
 				contentDescription = label
@@ -3248,7 +3255,7 @@ private fun ValueRow(label: String, value: String, onClick: () -> Unit) {
 		style = MaterialTheme.typography.bodyLarge,
 		modifier = Modifier
 			.fillMaxWidth()
-			.clickable(onClick = onClick)
+			.clickable(onClickLabel = stringResource(R.string.action_change), onClick = onClick)
 			.padding(horizontal = 16.dp, vertical = 14.dp)
 			.clearAndSetSemantics {
 				contentDescription = label

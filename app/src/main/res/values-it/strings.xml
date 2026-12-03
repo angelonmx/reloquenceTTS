@@ -438,4 +438,12 @@
 	<string name="update_notification_text">È disponibile una nuova versione: %1$s. Hai la %2$s.</string>
 	<string name="update_notification_failed_title">Impossibile installare l\'aggiornamento</string>
 	<string name="update_notification_failed_text">Apri Impostazioni > Aggiornamenti e riprova.</string>
+	<string name="action_open">Apri</string>
+	<string name="action_change">Modifica</string>
+	<string name="sample_rate_hint">A 22.050 Hz la voce a banda larga completa viene mantenuta e il miglioramento delle consonanti si adatta a ogni frequenza. 8.000 e 11.025 Hz limitano gli acuti. Frequenze più alte non aggiungono dettagli che il motore non genera.</string>
+	<string name="about_tarsos_notice">Gli effetti audio includono TarsosDSP 2.5, di Joren Six, con licenza GPL-3.0. Il programma è distribuito a tali condizioni, può essere condiviso secondo la licenza ed è fornito senza garanzia. Il codice sorgente è disponibile su GitHub.</string>
+	<string name="about_tarsos_source">Codice sorgente su GitHub</string>
+	<string name="about_tarsos_license_title">GNU General Public License versione 3</string>
+	<string name="about_tarsos_license_loading">Caricamento della licenza…</string>
+	<string name="about_tarsos_license_error">Impossibile aprire la copia inclusa della licenza. Vedi https://www.gnu.org/licenses/gpl-3.0.html.</string>
 </resources>

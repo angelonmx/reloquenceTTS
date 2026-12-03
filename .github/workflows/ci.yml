@@ -23,6 +23,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
 
       - name: Instala Android SDK 36 y NDK 26.1
         run: |

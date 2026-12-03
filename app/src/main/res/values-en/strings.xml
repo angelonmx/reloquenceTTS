@@ -442,4 +442,6 @@
 	<string name="update_notification_text">A new version is available: %1$s. You have %2$s.</string>
 	<string name="update_notification_failed_title">Could not install the update</string>
 	<string name="update_notification_failed_text">Open Settings > Updates and try again.</string>
+	<string name="action_open">Open</string>
+	<string name="action_change">Change</string>
 </resources>
