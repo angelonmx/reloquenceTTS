@@ -446,4 +446,15 @@
 	<string name="action_change">Change</string>
 	<string name="slider_more">Increase a lot</string>
 	<string name="slider_less">Decrease a lot</string>
+	<string name="number_rules_title">Rules by number type</string>
+	<string name="number_type_short">Short numbers (1 to 3 digits)</string>
+	<string name="number_type_mid">Medium numbers (4 to 6 digits)</string>
+	<string name="number_type_long">Long numbers (7 digits or more, like phone numbers)</string>
+	<string name="number_rule_inherit">Same as the general grouping</string>
+	<string name="number_rule_native">Let the engine decide</string>
+	<string name="number_test_hint">Type numbers to test</string>
+	<string name="number_test_result">It will be read as: %1$s</string>
+	<string name="search_label">Search settings</string>
+	<string name="search_none">No results</string>
+	<string name="search_result">%1$s, in %2$s</string>
 </resources>

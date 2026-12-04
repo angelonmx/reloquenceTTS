@@ -278,6 +278,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		private set
 
 	var numberGroup by mutableStateOf(settings.numberGroup)
+	var numberRules by mutableStateOf(settings.numberRules.toList())
 		private set
 
 	var mixEnabled by mutableStateOf(settings.mixEnabled)
@@ -1618,6 +1619,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		skipParentheses = settings.skipParentheses
 		numberForceEnabled = settings.numberForceEnabled
 		numberGroup = settings.numberGroup
+		numberRules = settings.numberRules.toList()
 		mixEnabled = settings.mixEnabled
 		mixPartner = settings.mixPartner
 		mixInterval = settings.mixInterval
@@ -2136,6 +2138,14 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		numberGroup = if (group == Numbers.CORRIDO) Numbers.CORRIDO
 		else group.coerceIn(Numbers.MIN_GROUP, Numbers.MAX_GROUP)
 		settings.numberGroup = numberGroup
+	}
+
+	fun chooseNumberRule(type: Int, rule: Int) {
+		val next = numberRules.toMutableList()
+		while (next.size < Numbers.TYPE_COUNT) next.add(Numbers.INHERIT)
+		next[type] = rule
+		numberRules = next
+		settings.numberRules = next.toIntArray()
 	}
 
 	fun chooseMixEnabled(on: Boolean) {
@@ -2735,7 +2745,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		val punctuated = Punctuation.apply(symbols, punctEnabled, punctLevel, tag)
 		val unparened = if (skipParentheses) TextFixes.withoutParens(punctuated) else punctuated
 		val fixed = TextFixes.apply(unparened, tag)
-		val numbered = Numbers.apply(fixed, numberForceEnabled, numberGroup)
+		val numbered = Numbers.applyRules(fixed, numberForceEnabled, numberGroup, numberRules.toIntArray())
 		// 5.3: el prefijo de prosodia y el reinicio de voz los compone
 		// [Emission] dentro de [EvvPreview]. Antes se pegaba aquí y el
 		// reinicio se añadía otra vez, así que la muestra no sonaba

@@ -447,4 +447,15 @@
 	<string name="about_tarsos_license_error">Не удалось открыть встроенную копию лицензии. См. https://www.gnu.org/licenses/gpl-3.0.html.</string>
 	<string name="slider_more">Увеличить сильно</string>
 	<string name="slider_less">Уменьшить сильно</string>
+	<string name="number_rules_title">Правила по типу числа</string>
+	<string name="number_type_short">Короткие числа (1–3 цифры)</string>
+	<string name="number_type_mid">Средние числа (4–6 цифр)</string>
+	<string name="number_type_long">Длинные числа (7 цифр и больше, например телефоны)</string>
+	<string name="number_rule_inherit">Как общая группировка</string>
+	<string name="number_rule_native">Пусть решает движок</string>
+	<string name="number_test_hint">Введите числа для проверки</string>
+	<string name="number_test_result">Прочитается так: %1$s</string>
+	<string name="search_label">Поиск настроек</string>
+	<string name="search_none">Ничего не найдено</string>
+	<string name="search_result">%1$s, в разделе %2$s</string>
 </resources>

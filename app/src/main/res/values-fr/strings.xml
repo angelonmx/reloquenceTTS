@@ -448,4 +448,15 @@
 	<string name="about_tarsos_license_error">Impossible d’ouvrir la copie de la licence incluse. Voir https://www.gnu.org/licenses/gpl-3.0.html.</string>
 	<string name="slider_more">Augmenter beaucoup</string>
 	<string name="slider_less">Diminuer beaucoup</string>
+	<string name="number_rules_title">Règles par type de nombre</string>
+	<string name="number_type_short">Nombres courts (1 à 3 chiffres)</string>
+	<string name="number_type_mid">Nombres moyens (4 à 6 chiffres)</string>
+	<string name="number_type_long">Nombres longs (7 chiffres ou plus, comme les téléphones)</string>
+	<string name="number_rule_inherit">Comme le groupement général</string>
+	<string name="number_rule_native">Laisser le moteur décider</string>
+	<string name="number_test_hint">Saisissez des nombres pour tester</string>
+	<string name="number_test_result">Sera lu ainsi : %1$s</string>
+	<string name="search_label">Rechercher un réglage</string>
+	<string name="search_none">Aucun résultat</string>
+	<string name="search_result">%1$s, dans %2$s</string>
 </resources>

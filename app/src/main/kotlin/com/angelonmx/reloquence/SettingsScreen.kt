@@ -214,6 +214,46 @@ fun SettingsScreen(
 	}
 }
 
+@Composable
+private fun SubHeaderSmall(title: String) {
+	Text(
+		text = title,
+		style = MaterialTheme.typography.titleSmall,
+		modifier = Modifier
+			.padding(start = 16.dp, end = 16.dp, top = 8.dp)
+			.semantics { heading() }
+	)
+}
+
+/** Apartado y texto de cada ajuste para el buscador. */
+private data class SearchEntry(val route: String, val labelRes: Int)
+
+private val SEARCH_INDEX = listOf(
+	"voz" to R.string.voice_label, "voz" to R.string.language_label, "voz" to R.string.gender_label,
+	"voz" to R.string.sample_rate_label, "voz" to R.string.body_label, "voz" to R.string.sub_bass_label,
+	"voz" to R.string.voice_mix_label, "voz" to R.string.mix_interval_label, "voz" to R.string.voice_profile_label,
+	"pron" to R.string.pauses_label, "pron" to R.string.pause_duration_label, "pron" to R.string.abbreviations_label,
+	"pron" to R.string.ignore_voice_tags_label, "pron" to R.string.autodetect_label, "pron" to R.string.skip_parens_label,
+	"pron" to R.string.number_force_label, "pron" to R.string.number_group_label, "pron" to R.string.emoji_label,
+	"pron" to R.string.unicode_symbols_label, "pron" to R.string.punct_process_label, "pron" to R.string.punct_level_label,
+	"fx" to R.string.eq_label, "fx" to R.string.bass_label, "fx" to R.string.presence_label,
+	"fx" to R.string.highpass_label, "fx" to R.string.exciter_label, "fx" to R.string.warmth_label,
+	"fx" to R.string.deesser_label, "fx" to R.string.hd_enhance_label, "fx" to R.string.reverb_label,
+	"fx" to R.string.echo_label, "fx" to R.string.compressor_label, "fx" to R.string.boost_label,
+	"fx" to R.string.gate_label, "fx" to R.string.normalizer_label, "fx" to R.string.tremolo_label,
+	"fx" to R.string.chorus_label, "fx" to R.string.crusher_label, "fx" to R.string.flanger_label,
+	"fx" to R.string.phaser_label, "fx" to R.string.vibrato_label, "fx" to R.string.ringmod_label,
+	"fx" to R.string.fuzz_label, "fx" to R.string.wah_label, "fx" to R.string.maximizer_label,
+	"fx" to R.string.tape_label, "fx" to R.string.telephone_label, "fx" to R.string.drive_label,
+	"fx" to R.string.fx_profile_label
+).map { SearchEntry(it.first, it.second) }
+
+private fun routeTitleRes(route: String): Int = when (route) {
+	"voz" -> R.string.category_voice
+	"pron" -> R.string.category_reading
+	else -> R.string.category_fx
+}
+
 /** Encabezado de apartado, igual en todos: atrás arriba a la
  *  izquierda y título en medio, pegadito a la barra de estado. */
 @Composable
@@ -260,6 +300,39 @@ private fun MainScreen(modifier: Modifier = Modifier, onOpen: (String) -> Unit) 
 			.padding(16.dp),
 		verticalArrangement = Arrangement.spacedBy(12.dp)
 	) {
+		var query by remember { mutableStateOf("") }
+		OutlinedTextField(
+			value = query,
+			onValueChange = { query = it },
+			label = { Text(stringResource(R.string.search_label)) },
+			singleLine = true,
+			modifier = Modifier.fillMaxWidth()
+		)
+		if (query.isNotBlank()) {
+			val q = query.trim()
+			val hits = SEARCH_INDEX
+				.map { it to stringResource(it.labelRes) }
+				.filter { it.second.contains(q, ignoreCase = true) }
+				.distinctBy { it.second }
+			if (hits.isEmpty()) {
+				Text(
+					text = stringResource(R.string.search_none),
+					style = MaterialTheme.typography.bodyLarge,
+					modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+				)
+			}
+			for ((entry, label) in hits) {
+				val where = stringResource(routeTitleRes(entry.route))
+				Text(
+					text = stringResource(R.string.search_result, label, where),
+					style = MaterialTheme.typography.bodyLarge,
+					modifier = Modifier
+						.fillMaxWidth()
+						.clickable(onClickLabel = stringResource(R.string.action_open)) { onOpen(entry.route) }
+						.padding(vertical = 12.dp)
+				)
+			}
+		}
 		CategoryCard(
 			title = stringResource(R.string.category_voice),
 			subtitle = stringResource(R.string.category_voice_hint),
@@ -894,6 +967,65 @@ private fun PronScreen(state: SettingsModel, modifier: Modifier = Modifier, onBa
 				chosen = if (state.numberGroup == Numbers.CORRIDO) 10 else (state.numberGroup - 1).coerceIn(0, 9),
 				onChoose = { at -> state.chooseNumberGroup(if (at == 10) Numbers.CORRIDO else at + 1) }
 			)
+			SubHeaderSmall(stringResource(R.string.number_rules_title))
+			val ruleOptions = listOf(
+				stringResource(R.string.number_rule_inherit),
+				stringResource(R.string.number_rule_native)
+			) + (1..10).map { stringResource(R.string.number_group_n, it) }
+			val typeLabels = listOf(
+				stringResource(R.string.number_type_short),
+				stringResource(R.string.number_type_mid),
+				stringResource(R.string.number_type_long)
+			)
+			for (type in 0 until Numbers.TYPE_COUNT) {
+				val rule = state.numberRules.getOrElse(type) { Numbers.INHERIT }
+				ChoiceRow(
+					label = typeLabels[type],
+					options = ruleOptions,
+					chosen = when (rule) {
+						Numbers.INHERIT -> 0
+						Numbers.NATIVE -> 1
+						else -> rule.coerceIn(1, 10) + 1
+					},
+					onChoose = { at ->
+						state.chooseNumberRule(
+							type,
+							when (at) {
+								0 -> Numbers.INHERIT
+								1 -> Numbers.NATIVE
+								else -> at - 1
+							}
+						)
+					}
+				)
+			}
+			var numberSample by remember { mutableStateOf("") }
+			OutlinedTextField(
+				value = numberSample,
+				onValueChange = { numberSample = it },
+				label = { Text(stringResource(R.string.number_test_hint)) },
+				singleLine = true,
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(horizontal = 16.dp, vertical = 4.dp)
+			)
+			if (numberSample.isNotBlank()) {
+				Text(
+					text = stringResource(
+						R.string.number_test_result,
+						Numbers.applyRules(
+							numberSample,
+							true,
+							state.numberGroup,
+							state.numberRules.toIntArray()
+						)
+					),
+					style = MaterialTheme.typography.bodyMedium,
+					modifier = Modifier
+						.padding(horizontal = 16.dp, vertical = 4.dp)
+						.semantics { liveRegion = LiveRegionMode.Polite }
+				)
+			}
 		}
 		SectionHeader(stringResource(R.string.section_punctuation))
 		SwitchRow(

@@ -1696,6 +1696,7 @@ class EvvTtsService : TextToSpeechService() {
 			skipParens = skipParens,
 			numbersOn = numOn,
 			numberGroup = numGroup,
+			numberRules = s?.numberRules ?: IntArray(Numbers.TYPE_COUNT) { Numbers.INHERIT },
 			silentPunct = silentPunct,
 			pauseMs = pauseMs,
 			tag = Eci.localeOf(safe)?.first ?: "eng"

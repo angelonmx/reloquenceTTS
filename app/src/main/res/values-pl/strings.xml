@@ -447,4 +447,15 @@
 	<string name="about_tarsos_license_error">Nie udało się otworzyć dołączonej kopii licencji. Zobacz https://www.gnu.org/licenses/gpl-3.0.html.</string>
 	<string name="slider_more">Zwiększ mocno</string>
 	<string name="slider_less">Zmniejsz mocno</string>
+	<string name="number_rules_title">Reguły dla typu liczby</string>
+	<string name="number_type_short">Krótkie liczby (1 do 3 cyfr)</string>
+	<string name="number_type_mid">Średnie liczby (4 do 6 cyfr)</string>
+	<string name="number_type_long">Długie liczby (7 cyfr lub więcej, jak telefony)</string>
+	<string name="number_rule_inherit">Jak ogólne grupowanie</string>
+	<string name="number_rule_native">Pozwól silnikowi zdecydować</string>
+	<string name="number_test_hint">Wpisz liczby, aby przetestować</string>
+	<string name="number_test_result">Zostanie odczytane tak: %1$s</string>
+	<string name="search_label">Szukaj ustawień</string>
+	<string name="search_none">Brak wyników</string>
+	<string name="search_result">%1$s, w %2$s</string>
 </resources>

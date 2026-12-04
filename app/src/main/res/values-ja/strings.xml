@@ -447,4 +447,15 @@
 	<string name="about_tarsos_license_error">同梱されているライセンスのコピーを開けませんでした。https://www.gnu.org/licenses/gpl-3.0.html をご覧ください。</string>
 	<string name="slider_more">大きく上げる</string>
 	<string name="slider_less">大きく下げる</string>
+	<string name="number_rules_title">数字の種類ごとの規則</string>
+	<string name="number_type_short">短い数字（1〜3桁）</string>
+	<string name="number_type_mid">中くらいの数字（4〜6桁）</string>
+	<string name="number_type_long">長い数字（7桁以上、電話番号など）</string>
+	<string name="number_rule_inherit">全体の区切りと同じ</string>
+	<string name="number_rule_native">エンジンに任せる</string>
+	<string name="number_test_hint">試す数字を入力</string>
+	<string name="number_test_result">次のように読まれます：%1$s</string>
+	<string name="search_label">設定を検索</string>
+	<string name="search_none">見つかりません</string>
+	<string name="search_result">%1$s、%2$s内</string>
 </resources>

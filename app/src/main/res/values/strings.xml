@@ -445,4 +445,15 @@
 	<string name="action_change">Cambiar</string>
 	<string name="slider_more">Subir mucho</string>
 	<string name="slider_less">Bajar mucho</string>
+	<string name="number_rules_title">Reglas por tipo de número</string>
+	<string name="number_type_short">Números cortos (1 a 3 dígitos)</string>
+	<string name="number_type_mid">Números medianos (4 a 6 dígitos)</string>
+	<string name="number_type_long">Números largos (7 dígitos o más, como teléfonos)</string>
+	<string name="number_rule_inherit">Como el grupo general</string>
+	<string name="number_rule_native">Que lo decida el motor</string>
+	<string name="number_test_hint">Escribe números para probar</string>
+	<string name="number_test_result">Se leerá así: %1$s</string>
+	<string name="search_label">Buscar ajustes</string>
+	<string name="search_none">Sin resultados</string>
+	<string name="search_result">%1$s, en %2$s</string>
 </resources>

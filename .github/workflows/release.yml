@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Etiqueta de la release (ej. v1.1.12)'
+        description: 'Etiqueta de la release (ej. v1.2.0)'
         required: true
-        default: 'v1.1.12'
+        default: 'v1.2.0'
 
 permissions:
   contents: write
@@ -121,7 +121,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Reloquence ${{ github.event.inputs.tag }}
           body: |
-            Versión 1.1.12 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions.
+            Versión 1.2.0 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions.
 
             Ajustes con muchas opciones (velocidad, volumen, tono, ecualizador) como deslizadores accesibles con acciones Subir mucho y Bajar mucho para TalkBack.
 

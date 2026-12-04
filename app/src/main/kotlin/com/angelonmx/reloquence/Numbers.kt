@@ -30,6 +30,52 @@ object Numbers {
 	const val MIN_GROUP = 1
 	const val MAX_GROUP = 10
 
+	/** La regla de un tipo de número sigue al grupo general. */
+	const val INHERIT = -1
+
+	/** La regla de un tipo de número deja el texto al motor. */
+	const val NATIVE = -2
+
+	/** Tipos por largo de la corrida de dígitos: cortos (1 a 3),
+	 *  medianos (4 a 6) y largos (7 o más: teléfonos, cuentas). */
+	const val TYPE_SHORT = 0
+	const val TYPE_MID = 1
+	const val TYPE_LONG = 2
+	const val TYPE_COUNT = 3
+
+	fun typeOf(length: Int): Int = when {
+		length <= 3 -> TYPE_SHORT
+		length <= 6 -> TYPE_MID
+		else -> TYPE_LONG
+	}
+
+	/** Como [apply] pero con una regla por tipo de número.
+	 *  [rules] tiene [TYPE_COUNT] valores: [INHERIT], [NATIVE] o
+	 *  un grupo de 1 a 10. Con el grupo general en corrido se
+	 *  pega primero lo separado. */
+	fun applyRules(text: String, enabled: Boolean, group: Int, rules: IntArray): String {
+		if (!enabled || text.isEmpty()) return text
+		val base = if (group == CORRIDO) joinSpaced(text) else text
+		if (rules.all { it == INHERIT }) {
+			return if (group == CORRIDO) base else splitGroups(base, group.coerceIn(MIN_GROUP, MAX_GROUP))
+		}
+		return PURE_RUN.replace(base) { m ->
+			if (m.groupValues[1].isNotEmpty()) return@replace m.value
+			val run = m.groupValues[2]
+			val rule = rules.getOrElse(typeOf(run.length)) { INHERIT }
+			val eff = if (rule == INHERIT) group else rule
+			when {
+				eff == NATIVE || eff == CORRIDO -> run
+				else -> chunk(run, eff.coerceIn(MIN_GROUP, MAX_GROUP))
+			}
+		}
+	}
+
+	private fun chunk(run: String, size: Int): String {
+		if (run.length <= size) return run
+		return run.chunked(size).joinToString(" ")
+	}
+
 	/** [text] con los números forzados al grupo pedido.
 	 *  [group] de 1 a 10 parte, [CORRIDO] pega. */
 	fun apply(text: String, enabled: Boolean, group: Int): String {

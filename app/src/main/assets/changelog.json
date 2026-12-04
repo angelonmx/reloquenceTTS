@@ -3,59 +3,79 @@
   "editions": {
     "full": [
       {
-        "versionName": "1.1.12",
-        "versionCode": 1112,
+        "versionName": "1.2.0",
+        "versionCode": 1200,
         "date": "2026-12-03",
         "notes": {
           "es": [
             "Los valores con muchas opciones (velocidad, volumen, tono, ecualizador...) ahora son deslizadores accesibles: TalkBack avanza de uno en uno y ofrece las acciones Subir mucho y Bajar mucho.",
             "La prueba de voz está arriba en la pantalla de Voz. Si cambias un ajuste mientras suena, se repite enseguida con el cambio.",
-            "El eco y la reverberación se oyen hasta el final de cada frase, sin cortarse con la última palabra."
+            "El eco y la reverberación se oyen hasta el final de cada frase, sin cortarse con la última palabra.",
+            "Reglas por tipo de número: elige cómo se leen los números cortos, medianos y largos (como teléfonos), con una prueba al instante de cómo sonarán.",
+            "Buscador de ajustes en la pantalla principal: escribe y abre directo el ajuste."
           ],
           "en": [
             "Settings with many options (speed, volume, pitch, equalizer...) are now accessible sliders: TalkBack moves one step at a time and offers Increase a lot and Decrease a lot actions.",
             "The voice test is at the top of the Voice screen. If you change a setting while it plays, it restarts right away with the change.",
-            "Echo and reverb now ring out to the end of each phrase instead of being cut off with the last word."
+            "Echo and reverb now ring out to the end of each phrase instead of being cut off with the last word.",
+            "Rules by number type: choose how short, medium and long numbers (like phone numbers) are read, with an instant test of how they will sound.",
+            "Settings search on the main screen: type and jump straight to the setting."
           ],
           "pt": [
             "As definições com muitas opções (velocidade, volume, tom, equalizador...) são agora deslizadores acessíveis: o TalkBack avança um passo de cada vez e oferece as ações Aumentar muito e Diminuir muito.",
             "O teste de voz está no topo do ecrã Voz. Se alterar uma definição enquanto fala, repete logo com a alteração.",
-            "O eco e a reverberação ouvem-se até ao fim de cada frase, sem cortar com a última palavra."
+            "O eco e a reverberação ouvem-se até ao fim de cada frase, sem cortar com a última palavra.",
+            "Regras por tipo de número: escolha como são lidos os números curtos, médios e longos (como telefones), com um teste imediato de como vão soar.",
+            "Pesquisa de definições no ecrã principal: escreva e abra diretamente a definição."
           ],
           "fr": [
             "Les réglages à nombreuses options (vitesse, volume, hauteur, égaliseur...) sont désormais des curseurs accessibles : TalkBack avance d’un pas à la fois et propose les actions Augmenter beaucoup et Diminuer beaucoup.",
             "Le test de la voix est en haut de l’écran Voix. Si vous changez un réglage pendant la lecture, elle reprend aussitôt avec le changement.",
-            "L’écho et la réverbération vont maintenant jusqu’au bout de chaque phrase, sans être coupés avec le dernier mot."
+            "L’écho et la réverbération vont maintenant jusqu’au bout de chaque phrase, sans être coupés avec le dernier mot.",
+            "Règles par type de nombre : choisissez comment sont lus les nombres courts, moyens et longs (comme les téléphones), avec un test immédiat du rendu.",
+            "Recherche de réglages sur l'écran principal : saisissez et ouvrez directement le réglage."
           ],
           "it": [
             "Le impostazioni con molte opzioni (velocità, volume, tono, equalizzatore...) sono ora cursori accessibili: TalkBack avanza un passo alla volta e offre le azioni Aumenta molto e Diminuisci molto.",
             "La prova della voce è in cima alla schermata Voce. Se cambi un’impostazione mentre suona, riparte subito con la modifica.",
-            "Eco e riverbero si sentono fino alla fine di ogni frase, senza essere tagliati con l’ultima parola."
+            "Eco e riverbero si sentono fino alla fine di ogni frase, senza essere tagliati con l’ultima parola.",
+            "Regole per tipo di numero: scegli come vengono letti i numeri brevi, medi e lunghi (come i telefoni), con una prova immediata del risultato.",
+            "Ricerca delle impostazioni nella schermata principale: scrivi e apri subito l'impostazione."
           ],
           "de": [
             "Einstellungen mit vielen Optionen (Tempo, Lautstärke, Tonhöhe, Equalizer...) sind jetzt barrierefreie Schieberegler: TalkBack geht Schritt für Schritt und bietet die Aktionen Stark erhöhen und Stark verringern an.",
             "Der Stimmtest steht oben im Bildschirm Stimme. Wenn Sie eine Einstellung ändern, während er läuft, startet er sofort mit der Änderung neu.",
-            "Echo und Hall klingen jetzt bis zum Ende jedes Satzes aus, statt mit dem letzten Wort abgeschnitten zu werden."
+            "Echo und Hall klingen jetzt bis zum Ende jedes Satzes aus, statt mit dem letzten Wort abgeschnitten zu werden.",
+            "Regeln je Zahlentyp: Legen Sie fest, wie kurze, mittlere und lange Zahlen (etwa Telefonnummern) gelesen werden, mit sofortigem Test.",
+            "Einstellungssuche auf dem Hauptbildschirm: tippen und direkt zur Einstellung springen."
           ],
           "pl": [
             "Ustawienia z wieloma opcjami (szybkość, głośność, wysokość, korektor...) to teraz dostępne suwaki: TalkBack przesuwa o jeden krok i oferuje akcje Zwiększ mocno oraz Zmniejsz mocno.",
             "Test głosu jest na górze ekranu Głos. Jeśli zmienisz ustawienie podczas odtwarzania, test od razu rusza od nowa ze zmianą.",
-            "Echo i pogłos wybrzmiewają teraz do końca każdej frazy zamiast być ucinane razem z ostatnim słowem."
+            "Echo i pogłos wybrzmiewają teraz do końca każdej frazy zamiast być ucinane razem z ostatnim słowem.",
+            "Reguły dla typu liczby: wybierz, jak czytane są liczby krótkie, średnie i długie (np. telefony), z natychmiastowym testem brzmienia.",
+            "Wyszukiwarka ustawień na ekranie głównym: wpisz i przejdź prosto do ustawienia."
           ],
           "ru": [
             "Настройки с большим числом вариантов (скорость, громкость, высота, эквалайзер...) теперь доступные ползунки: TalkBack двигается по одному шагу и предлагает действия «Увеличить сильно» и «Уменьшить сильно».",
             "Проверка голоса находится вверху экрана «Голос». Если изменить настройку во время воспроизведения, проверка сразу запускается заново с изменением.",
-            "Эхо и реверберация теперь звучат до конца каждой фразы, а не обрываются на последнем слове."
+            "Эхо и реверберация теперь звучат до конца каждой фразы, а не обрываются на последнем слове.",
+            "Правила по типу числа: выберите, как читаются короткие, средние и длинные числа (например, телефоны), с мгновенной проверкой.",
+            "Поиск настроек на главном экране: введите запрос и сразу откройте нужную настройку."
           ],
           "tr": [
             "Çok seçenekli ayarlar (hız, ses düzeyi, perde, ekolayzır...) artık erişilebilir kaydırıcılardır: TalkBack birer adım ilerler ve Çok artır ile Çok azalt eylemlerini sunar.",
             "Ses denemesi Ses ekranının en üstündedir. Çalarken bir ayarı değiştirirseniz deneme değişiklikle hemen yeniden başlar.",
-            "Yankı ve yankılanma artık her cümlenin sonuna kadar duyulur, son kelimeyle birlikte kesilmez."
+            "Yankı ve yankılanma artık her cümlenin sonuna kadar duyulur, son kelimeyle birlikte kesilmez.",
+            "Sayı türüne göre kurallar: kısa, orta ve uzun sayıların (telefon gibi) nasıl okunacağını seçin, anında deneme ile.",
+            "Ana ekranda ayar arama: yazın ve doğrudan ayara gidin."
           ],
           "ja": [
             "選択肢の多い設定（速度、音量、ピッチ、イコライザーなど）は、アクセシブルなスライダーになりました。TalkBackでは1段階ずつ動き、「大きく上げる」「大きく下げる」の操作も使えます。",
             "音声テストは「音声」画面の先頭にあります。再生中に設定を変えると、その変更ですぐにやり直されます。",
-            "エコーとリバーブが、最後の言葉で切れずに各フレーズの終わりまで響きます。"
+            "エコーとリバーブが、最後の言葉で切れずに各フレーズの終わりまで響きます。",
+            "数字の種類ごとの規則：短い数字、中くらいの数字、長い数字（電話番号など）の読み方を選べ、すぐに試せます。",
+            "メイン画面に設定検索を追加：入力するとその設定を直接開けます。"
           ]
         }
       },
@@ -333,59 +353,79 @@
     ],
     "lite": [
       {
-        "versionName": "1.1.12",
-        "versionCode": 1112,
+        "versionName": "1.2.0",
+        "versionCode": 1200,
         "date": "2026-12-03",
         "notes": {
           "es": [
             "Los valores con muchas opciones (velocidad, volumen, tono, ecualizador...) ahora son deslizadores accesibles: TalkBack avanza de uno en uno y ofrece las acciones Subir mucho y Bajar mucho.",
             "La prueba de voz está arriba en la pantalla de Voz. Si cambias un ajuste mientras suena, se repite enseguida con el cambio.",
-            "El eco y la reverberación se oyen hasta el final de cada frase, sin cortarse con la última palabra."
+            "El eco y la reverberación se oyen hasta el final de cada frase, sin cortarse con la última palabra.",
+            "Reglas por tipo de número: elige cómo se leen los números cortos, medianos y largos (como teléfonos), con una prueba al instante de cómo sonarán.",
+            "Buscador de ajustes en la pantalla principal: escribe y abre directo el ajuste."
           ],
           "en": [
             "Settings with many options (speed, volume, pitch, equalizer...) are now accessible sliders: TalkBack moves one step at a time and offers Increase a lot and Decrease a lot actions.",
             "The voice test is at the top of the Voice screen. If you change a setting while it plays, it restarts right away with the change.",
-            "Echo and reverb now ring out to the end of each phrase instead of being cut off with the last word."
+            "Echo and reverb now ring out to the end of each phrase instead of being cut off with the last word.",
+            "Rules by number type: choose how short, medium and long numbers (like phone numbers) are read, with an instant test of how they will sound.",
+            "Settings search on the main screen: type and jump straight to the setting."
           ],
           "pt": [
             "As definições com muitas opções (velocidade, volume, tom, equalizador...) são agora deslizadores acessíveis: o TalkBack avança um passo de cada vez e oferece as ações Aumentar muito e Diminuir muito.",
             "O teste de voz está no topo do ecrã Voz. Se alterar uma definição enquanto fala, repete logo com a alteração.",
-            "O eco e a reverberação ouvem-se até ao fim de cada frase, sem cortar com a última palavra."
+            "O eco e a reverberação ouvem-se até ao fim de cada frase, sem cortar com a última palavra.",
+            "Regras por tipo de número: escolha como são lidos os números curtos, médios e longos (como telefones), com um teste imediato de como vão soar.",
+            "Pesquisa de definições no ecrã principal: escreva e abra diretamente a definição."
           ],
           "fr": [
             "Les réglages à nombreuses options (vitesse, volume, hauteur, égaliseur...) sont désormais des curseurs accessibles : TalkBack avance d’un pas à la fois et propose les actions Augmenter beaucoup et Diminuer beaucoup.",
             "Le test de la voix est en haut de l’écran Voix. Si vous changez un réglage pendant la lecture, elle reprend aussitôt avec le changement.",
-            "L’écho et la réverbération vont maintenant jusqu’au bout de chaque phrase, sans être coupés avec le dernier mot."
+            "L’écho et la réverbération vont maintenant jusqu’au bout de chaque phrase, sans être coupés avec le dernier mot.",
+            "Règles par type de nombre : choisissez comment sont lus les nombres courts, moyens et longs (comme les téléphones), avec un test immédiat du rendu.",
+            "Recherche de réglages sur l'écran principal : saisissez et ouvrez directement le réglage."
           ],
           "it": [
             "Le impostazioni con molte opzioni (velocità, volume, tono, equalizzatore...) sono ora cursori accessibili: TalkBack avanza un passo alla volta e offre le azioni Aumenta molto e Diminuisci molto.",
             "La prova della voce è in cima alla schermata Voce. Se cambi un’impostazione mentre suona, riparte subito con la modifica.",
-            "Eco e riverbero si sentono fino alla fine di ogni frase, senza essere tagliati con l’ultima parola."
+            "Eco e riverbero si sentono fino alla fine di ogni frase, senza essere tagliati con l’ultima parola.",
+            "Regole per tipo di numero: scegli come vengono letti i numeri brevi, medi e lunghi (come i telefoni), con una prova immediata del risultato.",
+            "Ricerca delle impostazioni nella schermata principale: scrivi e apri subito l'impostazione."
           ],
           "de": [
             "Einstellungen mit vielen Optionen (Tempo, Lautstärke, Tonhöhe, Equalizer...) sind jetzt barrierefreie Schieberegler: TalkBack geht Schritt für Schritt und bietet die Aktionen Stark erhöhen und Stark verringern an.",
             "Der Stimmtest steht oben im Bildschirm Stimme. Wenn Sie eine Einstellung ändern, während er läuft, startet er sofort mit der Änderung neu.",
-            "Echo und Hall klingen jetzt bis zum Ende jedes Satzes aus, statt mit dem letzten Wort abgeschnitten zu werden."
+            "Echo und Hall klingen jetzt bis zum Ende jedes Satzes aus, statt mit dem letzten Wort abgeschnitten zu werden.",
+            "Regeln je Zahlentyp: Legen Sie fest, wie kurze, mittlere und lange Zahlen (etwa Telefonnummern) gelesen werden, mit sofortigem Test.",
+            "Einstellungssuche auf dem Hauptbildschirm: tippen und direkt zur Einstellung springen."
           ],
           "pl": [
             "Ustawienia z wieloma opcjami (szybkość, głośność, wysokość, korektor...) to teraz dostępne suwaki: TalkBack przesuwa o jeden krok i oferuje akcje Zwiększ mocno oraz Zmniejsz mocno.",
             "Test głosu jest na górze ekranu Głos. Jeśli zmienisz ustawienie podczas odtwarzania, test od razu rusza od nowa ze zmianą.",
-            "Echo i pogłos wybrzmiewają teraz do końca każdej frazy zamiast być ucinane razem z ostatnim słowem."
+            "Echo i pogłos wybrzmiewają teraz do końca każdej frazy zamiast być ucinane razem z ostatnim słowem.",
+            "Reguły dla typu liczby: wybierz, jak czytane są liczby krótkie, średnie i długie (np. telefony), z natychmiastowym testem brzmienia.",
+            "Wyszukiwarka ustawień na ekranie głównym: wpisz i przejdź prosto do ustawienia."
           ],
           "ru": [
             "Настройки с большим числом вариантов (скорость, громкость, высота, эквалайзер...) теперь доступные ползунки: TalkBack двигается по одному шагу и предлагает действия «Увеличить сильно» и «Уменьшить сильно».",
             "Проверка голоса находится вверху экрана «Голос». Если изменить настройку во время воспроизведения, проверка сразу запускается заново с изменением.",
-            "Эхо и реверберация теперь звучат до конца каждой фразы, а не обрываются на последнем слове."
+            "Эхо и реверберация теперь звучат до конца каждой фразы, а не обрываются на последнем слове.",
+            "Правила по типу числа: выберите, как читаются короткие, средние и длинные числа (например, телефоны), с мгновенной проверкой.",
+            "Поиск настроек на главном экране: введите запрос и сразу откройте нужную настройку."
           ],
           "tr": [
             "Çok seçenekli ayarlar (hız, ses düzeyi, perde, ekolayzır...) artık erişilebilir kaydırıcılardır: TalkBack birer adım ilerler ve Çok artır ile Çok azalt eylemlerini sunar.",
             "Ses denemesi Ses ekranının en üstündedir. Çalarken bir ayarı değiştirirseniz deneme değişiklikle hemen yeniden başlar.",
-            "Yankı ve yankılanma artık her cümlenin sonuna kadar duyulur, son kelimeyle birlikte kesilmez."
+            "Yankı ve yankılanma artık her cümlenin sonuna kadar duyulur, son kelimeyle birlikte kesilmez.",
+            "Sayı türüne göre kurallar: kısa, orta ve uzun sayıların (telefon gibi) nasıl okunacağını seçin, anında deneme ile.",
+            "Ana ekranda ayar arama: yazın ve doğrudan ayara gidin."
           ],
           "ja": [
             "選択肢の多い設定（速度、音量、ピッチ、イコライザーなど）は、アクセシブルなスライダーになりました。TalkBackでは1段階ずつ動き、「大きく上げる」「大きく下げる」の操作も使えます。",
             "音声テストは「音声」画面の先頭にあります。再生中に設定を変えると、その変更ですぐにやり直されます。",
-            "エコーとリバーブが、最後の言葉で切れずに各フレーズの終わりまで響きます。"
+            "エコーとリバーブが、最後の言葉で切れずに各フレーズの終わりまで響きます。",
+            "数字の種類ごとの規則：短い数字、中くらいの数字、長い数字（電話番号など）の読み方を選べ、すぐに試せます。",
+            "メイン画面に設定検索を追加：入力するとその設定を直接開けます。"
           ]
         }
       },
