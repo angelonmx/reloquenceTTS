@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Etiqueta de la release (ej. v1.1.11)'
+        description: 'Etiqueta de la release (ej. v1.1.12)'
         required: true
-        default: 'v1.1.11'
+        default: 'v1.1.12'
 
 permissions:
   contents: write
@@ -121,11 +121,11 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Reloquence ${{ github.event.inputs.tag }}
           body: |
-            Versión 1.1.11 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions.
+            Versión 1.1.12 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions.
 
-            TalkBack: títulos de sección como encabezados, acciones anunciadas en las filas de ajustes y avisos automáticos del estado de actualizaciones e importaciones.
+            Ajustes con muchas opciones (velocidad, volumen, tono, ecualizador) como deslizadores accesibles con acciones Subir mucho y Bajar mucho para TalkBack.
 
-            Efectos: eco y flanger antes del limitador, una sola cadena de efectos para la vista previa y la lectura, y fuera la opción de 16 bits del bitcrusher que no hacía nada. Textos que faltaban completados en los otros ocho idiomas.
+            La prueba de voz sube al principio de la pantalla de Voz y se repite al cambiar un ajuste mientras suena. El eco y la reverberación se oyen hasta el final de cada frase.
 
             - Full: `com.angelonmx.reloquence`
             - Lite: `com.angelonmx.reloquence.lite`

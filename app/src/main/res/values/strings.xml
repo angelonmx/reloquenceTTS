@@ -443,4 +443,6 @@
 	<string name="update_notification_failed_text">Abre Ajustes > Actualizaciones e inténtalo de nuevo.</string>
 	<string name="action_open">Abrir</string>
 	<string name="action_change">Cambiar</string>
+	<string name="slider_more">Subir mucho</string>
+	<string name="slider_less">Bajar mucho</string>
 </resources>

@@ -444,4 +444,6 @@
 	<string name="update_notification_failed_text">Open Settings > Updates and try again.</string>
 	<string name="action_open">Open</string>
 	<string name="action_change">Change</string>
+	<string name="slider_more">Increase a lot</string>
+	<string name="slider_less">Decrease a lot</string>
 </resources>

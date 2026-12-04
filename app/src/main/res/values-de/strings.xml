@@ -446,4 +446,6 @@
 	<string name="about_tarsos_license_title">GNU General Public License Version 3</string>
 	<string name="about_tarsos_license_loading">Lizenz wird geladen…</string>
 	<string name="about_tarsos_license_error">Die mitgelieferte Kopie der Lizenz konnte nicht geöffnet werden. Siehe https://www.gnu.org/licenses/gpl-3.0.html.</string>
+	<string name="slider_more">Stark erhöhen</string>
+	<string name="slider_less">Stark verringern</string>
 </resources>

@@ -64,7 +64,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.runtime.mutableFloatStateOf
+import kotlin.math.roundToInt
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -371,6 +378,28 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 			.padding(bottom = 24.dp)
 	) {
 		SubHeader(stringResource(R.string.category_voice), onBack)
+		// 1.1.12: la prueba va arriba, junto a los controles que se juzgan.
+		SectionHeader(stringResource(R.string.voice_try_label))
+		var testText by remember { mutableStateOf("") }
+		OutlinedTextField(
+			value = testText,
+			onValueChange = { testText = it },
+			label = { Text(stringResource(R.string.voice_try_hint)) },
+			minLines = 2,
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(horizontal = 16.dp, vertical = 4.dp)
+		)
+		ActionRow(stringResource(R.string.voice_try_speak), {
+			state.sayCustom(testText)
+		})
+		// 4.0: muestra qué haría la detección con este texto
+		// (heurística instantánea, igual que la prueba).
+		Text(
+			text = state.describeDetection(testText),
+			style = MaterialTheme.typography.bodyMedium,
+			modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+		)
 		SectionHeader(stringResource(R.string.section_voice))
 		ChoiceRow(
 			label = stringResource(R.string.voice_label),
@@ -476,27 +505,6 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 			options = MIX_WORDS.map { stringResource(R.string.mix_words_value, it) },
 			chosen = nearest(MIX_WORDS, state.mixInterval),
 			onChoose = { state.chooseMixInterval(MIX_WORDS[it]) }
-		)
-		SectionHeader(stringResource(R.string.voice_try_label))
-		var testText by remember { mutableStateOf("") }
-		OutlinedTextField(
-			value = testText,
-			onValueChange = { testText = it },
-			label = { Text(stringResource(R.string.voice_try_hint)) },
-			minLines = 2,
-			modifier = Modifier
-				.fillMaxWidth()
-				.padding(horizontal = 16.dp, vertical = 4.dp)
-		)
-		ActionRow(stringResource(R.string.voice_try_speak), {
-			state.sayCustom(testText)
-		})
-		// 4.0: muestra qué haría la detección con este texto
-		// (heurística instantánea, igual que la prueba).
-		Text(
-			text = state.describeDetection(testText),
-			style = MaterialTheme.typography.bodyMedium,
-			modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
 		)
 		Row(
 			modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
@@ -3142,6 +3150,10 @@ private fun ChoiceRow(
 	chosen: Int,
 	onChoose: (Int) -> Unit
 ) {
+	if (options.size > SLIDER_MIN_OPTIONS) {
+		SliderRow(label, options, chosen, onChoose)
+		return
+	}
 	var open by remember { mutableStateOf(false) }
 	val now = options.getOrElse(chosen) { "" }
 	Text(
@@ -3201,6 +3213,69 @@ private fun ChoiceRow(
 					Text(stringResource(R.string.cancel))
 				}
 			}
+		)
+	}
+}
+
+/** Más opciones que esto y la fila es un deslizador, no una lista. */
+private const val SLIDER_MIN_OPTIONS = 12
+
+/**
+ * 1.1.12: una lista larga (velocidad 0-500, ecualizador de -12 a 12 dB...)
+ * se ajusta con un deslizador. Para TalkBack avanza de uno en uno, y las
+ * acciones "subir mucho" y "bajar mucho" saltan una décima del recorrido.
+ * El valor se guarda al soltar, no en cada paso.
+ */
+@Composable
+private fun SliderRow(
+	label: String,
+	options: List<String>,
+	chosen: Int,
+	onChoose: (Int) -> Unit
+) {
+	val last = (options.size - 1).coerceAtLeast(1)
+	val start = chosen.coerceIn(0, last)
+	var pos by remember(start) { mutableFloatStateOf(start.toFloat()) }
+	val index = pos.roundToInt().coerceIn(0, last)
+	val now = options.getOrElse(index) { "" }
+	val jump = (last / 10).coerceAtLeast(1)
+	val moreLabel = stringResource(R.string.slider_more)
+	val lessLabel = stringResource(R.string.slider_less)
+	fun commit(to: Int) {
+		val target = to.coerceIn(0, last)
+		pos = target.toFloat()
+		if (target != chosen) onChoose(target)
+	}
+	Column(
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(horizontal = 16.dp, vertical = 8.dp)
+	) {
+		Text(
+			text = stringResource(R.string.labelled_value, label, now),
+			style = MaterialTheme.typography.bodyLarge,
+			modifier = Modifier.clearAndSetSemantics { }
+		)
+		Slider(
+			value = pos,
+			onValueChange = { pos = it.roundToInt().toFloat() },
+			valueRange = 0f..last.toFloat(),
+			steps = (last - 1).coerceAtLeast(0),
+			onValueChangeFinished = { commit(pos.roundToInt()) },
+			colors = SliderDefaults.colors(
+				activeTickColor = Color.Transparent,
+				inactiveTickColor = Color.Transparent
+			),
+			modifier = Modifier
+				.fillMaxWidth()
+				.semantics {
+					contentDescription = label
+					stateDescription = now
+					customActions = listOf(
+						CustomAccessibilityAction(moreLabel) { commit(index + jump); true },
+						CustomAccessibilityAction(lessLabel) { commit(index - jump); true }
+					)
+				}
 		)
 	}
 }

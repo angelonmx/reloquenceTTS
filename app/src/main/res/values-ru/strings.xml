@@ -445,4 +445,6 @@
 	<string name="about_tarsos_license_title">Стандартная общественная лицензия GNU версии 3</string>
 	<string name="about_tarsos_license_loading">Загрузка лицензии…</string>
 	<string name="about_tarsos_license_error">Не удалось открыть встроенную копию лицензии. См. https://www.gnu.org/licenses/gpl-3.0.html.</string>
+	<string name="slider_more">Увеличить сильно</string>
+	<string name="slider_less">Уменьшить сильно</string>
 </resources>

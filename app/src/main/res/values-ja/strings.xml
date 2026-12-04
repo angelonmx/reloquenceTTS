@@ -445,4 +445,6 @@
 	<string name="about_tarsos_license_title">GNU一般公衆利用許諾契約書 バージョン3</string>
 	<string name="about_tarsos_license_loading">ライセンスを読み込んでいます…</string>
 	<string name="about_tarsos_license_error">同梱されているライセンスのコピーを開けませんでした。https://www.gnu.org/licenses/gpl-3.0.html をご覧ください。</string>
+	<string name="slider_more">大きく上げる</string>
+	<string name="slider_less">大きく下げる</string>
 </resources>

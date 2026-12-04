@@ -84,8 +84,14 @@ class SettingsModel(private val app: Application) : ViewModel() {
 			seenEpoch = SettingsSignal.epoch
 			seenDictionaryRevision = SettingsSignal.dictionaryRevision
 			reloadAll(withDictionary)
+			// 1.1.12: si la muestra aún está sonando, se repite con el cambio
+			// para oírlo enseguida, sin pulsar "Hablar" otra vez.
+			val again = lastPreviewText
+			if (again != null && preview?.playing == true) speakPipeline(again)
 		}
 	}
+
+	private var lastPreviewText: String? = null
 
 	/** Idioma de la vista previa actual. Normalmente es el del
 	 *  ajuste; la detección automática al probar lo puede mover. */
@@ -505,6 +511,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	}
 
 	fun stopSpeaking() {
+		lastPreviewText = null
 		preview?.stopSpeaking()
 	}
 
@@ -2588,7 +2595,10 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	 *  sí solo aquí; cada ajuste está en vigor en el momento en que
 	 *  se escribe, y así es como se escucha. */
 	fun sayCustom(text: String) {
-		if (text.isNotBlank()) speakPipeline(text)
+		if (text.isNotBlank()) {
+			lastPreviewText = text
+			speakPipeline(text)
+		}
 	}
 
 	/** Últimas emisiones del servicio, lo más reciente primero. */
