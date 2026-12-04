@@ -175,7 +175,7 @@ class EffectsChainTest {
 	@Test
 	fun silenceThroughEchoAndReverbRingsOutThenDecays() {
 		for (chain in listOf(plain(echo = 80), plain(reverb = 80))) {
-			val warm = run(chain, signal())
+			val warm = run(chain, signal().copyOf(rate * 2))
 			assertTrue(rms(warm, 0, rate) > 300.0)
 			val silence = ByteArray(chain.tailBytes)
 			chain.process(silence, silence.size)
