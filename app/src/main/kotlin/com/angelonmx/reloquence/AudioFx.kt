@@ -292,6 +292,18 @@ object AudioFx {
 		} else null
 		// Excitador pedido + realce HD moderado. La tasa de salida no
 		// debe convertirse en una subida desproporcionada de agudos.
+		/**
+		 * 1.1.12: cuántos bytes de silencio hay que pasar por la cadena al final
+		 * de una frase para que el eco y la reverberación se oigan hasta el
+		 * final en vez de cortarse con la última palabra. Cero sin eco ni reverb.
+		 */
+		val tailBytes: Int = run {
+			val ms = maxOf(
+				if (echoMix.coerceIn(0, 100) > 0) echoDelayMs.coerceIn(80, 600) * 2 else 0,
+				if (reverb != null) 300 else 0
+			).coerceAtMost(800)
+			(rateHz * ms / 1000) * 2
+		}
 		private val hd = if (hdEnhance) hdAmount(rateHz) else 0
 		private val exciter: Exciter? = run {
 			val total = exciterMix.coerceIn(0, 100) + hd * 30 / 100

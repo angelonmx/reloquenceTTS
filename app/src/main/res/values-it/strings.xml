@@ -446,4 +446,17 @@
 	<string name="about_tarsos_license_title">GNU General Public License versione 3</string>
 	<string name="about_tarsos_license_loading">Caricamento della licenza…</string>
 	<string name="about_tarsos_license_error">Impossibile aprire la copia inclusa della licenza. Vedi https://www.gnu.org/licenses/gpl-3.0.html.</string>
+	<string name="slider_more">Aumenta molto</string>
+	<string name="slider_less">Diminuisci molto</string>
+	<string name="number_rules_title">Regole per tipo di numero</string>
+	<string name="number_type_short">Numeri brevi (da 1 a 3 cifre)</string>
+	<string name="number_type_mid">Numeri medi (da 4 a 6 cifre)</string>
+	<string name="number_type_long">Numeri lunghi (7 cifre o più, come i telefoni)</string>
+	<string name="number_rule_inherit">Come il raggruppamento generale</string>
+	<string name="number_rule_native">Lascia decidere al motore</string>
+	<string name="number_test_hint">Scrivi dei numeri per provare</string>
+	<string name="number_test_result">Verrà letto così: %1$s</string>
+	<string name="search_label">Cerca impostazioni</string>
+	<string name="search_none">Nessun risultato</string>
+	<string name="search_result">%1$s, in %2$s</string>
 </resources>

@@ -84,8 +84,14 @@ class SettingsModel(private val app: Application) : ViewModel() {
 			seenEpoch = SettingsSignal.epoch
 			seenDictionaryRevision = SettingsSignal.dictionaryRevision
 			reloadAll(withDictionary)
+			// 1.1.12: si la muestra aún está sonando, se repite con el cambio
+			// para oírlo enseguida, sin pulsar "Hablar" otra vez.
+			val again = lastPreviewText
+			if (again != null && preview?.playing == true) speakPipeline(again)
 		}
 	}
+
+	private var lastPreviewText: String? = null
 
 	/** Idioma de la vista previa actual. Normalmente es el del
 	 *  ajuste; la detección automática al probar lo puede mover. */
@@ -272,6 +278,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		private set
 
 	var numberGroup by mutableStateOf(settings.numberGroup)
+	var numberRules by mutableStateOf(settings.numberRules.toList())
 		private set
 
 	var mixEnabled by mutableStateOf(settings.mixEnabled)
@@ -505,6 +512,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	}
 
 	fun stopSpeaking() {
+		lastPreviewText = null
 		preview?.stopSpeaking()
 	}
 
@@ -1611,6 +1619,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		skipParentheses = settings.skipParentheses
 		numberForceEnabled = settings.numberForceEnabled
 		numberGroup = settings.numberGroup
+		numberRules = settings.numberRules.toList()
 		mixEnabled = settings.mixEnabled
 		mixPartner = settings.mixPartner
 		mixInterval = settings.mixInterval
@@ -2131,6 +2140,14 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		settings.numberGroup = numberGroup
 	}
 
+	fun chooseNumberRule(type: Int, rule: Int) {
+		val next = numberRules.toMutableList()
+		while (next.size < Numbers.TYPE_COUNT) next.add(Numbers.INHERIT)
+		next[type] = rule
+		numberRules = next
+		settings.numberRules = next.toIntArray()
+	}
+
 	fun chooseMixEnabled(on: Boolean) {
 		mixEnabled = on
 		settings.mixEnabled = on
@@ -2588,7 +2605,10 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	 *  sí solo aquí; cada ajuste está en vigor en el momento en que
 	 *  se escribe, y así es como se escucha. */
 	fun sayCustom(text: String) {
-		if (text.isNotBlank()) speakPipeline(text)
+		if (text.isNotBlank()) {
+			lastPreviewText = text
+			speakPipeline(text)
+		}
 	}
 
 	/** Últimas emisiones del servicio, lo más reciente primero. */
@@ -2725,7 +2745,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		val punctuated = Punctuation.apply(symbols, punctEnabled, punctLevel, tag)
 		val unparened = if (skipParentheses) TextFixes.withoutParens(punctuated) else punctuated
 		val fixed = TextFixes.apply(unparened, tag)
-		val numbered = Numbers.apply(fixed, numberForceEnabled, numberGroup)
+		val numbered = Numbers.applyRules(fixed, numberForceEnabled, numberGroup, numberRules.toIntArray())
 		// 5.3: el prefijo de prosodia y el reinicio de voz los compone
 		// [Emission] dentro de [EvvPreview]. Antes se pegaba aquí y el
 		// reinicio se añadía otra vez, así que la muestra no sonaba

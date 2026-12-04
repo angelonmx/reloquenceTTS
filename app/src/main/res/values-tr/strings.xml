@@ -445,4 +445,17 @@
 	<string name="about_tarsos_license_title">GNU Genel Kamu Lisansı sürüm 3</string>
 	<string name="about_tarsos_license_loading">Lisans yükleniyor…</string>
 	<string name="about_tarsos_license_error">Lisansın birlikte gelen kopyası açılamadı. Bkz. https://www.gnu.org/licenses/gpl-3.0.html.</string>
+	<string name="slider_more">Çok artır</string>
+	<string name="slider_less">Çok azalt</string>
+	<string name="number_rules_title">Sayı türüne göre kurallar</string>
+	<string name="number_type_short">Kısa sayılar (1 ila 3 hane)</string>
+	<string name="number_type_mid">Orta sayılar (4 ila 6 hane)</string>
+	<string name="number_type_long">Uzun sayılar (7 veya daha fazla hane, telefon gibi)</string>
+	<string name="number_rule_inherit">Genel gruplama gibi</string>
+	<string name="number_rule_native">Motor karar versin</string>
+	<string name="number_test_hint">Denemek için sayı yazın</string>
+	<string name="number_test_result">Şöyle okunacak: %1$s</string>
+	<string name="search_label">Ayarlarda ara</string>
+	<string name="search_none">Sonuç yok</string>
+	<string name="search_result">%1$s, bölüm: %2$s</string>
 </resources>

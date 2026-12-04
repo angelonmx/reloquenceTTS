@@ -247,6 +247,24 @@ class EvvPreview(private val language: Int) {
 				written += wrote / BYTES_PER_FRAME
 			}
 		}
+		if (mine == generation && fx != null) {
+			// 1.1.12: la cola del eco y de la reverberación.
+			var left = fx.tailBytes and 1.inv()
+			while (left > 0 && mine == generation) {
+				val piece = minOf(left, buffer.size)
+				java.util.Arrays.fill(buffer, 0, piece, 0.toByte())
+				fx.process(buffer, piece)
+				var at = 0
+				while (at < piece && mine == generation) {
+					val wrote = t.write(buffer, at, piece - at)
+					if (wrote <= 0) break
+					at += wrote
+					bytesPlayed += wrote
+					written += wrote / BYTES_PER_FRAME
+				}
+				left -= piece
+			}
+		}
 		if (mine == generation) {
 			// Se esperó antes de detener en lugar de después.
 			// El track sostiene la mayoría de un segundo, que es

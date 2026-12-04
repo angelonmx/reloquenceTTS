@@ -20,6 +20,7 @@ internal class TtsTextPipeline(
 	private val skipParens: Boolean,
 	private val numbersOn: Boolean,
 	private val numberGroup: Int,
+	private val numberRules: IntArray = IntArray(Numbers.TYPE_COUNT) { Numbers.INHERIT },
 	private val silentPunct: Boolean,
 	private val pauseMs: Int,
 	private val tag: String
@@ -33,7 +34,7 @@ internal class TtsTextPipeline(
 		if (punctOn) out = step(out) { Punctuation.apply(it, true, punctLevel, tag) }
 		if (silentPunct) out = step(out) { Punctuation.silence(it, pauseMs) }
 		out = step(out) { TextFixes.apply(it, tag) }
-		out = step(out) { Numbers.apply(it, numbersOn, numberGroup) }
+		out = step(out) { Numbers.applyRules(it, numbersOn, numberGroup, numberRules) }
 		return out
 	}
 

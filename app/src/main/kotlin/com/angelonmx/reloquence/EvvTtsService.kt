@@ -1696,6 +1696,7 @@ class EvvTtsService : TextToSpeechService() {
 			skipParens = skipParens,
 			numbersOn = numOn,
 			numberGroup = numGroup,
+			numberRules = s?.numberRules ?: IntArray(Numbers.TYPE_COUNT) { Numbers.INHERIT },
 			silentPunct = silentPunct,
 			pauseMs = pauseMs,
 			tag = Eci.localeOf(safe)?.first ?: "eng"
@@ -2238,6 +2239,17 @@ class EvvTtsService : TextToSpeechService() {
 				session.progress()
 				hold(pace, session)
 				if (isLast) {
+					// 1.1.12: la cola del eco y de la reverberación.
+					val tailFx = fx
+					var left = (tailFx?.tailBytes ?: 0) and 1.inv()
+					while (tailFx != null && left > 0 && session.alive) {
+						val piece = minOf(left, size)
+						java.util.Arrays.fill(current, 0, piece, 0.toByte())
+						tailFx.process(current, piece)
+						if (!output.audio(current, 0, piece)) break
+						pace.handed(piece)
+						left -= piece
+					}
 					natural = session.alive
 					break
 				}

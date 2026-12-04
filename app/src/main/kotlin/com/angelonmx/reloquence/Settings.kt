@@ -737,6 +737,21 @@ class Settings(context: Context) {
 			if (value == Numbers.CORRIDO) Numbers.CORRIDO else value.coerceIn(Numbers.MIN_GROUP, Numbers.MAX_GROUP)
 		).apply()
 
+	/** Regla por tipo de número (corto, mediano, largo): INHERIT
+	 *  sigue al grupo general, NATIVE lo deja al motor, o 1 a 10. */
+	var numberRules: IntArray
+		get() = IntArray(Numbers.TYPE_COUNT) { i ->
+			prefs.getInt(KEY_NUMBER_RULE + i, Numbers.INHERIT).let {
+				if (it == Numbers.INHERIT || it == Numbers.NATIVE) it
+				else it.coerceIn(Numbers.MIN_GROUP, Numbers.MAX_GROUP)
+			}
+		}
+		set(value) {
+			val e = prefs.edit()
+			for (i in 0 until Numbers.TYPE_COUNT) e.putInt(KEY_NUMBER_RULE + i, value.getOrElse(i) { Numbers.INHERIT })
+			e.apply()
+		}
+
 	/** Si la voz se alterna con otra cada tantas palabras. */
 	var mixEnabled: Boolean
 		get() = prefs.getBoolean(KEY_MIX_ENABLED, false)
@@ -787,6 +802,9 @@ class Settings(context: Context) {
 				.putBoolean(KEY_SKIP_PARENS, false)
 				.putBoolean(KEY_NUMBER_FORCE, false)
 				.putInt(KEY_NUMBER_GROUP, 1)
+				.putInt(KEY_NUMBER_RULE + 0, Numbers.INHERIT)
+				.putInt(KEY_NUMBER_RULE + 1, Numbers.INHERIT)
+				.putInt(KEY_NUMBER_RULE + 2, Numbers.INHERIT)
 		}
 	}
 
@@ -1373,6 +1391,7 @@ class Settings(context: Context) {
 		const val KEY_SKIP_PARENS = "skip_parens"
 		const val KEY_NUMBER_FORCE = "number_force"
 		const val KEY_NUMBER_GROUP = "number_group"
+		const val KEY_NUMBER_RULE = "number_rule_"
 		const val KEY_DICT_ORDER = "dict_order"
 		const val KEY_MIX_ENABLED = "mix_enabled"
 		const val KEY_MIX_PARTNER = "mix_partner"

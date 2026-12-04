@@ -64,7 +64,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.runtime.mutableFloatStateOf
+import kotlin.math.roundToInt
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -207,6 +214,46 @@ fun SettingsScreen(
 	}
 }
 
+@Composable
+private fun SubHeaderSmall(title: String) {
+	Text(
+		text = title,
+		style = MaterialTheme.typography.titleSmall,
+		modifier = Modifier
+			.padding(start = 16.dp, end = 16.dp, top = 8.dp)
+			.semantics { heading() }
+	)
+}
+
+/** Apartado y texto de cada ajuste para el buscador. */
+private data class SearchEntry(val route: String, val labelRes: Int)
+
+private val SEARCH_INDEX = listOf(
+	"voz" to R.string.voice_label, "voz" to R.string.language_label, "voz" to R.string.gender_label,
+	"voz" to R.string.sample_rate_label, "voz" to R.string.body_label, "voz" to R.string.sub_bass_label,
+	"voz" to R.string.voice_mix_label, "voz" to R.string.mix_interval_label, "voz" to R.string.voice_profile_label,
+	"pron" to R.string.pauses_label, "pron" to R.string.pause_duration_label, "pron" to R.string.abbreviations_label,
+	"pron" to R.string.ignore_voice_tags_label, "pron" to R.string.autodetect_label, "pron" to R.string.skip_parens_label,
+	"pron" to R.string.number_force_label, "pron" to R.string.number_group_label, "pron" to R.string.emoji_label,
+	"pron" to R.string.unicode_symbols_label, "pron" to R.string.punct_process_label, "pron" to R.string.punct_level_label,
+	"fx" to R.string.eq_label, "fx" to R.string.bass_label, "fx" to R.string.presence_label,
+	"fx" to R.string.highpass_label, "fx" to R.string.exciter_label, "fx" to R.string.warmth_label,
+	"fx" to R.string.deesser_label, "fx" to R.string.hd_enhance_label, "fx" to R.string.reverb_label,
+	"fx" to R.string.echo_label, "fx" to R.string.compressor_label, "fx" to R.string.boost_label,
+	"fx" to R.string.gate_label, "fx" to R.string.normalizer_label, "fx" to R.string.tremolo_label,
+	"fx" to R.string.chorus_label, "fx" to R.string.crusher_label, "fx" to R.string.flanger_label,
+	"fx" to R.string.phaser_label, "fx" to R.string.vibrato_label, "fx" to R.string.ringmod_label,
+	"fx" to R.string.fuzz_label, "fx" to R.string.wah_label, "fx" to R.string.maximizer_label,
+	"fx" to R.string.tape_label, "fx" to R.string.telephone_label, "fx" to R.string.drive_label,
+	"fx" to R.string.fx_profile_label
+).map { SearchEntry(it.first, it.second) }
+
+private fun routeTitleRes(route: String): Int = when (route) {
+	"voz" -> R.string.category_voice
+	"pron" -> R.string.category_reading
+	else -> R.string.category_fx
+}
+
 /** Encabezado de apartado, igual en todos: atrás arriba a la
  *  izquierda y título en medio, pegadito a la barra de estado. */
 @Composable
@@ -253,6 +300,39 @@ private fun MainScreen(modifier: Modifier = Modifier, onOpen: (String) -> Unit) 
 			.padding(16.dp),
 		verticalArrangement = Arrangement.spacedBy(12.dp)
 	) {
+		var query by remember { mutableStateOf("") }
+		OutlinedTextField(
+			value = query,
+			onValueChange = { query = it },
+			label = { Text(stringResource(R.string.search_label)) },
+			singleLine = true,
+			modifier = Modifier.fillMaxWidth()
+		)
+		if (query.isNotBlank()) {
+			val q = query.trim()
+			val hits = SEARCH_INDEX
+				.map { it to stringResource(it.labelRes) }
+				.filter { it.second.contains(q, ignoreCase = true) }
+				.distinctBy { it.second }
+			if (hits.isEmpty()) {
+				Text(
+					text = stringResource(R.string.search_none),
+					style = MaterialTheme.typography.bodyLarge,
+					modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+				)
+			}
+			for ((entry, label) in hits) {
+				val where = stringResource(routeTitleRes(entry.route))
+				Text(
+					text = stringResource(R.string.search_result, label, where),
+					style = MaterialTheme.typography.bodyLarge,
+					modifier = Modifier
+						.fillMaxWidth()
+						.clickable(onClickLabel = stringResource(R.string.action_open)) { onOpen(entry.route) }
+						.padding(vertical = 12.dp)
+				)
+			}
+		}
 		CategoryCard(
 			title = stringResource(R.string.category_voice),
 			subtitle = stringResource(R.string.category_voice_hint),
@@ -371,6 +451,28 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 			.padding(bottom = 24.dp)
 	) {
 		SubHeader(stringResource(R.string.category_voice), onBack)
+		// 1.1.12: la prueba va arriba, junto a los controles que se juzgan.
+		SectionHeader(stringResource(R.string.voice_try_label))
+		var testText by remember { mutableStateOf("") }
+		OutlinedTextField(
+			value = testText,
+			onValueChange = { testText = it },
+			label = { Text(stringResource(R.string.voice_try_hint)) },
+			minLines = 2,
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(horizontal = 16.dp, vertical = 4.dp)
+		)
+		ActionRow(stringResource(R.string.voice_try_speak), {
+			state.sayCustom(testText)
+		})
+		// 4.0: muestra qué haría la detección con este texto
+		// (heurística instantánea, igual que la prueba).
+		Text(
+			text = state.describeDetection(testText),
+			style = MaterialTheme.typography.bodyMedium,
+			modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+		)
 		SectionHeader(stringResource(R.string.section_voice))
 		ChoiceRow(
 			label = stringResource(R.string.voice_label),
@@ -476,27 +578,6 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 			options = MIX_WORDS.map { stringResource(R.string.mix_words_value, it) },
 			chosen = nearest(MIX_WORDS, state.mixInterval),
 			onChoose = { state.chooseMixInterval(MIX_WORDS[it]) }
-		)
-		SectionHeader(stringResource(R.string.voice_try_label))
-		var testText by remember { mutableStateOf("") }
-		OutlinedTextField(
-			value = testText,
-			onValueChange = { testText = it },
-			label = { Text(stringResource(R.string.voice_try_hint)) },
-			minLines = 2,
-			modifier = Modifier
-				.fillMaxWidth()
-				.padding(horizontal = 16.dp, vertical = 4.dp)
-		)
-		ActionRow(stringResource(R.string.voice_try_speak), {
-			state.sayCustom(testText)
-		})
-		// 4.0: muestra qué haría la detección con este texto
-		// (heurística instantánea, igual que la prueba).
-		Text(
-			text = state.describeDetection(testText),
-			style = MaterialTheme.typography.bodyMedium,
-			modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
 		)
 		Row(
 			modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
@@ -886,6 +967,65 @@ private fun PronScreen(state: SettingsModel, modifier: Modifier = Modifier, onBa
 				chosen = if (state.numberGroup == Numbers.CORRIDO) 10 else (state.numberGroup - 1).coerceIn(0, 9),
 				onChoose = { at -> state.chooseNumberGroup(if (at == 10) Numbers.CORRIDO else at + 1) }
 			)
+			SubHeaderSmall(stringResource(R.string.number_rules_title))
+			val ruleOptions = listOf(
+				stringResource(R.string.number_rule_inherit),
+				stringResource(R.string.number_rule_native)
+			) + (1..10).map { stringResource(R.string.number_group_n, it) }
+			val typeLabels = listOf(
+				stringResource(R.string.number_type_short),
+				stringResource(R.string.number_type_mid),
+				stringResource(R.string.number_type_long)
+			)
+			for (type in 0 until Numbers.TYPE_COUNT) {
+				val rule = state.numberRules.getOrElse(type) { Numbers.INHERIT }
+				ChoiceRow(
+					label = typeLabels[type],
+					options = ruleOptions,
+					chosen = when (rule) {
+						Numbers.INHERIT -> 0
+						Numbers.NATIVE -> 1
+						else -> rule.coerceIn(1, 10) + 1
+					},
+					onChoose = { at ->
+						state.chooseNumberRule(
+							type,
+							when (at) {
+								0 -> Numbers.INHERIT
+								1 -> Numbers.NATIVE
+								else -> at - 1
+							}
+						)
+					}
+				)
+			}
+			var numberSample by remember { mutableStateOf("") }
+			OutlinedTextField(
+				value = numberSample,
+				onValueChange = { numberSample = it },
+				label = { Text(stringResource(R.string.number_test_hint)) },
+				singleLine = true,
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(horizontal = 16.dp, vertical = 4.dp)
+			)
+			if (numberSample.isNotBlank()) {
+				Text(
+					text = stringResource(
+						R.string.number_test_result,
+						Numbers.applyRules(
+							numberSample,
+							true,
+							state.numberGroup,
+							state.numberRules.toIntArray()
+						)
+					),
+					style = MaterialTheme.typography.bodyMedium,
+					modifier = Modifier
+						.padding(horizontal = 16.dp, vertical = 4.dp)
+						.semantics { liveRegion = LiveRegionMode.Polite }
+				)
+			}
 		}
 		SectionHeader(stringResource(R.string.section_punctuation))
 		SwitchRow(
@@ -3142,6 +3282,10 @@ private fun ChoiceRow(
 	chosen: Int,
 	onChoose: (Int) -> Unit
 ) {
+	if (options.size > SLIDER_MIN_OPTIONS) {
+		SliderRow(label, options, chosen, onChoose)
+		return
+	}
 	var open by remember { mutableStateOf(false) }
 	val now = options.getOrElse(chosen) { "" }
 	Text(
@@ -3201,6 +3345,69 @@ private fun ChoiceRow(
 					Text(stringResource(R.string.cancel))
 				}
 			}
+		)
+	}
+}
+
+/** Más opciones que esto y la fila es un deslizador, no una lista. */
+private const val SLIDER_MIN_OPTIONS = 12
+
+/**
+ * 1.1.12: una lista larga (velocidad 0-500, ecualizador de -12 a 12 dB...)
+ * se ajusta con un deslizador. Para TalkBack avanza de uno en uno, y las
+ * acciones "subir mucho" y "bajar mucho" saltan una décima del recorrido.
+ * El valor se guarda al soltar, no en cada paso.
+ */
+@Composable
+private fun SliderRow(
+	label: String,
+	options: List<String>,
+	chosen: Int,
+	onChoose: (Int) -> Unit
+) {
+	val last = (options.size - 1).coerceAtLeast(1)
+	val start = chosen.coerceIn(0, last)
+	var pos by remember(start) { mutableFloatStateOf(start.toFloat()) }
+	val index = pos.roundToInt().coerceIn(0, last)
+	val now = options.getOrElse(index) { "" }
+	val jump = (last / 10).coerceAtLeast(1)
+	val moreLabel = stringResource(R.string.slider_more)
+	val lessLabel = stringResource(R.string.slider_less)
+	fun commit(to: Int) {
+		val target = to.coerceIn(0, last)
+		pos = target.toFloat()
+		if (target != chosen) onChoose(target)
+	}
+	Column(
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(horizontal = 16.dp, vertical = 8.dp)
+	) {
+		Text(
+			text = stringResource(R.string.labelled_value, label, now),
+			style = MaterialTheme.typography.bodyLarge,
+			modifier = Modifier.clearAndSetSemantics { }
+		)
+		Slider(
+			value = pos,
+			onValueChange = { pos = it.roundToInt().toFloat() },
+			valueRange = 0f..last.toFloat(),
+			steps = (last - 1).coerceAtLeast(0),
+			onValueChangeFinished = { commit(pos.roundToInt()) },
+			colors = SliderDefaults.colors(
+				activeTickColor = Color.Transparent,
+				inactiveTickColor = Color.Transparent
+			),
+			modifier = Modifier
+				.fillMaxWidth()
+				.semantics {
+					contentDescription = label
+					stateDescription = now
+					customActions = listOf(
+						CustomAccessibilityAction(moreLabel) { commit(index + jump); true },
+						CustomAccessibilityAction(lessLabel) { commit(index - jump); true }
+					)
+				}
 		)
 	}
 }

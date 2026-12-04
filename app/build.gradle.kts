@@ -264,8 +264,8 @@ val buildNative by tasks.registering(Exec::class) {
 
 android {
 	namespace = "com.angelonmx.reloquence"
-	// Android 16 (API 36) para esta edición 1.0.
-	compileSdk = 36
+	// 1.2.0: Android 17 (API 37).
+	compileSdk = 37
 	ndkVersion = "26.1.10909125"
 
 	// 4.4: el nombre del archivo de salida. Sin esto las dos
@@ -307,7 +307,7 @@ android {
 		resValue("string", "engine_name",
 			if (isLite) "reloquenceTTS Lite" else "reloquenceTTS")
 		minSdk = 23
-		targetSdk = 36
+		targetSdk = 37
 		// 5.2: la versión sale de [editionVersionName], no de aquí.
 		versionCode = editionVersionCode
 		versionName = editionVersionName

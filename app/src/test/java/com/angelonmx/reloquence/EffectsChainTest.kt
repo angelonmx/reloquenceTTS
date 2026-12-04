@@ -162,4 +162,25 @@ class EffectsChainTest {
 		}
 		assertNotNull(echo)
 	}
+
+	@Test
+	fun tailOnlyExistsWhenEchoOrReverbCanRingOut() {
+		assertTrue(plain(echo = 50).tailBytes > 0)
+		assertTrue(plain(reverb = 50).tailBytes > 0)
+		assertTrue(plain(echo = 50).tailBytes <= rate * 2 * 800 / 1000)
+		assertTrue(plain(bass = 6).tailBytes == 0)
+		assertTrue(plain(flanger = true).tailBytes == 0)
+	}
+
+	@Test
+	fun silenceThroughEchoAndReverbRingsOutThenDecays() {
+		for (chain in listOf(plain(echo = 80), plain(reverb = 80))) {
+			val warm = run(chain, signal().copyOf(rate * 2))
+			assertTrue(rms(warm, 0, rate) > 300.0)
+			val silence = ByteArray(chain.tailBytes)
+			chain.process(silence, silence.size)
+			val frames = silence.size / 2
+			assertTrue("la cola debería sonar", rms(silence, 0, frames / 2) > 5.0)
+		}
+	}
 }

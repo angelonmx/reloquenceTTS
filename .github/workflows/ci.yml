@@ -25,7 +25,7 @@ jobs:
           java-version: 17
           cache: gradle
 
-      - name: Instala Android SDK 36 y NDK 26.1
+      - name: Instala Android SDK 37 y NDK 26.1
         run: |
           set -euo pipefail
           SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
@@ -37,7 +37,10 @@ jobs:
           echo "sdkmanager: $SDKM"
           test -x "$SDKM"
           yes | "$SDKM" --licenses >/dev/null 2>&1 || true
-          "$SDKM" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;26.1.10909125"
+          PLAT=$("$SDKM" --list 2>/dev/null | grep -o 'platforms;android-37[0-9.]*' | sort -u | head -n 1)
+          PLAT="${PLAT:-platforms;android-37}"
+          echo "plataforma: $PLAT"
+          "$SDKM" --install "platform-tools" "$PLAT" "build-tools;36.0.0" "ndk;26.1.10909125"
           {
             echo "ANDROID_HOME=$SDK_ROOT"
             echo "ANDROID_SDK_ROOT=$SDK_ROOT"
