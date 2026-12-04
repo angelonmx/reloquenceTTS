@@ -441,4 +441,6 @@
 	<string name="update_notification_text">Hay una versión nueva: %1$s. Tienes la %2$s.</string>
 	<string name="update_notification_failed_title">No se pudo instalar la actualización</string>
 	<string name="update_notification_failed_text">Abre Ajustes > Actualizaciones e inténtalo de nuevo.</string>
+	<string name="action_open">Abrir</string>
+	<string name="action_change">Cambiar</string>
 </resources>

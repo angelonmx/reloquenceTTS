@@ -2166,50 +2166,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 
 	/** La cadena de efectos tal como sonará, o nada si todo
 	 *  está apagado (el realce HD por tasa cuenta como efecto). */
-	fun fxChain(rateHz: Int): AudioFx.Chain? {
-		val bands = if (eqEnabled) IntArray(10) { eqBands.getOrElse(it) { 0 } } else null
-		val reverb = if (reverbEnabled) reverbLevel else 0
-		val bass = if (eqEnabled) bassDb else 0
-		val presence = if (eqEnabled) presenceDb else 0
-		val echo = if (echoEnabled) echoLevel else 0
-		return AudioFx.Chain(
-			rateHz = rateHz,
-			eqDb = bands,
-			reverbMix = reverb,
-			bassDb = bass,
-			presenceDb = presence,
-			echoMix = echo,
-			compress = compEnabled,
-			boostPercent = boostPercent,
-			gate = gateEnabled,
-			tremoloMix = tremoloLevel,
-			chorus = chorusEnabled,
-			crusher = crusherEnabled,
-			flanger = flangerEnabled,
-			exciterMix = exciterLevel,
-			warmth = warmthEnabled,
-			hdEnhance = hdEnhance,
-			deesser = deesserEnabled,
-			body = bodyEnabled,
-			echoDelayMs = echoTimeMs,
-			tremoloRateHz = tremoloRate / 10.0,
-			phaser = phaserEnabled,
-			vibratoMix = vibratoLevel,
-			ringmodMix = ringmodLevel,
-			fuzzMix = fuzzLevel,
-			wahMix = wahLevel,
-			maximizerMix = maximizerLevel,
-			tapeMix = tapeMix,
-			subBassMix = subBassMix,
-			reverbSize = reverbSize,
-			crusherBits = crusherBits,
-			deesserDepth = deesserDepth,
-			telephone = telephoneEnabled,
-			normalizer = normalizerEnabled,
-			highpass = highpassEnabled,
-			drive = driveEnabled
-		).takeUnless { it.idle }
-	}
+	fun fxChain(rateHz: Int): AudioFx.Chain? = settings.fxChain(rateHz)
 
 	/** Aplica un perfil (propio o de fábrica): todo de una vez.
 	 *  Los de fábrica encienden lo que usan. */

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copia de seguridad automática de Android (hasta Android 11):
+     el registro de diagnóstico es del aparato y no viaja. -->
+<full-backup-content>
+	<exclude domain="file" path="diagnostico" />
+</full-backup-content>

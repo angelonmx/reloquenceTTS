@@ -378,6 +378,10 @@ object AudioFx {
 			val fPhaser = phaserFx
 			val fReverb = reverb
 			val fLimiter = limiter
+			// 1.1.11: el eco y el flanger van primero. Antes corrían al final,
+			// después del limitador, y solo les quedaba una saturación suave
+			// al pasarse; así los sigue el resto de la cadena, limitador incluido.
+			tarsosEffects?.process(buffer, n)
 			val frames = n / 2
 			// Rampa de arranque: 0 -> 1 en los primeros rampTotal
 			// frames de la emisión. Tapa el transitorio de los
@@ -432,7 +436,6 @@ object AudioFx {
 				i++
 			}
 			rampDone = rampTo
-			tarsosEffects?.process(buffer, n)
 		}
 
 		/** TarsosDSP processors operate on reusable float blocks. */

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 y posteriores: copia en la nube y traspaso de aparato.
+     El registro de diagnóstico es del aparato y no viaja. -->
+<data-extraction-rules>
+	<cloud-backup>
+		<exclude domain="file" path="diagnostico" />
+	</cloud-backup>
+	<device-transfer>
+		<exclude domain="file" path="diagnostico" />
+	</device-transfer>
+</data-extraction-rules>

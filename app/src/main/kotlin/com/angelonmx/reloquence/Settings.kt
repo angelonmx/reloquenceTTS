@@ -1260,6 +1260,54 @@ class Settings(context: Context) {
 	@Volatile
 	private var dictionaryWordsCache: Pair<String, Map<String, String>>? = null
 
+	/**
+	 * 1.1.11: la cadena de efectos tal como está en los ajustes. Es la
+	 * única definición: el servicio y la vista previa la usan las dos,
+	 * así que lo que se prueba en Ajustes suena igual en TalkBack. Los
+	 * graves y la presencia solo cuentan con el ecualizador encendido,
+	 * que es como se muestran en pantalla.
+	 */
+	fun fxChain(rateHz: Int): AudioFx.Chain? {
+		val bands = if (eqEnabled) eqBands() else null
+		return AudioFx.Chain(
+			rateHz = rateHz,
+			eqDb = bands,
+			reverbMix = if (reverbEnabled) reverbLevel else 0,
+			bassDb = if (eqEnabled) bassDb else 0,
+			presenceDb = if (eqEnabled) presenceDb else 0,
+			echoMix = if (echoEnabled) echoLevel else 0,
+			compress = compressorEnabled,
+			boostPercent = boostPercent,
+			gate = gateEnabled,
+			tremoloMix = tremoloLevel,
+			chorus = chorusEnabled,
+			crusher = crusherEnabled,
+			flanger = flangerEnabled,
+			exciterMix = exciterLevel,
+			warmth = warmthEnabled,
+			hdEnhance = hdEnhance,
+			deesser = deesserEnabled,
+			body = bodyEnabled,
+			echoDelayMs = echoTimeMs,
+			tremoloRateHz = tremoloRate / 10.0,
+			phaser = phaserEnabled,
+			vibratoMix = vibratoLevel,
+			ringmodMix = ringmodLevel,
+			fuzzMix = fuzzLevel,
+			wahMix = wahLevel,
+			maximizerMix = maximizerLevel,
+			tapeMix = tapeMix,
+			subBassMix = subBassMix,
+			reverbSize = reverbSize,
+			crusherBits = crusherBits,
+			deesserDepth = deesserDepth,
+			telephone = telephoneEnabled,
+			normalizer = normalizerEnabled,
+			highpass = highpassEnabled,
+			drive = driveEnabled
+		).takeUnless { it.idle }
+	}
+
 	companion object {
 		val VOICE_JSON = kotlinx.serialization.json.Json {
 			ignoreUnknownKeys = true

@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Etiqueta de la release (ej. v1.1.10)'
+        description: 'Etiqueta de la release (ej. v1.1.11)'
         required: true
-        default: 'v1.1.10'
+        default: 'v1.1.11'
 
 permissions:
   contents: write
@@ -121,11 +121,11 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Reloquence ${{ github.event.inputs.tag }}
           body: |
-            Versión 1.1.10 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions.
+            Versión 1.1.11 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions.
 
-            Se retiran Sidon y ONNX Runtime. La síntesis conserva el realce HD nativo y el cuerpo de voz, y vuelve al flujo continuo para reducir latencia, memoria y fallos durante la reproducción.
+            TalkBack: títulos de sección como encabezados, acciones anunciadas en las filas de ajustes y avisos automáticos del estado de actualizaciones e importaciones.
 
-            Se eliminan del dispositivo los modelos Sidon descargados en versiones anteriores. No se sustituye por un denoiser de IA: esos modelos no restauran ancho de banda y pueden degradar voz TTS limpia. Se conserva la salida de hasta 48 kHz.
+            Efectos: eco y flanger antes del limitador, una sola cadena de efectos para la vista previa y la lectura, y fuera la opción de 16 bits del bitcrusher que no hacía nada. Textos que faltaban completados en los otros ocho idiomas.
 
             - Full: `com.angelonmx.reloquence`
             - Lite: `com.angelonmx.reloquence.lite`
