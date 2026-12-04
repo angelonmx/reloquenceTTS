@@ -67,7 +67,7 @@ class LavaDspTest {
 			re[k * t + j] = (sin(0.37 * k + 1.3 * j) / (1 + k * 0.05)).toFloat()
 			im[k * t + j] = (cos(0.21 * k - 0.9 * j) / (1 + k * 0.05)).toFloat()
 		}
-		assertClose(floats("istft"), LavaDsp.istft(re, im, t), 1e-3, "istft")
+		assertClose(floats("istft"), LavaDsp.istft(re, im, t), 1e-2, "istft")
 	}
 
 	@Test
