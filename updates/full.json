@@ -2,40 +2,90 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence",
   "edition": "full",
-  "versionName": "1.1.10",
-  "versionCode": 1110,
-  "publishedAt": "2026-12-02",
+  "versionName": "1.1.11",
+  "versionCode": 1111,
+  "publishedAt": "2026-12-04",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Se retira Sidon y ONNX Runtime: la síntesis HD vuelve al flujo continuo, sin descargar modelos ni esperar al procesamiento por lotes.",
-      "Se conservan el realce HD nativo y el cuerpo de voz como opciones, con salida hasta 48 kHz; al iniciar, se eliminan los modelos antiguos descargados.",
-      "No se añade otro modelo de IA: los modelos ligeros de reducción de ruido no restauran ancho de banda y pueden degradar voz TTS limpia."
+      "TalkBack: los títulos de sección y de pantalla ahora son encabezados, para saltar de uno a otro; las filas de ajustes anuncian su acción (Abrir, Cambiar).",
+      "El estado de las actualizaciones y los mensajes de importar y compartir perfiles se anuncian solos al cambiar.",
+      "Efectos: el eco y el flanger pasan antes del limitador, así no saturan; la vista previa y la lectura usan ahora exactamente la misma cadena de efectos; se quita la opción de 16 bits del bitcrusher, que no hacía nada.",
+      "Se completan los textos que faltaban en los otros ocho idiomas (licencia, código fuente y frecuencia de muestreo)."
     ],
     "en": [
-      "Sidon and ONNX Runtime are removed: HD synthesis returns to continuous streaming without model downloads or batch-processing delays.",
-      "Native HD clarity and voice body remain available as options, with output up to 48 kHz; previously downloaded models are removed on startup.",
-      "No replacement AI model is added: lightweight denoisers do not restore bandwidth and can degrade clean TTS speech."
+      "TalkBack: section and screen titles are now headings you can jump between; setting rows announce their action (Open, Change).",
+      "Update status and profile import/share messages are now announced automatically when they change.",
+      "Effects: echo and flanger now run before the limiter so they no longer distort; preview and real speech now use exactly the same effects chain; the 16-bit bitcrusher option, which did nothing, is removed.",
+      "Missing texts are completed in the other eight languages (license, source code and sample rate)."
+    ],
+    "pt": [
+      "TalkBack: os títulos de secção e de ecrã são agora cabeçalhos entre os quais pode saltar; as linhas de definições anunciam a sua ação (Abrir, Alterar).",
+      "O estado das atualizações e as mensagens de importar e partilhar perfis são anunciados automaticamente quando mudam.",
+      "Efeitos: o eco e o flanger passam antes do limitador e deixam de saturar; a pré-visualização e a leitura usam agora exatamente a mesma cadeia de efeitos; a opção de 16 bits do bitcrusher, que não fazia nada, foi retirada.",
+      "Completam-se os textos em falta nos outros oito idiomas (licença, código-fonte e taxa de amostragem)."
+    ],
+    "fr": [
+      "TalkBack : les titres de section et d’écran sont désormais des en-têtes entre lesquels on peut sauter ; les lignes de réglages annoncent leur action (Ouvrir, Modifier).",
+      "L’état des mises à jour et les messages d’import et de partage de profils sont annoncés automatiquement à chaque changement.",
+      "Effets : l’écho et le flanger passent avant le limiteur et ne saturent plus ; l’aperçu et la lecture réelle utilisent maintenant exactement la même chaîne d’effets ; l’option 16 bits du bitcrusher, qui ne faisait rien, est retirée.",
+      "Les textes manquants sont complétés dans les huit autres langues (licence, code source et fréquence d’échantillonnage)."
+    ],
+    "it": [
+      "TalkBack: i titoli di sezione e di schermata sono ora intestazioni tra cui spostarsi; le righe delle impostazioni annunciano la loro azione (Apri, Modifica).",
+      "Lo stato degli aggiornamenti e i messaggi di importazione e condivisione dei profili vengono annunciati automaticamente quando cambiano.",
+      "Effetti: eco e flanger passano prima del limitatore e non saturano più; anteprima e lettura reale usano ora esattamente la stessa catena di effetti; l’opzione a 16 bit del bitcrusher, che non faceva nulla, è stata rimossa.",
+      "Completati i testi mancanti nelle altre otto lingue (licenza, codice sorgente e frequenza di campionamento)."
+    ],
+    "de": [
+      "TalkBack: Abschnitts- und Bildschirmtitel sind jetzt Überschriften, zwischen denen man springen kann; Einstellungszeilen sagen ihre Aktion an (Öffnen, Ändern).",
+      "Update-Status sowie Meldungen zum Importieren und Teilen von Profilen werden bei Änderungen automatisch angesagt.",
+      "Effekte: Echo und Flanger laufen jetzt vor dem Limiter und übersteuern nicht mehr; Vorschau und echte Sprachausgabe nutzen genau dieselbe Effektkette; die 16-Bit-Option des Bitcrushers, die nichts bewirkte, entfällt.",
+      "Fehlende Texte in den anderen acht Sprachen wurden ergänzt (Lizenz, Quellcode und Abtastrate)."
+    ],
+    "pl": [
+      "TalkBack: tytuły sekcji i ekranów są teraz nagłówkami, między którymi można przeskakiwać; wiersze ustawień zapowiadają swoją akcję (Otwórz, Zmień).",
+      "Stan aktualizacji oraz komunikaty o imporcie i udostępnianiu profili są zapowiadane automatycznie po zmianie.",
+      "Efekty: echo i flanger działają teraz przed limiterem i już nie przesterowują; podgląd i prawdziwa mowa używają dokładnie tego samego łańcucha efektów; usunięto opcję 16 bitów w bitcrusherze, która nic nie robiła.",
+      "Uzupełniono brakujące teksty w pozostałych ośmiu językach (licencja, kod źródłowy i częstotliwość próbkowania)."
+    ],
+    "ru": [
+      "TalkBack: заголовки разделов и экранов теперь являются заголовками, между которыми можно переходить; строки настроек озвучивают своё действие (Открыть, Изменить).",
+      "Состояние обновлений и сообщения об импорте и обмене профилями теперь озвучиваются автоматически при изменении.",
+      "Эффекты: эхо и флейнджер теперь идут перед лимитером и больше не искажают звук; предпросмотр и реальная речь используют ровно одну и ту же цепочку эффектов; убран вариант 16 бит в биткрашере, который ничего не делал.",
+      "Дополнены недостающие тексты на остальных восьми языках (лицензия, исходный код и частота дискретизации)."
+    ],
+    "tr": [
+      "TalkBack: bölüm ve ekran başlıkları artık aralarında gezinilebilen başlıklardır; ayar satırları eylemlerini duyurur (Aç, Değiştir).",
+      "Güncelleme durumu ile profil içe aktarma ve paylaşma iletileri değiştiklerinde otomatik olarak duyurulur.",
+      "Efektler: yankı ve flanger artık sınırlayıcıdan önce çalışır ve bozulma yapmaz; önizleme ve gerçek konuşma tam olarak aynı efekt zincirini kullanır; hiçbir şey yapmayan bitcrusher 16 bit seçeneği kaldırıldı.",
+      "Diğer sekiz dildeki eksik metinler tamamlandı (lisans, kaynak kodu ve örnekleme hızı)."
+    ],
+    "ja": [
+      "TalkBack：セクションと画面のタイトルが見出しになり、見出し間を移動できます。設定の行は操作（開く、変更）を読み上げます。",
+      "アップデートの状態と、プロファイルのインポート・共有のメッセージは、変化したときに自動で読み上げられます。",
+      "エフェクト：エコーとフランジャーをリミッターの前に移し、歪まないようにしました。プレビューと実際の読み上げは完全に同じエフェクトチェーンを使います。何も効果がなかったビットクラッシャーの16ビット選択肢を削除しました。",
+      "他の8言語で不足していた文言（ライセンス、ソースコード、サンプリング周波数）を補いました。"
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.10/reloquence-full-1.1.10-1110-arm64-v8a-release.apk",
-      "sha256": "8d1a8630389275f5359b130770d94a3eecf37f02b406db5cd23ca6dd8b5a101b",
-      "size": 26793601
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.11/reloquence-full-1.1.11-1111-arm64-v8a-release.apk",
+      "sha256": "5d5db56f0c36eb67bbf9a8112c270742c85e9fc21ee3c106d0567d5aa5b83f95",
+      "size": 26806823
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.10/reloquence-full-1.1.10-1110-armeabi-v7a-release.apk",
-      "sha256": "5fbf4aaf8f91fe2946d2c530e5572c09cec756868a7936919d8b746af14d2e18",
-      "size": 23699960
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.11/reloquence-full-1.1.11-1111-armeabi-v7a-release.apk",
+      "sha256": "3ccdb2ef309cf12b35e218cd763f1b4aa017caf460a90a4f590ef1553ff31a6f",
+      "size": 23713180
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.10/reloquence-full-1.1.10-1110-universal-release.apk",
-      "sha256": "d0ff18464de6b73321827176a3dd845f647d138cc50029b10f37c9445d801b2f",
-      "size": 45387990
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.1.11/reloquence-full-1.1.11-1111-universal-release.apk",
+      "sha256": "458f3a7155615cbca0d8595ec303a27d9ea87853159562f8f7b965accdc81b78",
+      "size": 45401201
     }
   ]
 }
