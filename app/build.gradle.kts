@@ -309,7 +309,7 @@ android {
 			if (isLite) "reloquenceTTS Lite" else "reloquenceTTS")
 		resValue("string", "engine_name",
 			if (isLite) "reloquenceTTS Lite" else "reloquenceTTS")
-		minSdk = 23
+		minSdk = if (withLavaSr) 24 else 23
 		targetSdk = 37
 		// 5.2: la versión sale de [editionVersionName], no de aquí.
 		versionCode = editionVersionCode
