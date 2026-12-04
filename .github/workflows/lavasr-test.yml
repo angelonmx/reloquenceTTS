@@ -8,7 +8,7 @@ on:
       tag:
         description: 'Etiqueta de la pre-release de prueba'
         required: true
-        default: 'test-lavasr-3'
+        default: 'test-lavasr-4'
 
 permissions:
   contents: write
@@ -106,7 +106,7 @@ jobs:
         run: ./gradlew testDebugUnitTest "-Pevvdroid.lavasr=true"
 
       - name: Compila Full con LavaSR (solo arm64-v8a, firmado)
-        run: ./gradlew clean assembleRelease "-Pevvdroid.abis=arm64-v8a" "-Pevvdroid.lavasr=true" "-Pevvdroid.versionSuffix=-lavasr-test3"
+        run: ./gradlew clean assembleRelease "-Pevvdroid.abis=arm64-v8a" "-Pevvdroid.lavasr=true" "-Pevvdroid.versionSuffix=-lavasr-test4"
 
       - name: Verifica el APK
         run: |
@@ -122,9 +122,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: ${{ github.event.inputs.tag || 'test-lavasr-3' }}
+          tag_name: ${{ github.event.inputs.tag || 'test-lavasr-4' }}
           target_commitish: ${{ github.sha }}
-          name: Prueba privada LavaSR ${{ github.event.inputs.tag || 'test-lavasr-3' }}
+          name: Prueba privada LavaSR ${{ github.event.inputs.tag || 'test-lavasr-4' }}
           body: |
             Compilación de prueba con LavaSR (modelo de IA para agudos). No es una versión: no la ofrece el actualizador.
             Solo arm64-v8a. Activa el interruptor LavaSR en Voz, con la frecuencia de muestreo en 48 kHz.

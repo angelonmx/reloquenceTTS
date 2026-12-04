@@ -143,6 +143,7 @@ internal object LavaSr {
 			val options = OrtSession.SessionOptions().apply {
 				setIntraOpNumThreads(2)
 				setInterOpNumThreads(1)
+				addConfigEntry("mlas.disable_kleidiai", "1")
 				setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
 			}
 			log("Cargando modelo 1")
