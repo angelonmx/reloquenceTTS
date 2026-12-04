@@ -456,4 +456,6 @@
 	<string name="search_label">Buscar ajustes</string>
 	<string name="search_none">Sin resultados</string>
 	<string name="search_result">%1$s, en %2$s</string>
+	<string name="lavasr_label">LavaSR (prueba)</string>
+	<string name="lavasr_hint">Experimental. Solo funciona con la frecuencia de muestreo en 48 kHz. Añade agudos con un modelo de IA; el audio sale con unos 0,35 s de retraso.</string>
 </resources>

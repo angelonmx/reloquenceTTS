@@ -25,6 +25,8 @@ import android.content.SharedPreferences
  */
 class Settings(context: Context) {
 
+	private val appContext: Context = context.applicationContext
+
 	// Se lee a través de almacenamiento protegido contra arranque,
 	// porque el servicio de voz lo lee mientras el teléfono aún está
 	// bloqueado. DirectBoot tiene el resto de eso.
@@ -429,6 +431,12 @@ class Settings(context: Context) {
 	var hdEnhance: Boolean
 		get() = prefs.getBoolean(KEY_HD_ENHANCE, true)
 		set(value) = prefs.edit().putBoolean(KEY_HD_ENHANCE, value).apply()
+
+	/** 1.2.0 (prueba): LavaSR sobre la salida a 48 kHz. Solo existe en
+	 *  la compilación de prueba; apagado de fábrica. */
+	var lavasrEnabled: Boolean
+		get() = prefs.getBoolean(KEY_LAVASR, false)
+		set(value) = prefs.edit().putBoolean(KEY_LAVASR, value).apply()
 
 	/** Nombre del perfil de efectos en vigor, o nada (manual). */
 	var fxProfile: String?
@@ -1286,6 +1294,10 @@ class Settings(context: Context) {
 	 * que es como se muestran en pantalla.
 	 */
 	fun fxChain(rateHz: Int): AudioFx.Chain? {
+		val lava = if (LavaSr.available && lavasrEnabled && rateHz == LavaDsp.RATE) {
+			LavaSr.attach(appContext)
+			LavaSr.stage()
+		} else null
 		val bands = if (eqEnabled) eqBands() else null
 		return AudioFx.Chain(
 			rateHz = rateHz,
@@ -1322,7 +1334,8 @@ class Settings(context: Context) {
 			telephone = telephoneEnabled,
 			normalizer = normalizerEnabled,
 			highpass = highpassEnabled,
-			drive = driveEnabled
+			drive = driveEnabled,
+			post = lava
 		).takeUnless { it.idle }
 	}
 
@@ -1391,6 +1404,7 @@ class Settings(context: Context) {
 		const val KEY_SKIP_PARENS = "skip_parens"
 		const val KEY_NUMBER_FORCE = "number_force"
 		const val KEY_NUMBER_GROUP = "number_group"
+		const val KEY_LAVASR = "lavasr_enabled"
 		const val KEY_NUMBER_RULE = "number_rule_"
 		const val KEY_DICT_ORDER = "dict_order"
 		const val KEY_MIX_ENABLED = "mix_enabled"

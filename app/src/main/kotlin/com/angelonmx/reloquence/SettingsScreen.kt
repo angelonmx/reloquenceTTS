@@ -549,6 +549,19 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 			checked = state.hdEnhance,
 			onChange = state::chooseHdEnhance
 		)
+		if (LavaSr.available) {
+			SwitchRow(
+				label = stringResource(R.string.lavasr_label),
+				checked = state.lavasrEnabled,
+				onChange = state::chooseLavasr
+			)
+			Text(
+				text = stringResource(R.string.lavasr_hint),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+			)
+		}
 		SwitchRow(
 			label = stringResource(R.string.body_label),
 			checked = state.bodyEnabled,

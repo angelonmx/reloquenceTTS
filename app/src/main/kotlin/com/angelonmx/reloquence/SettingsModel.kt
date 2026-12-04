@@ -254,6 +254,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		private set
 
 	var hdEnhance by mutableStateOf(settings.hdEnhance)
+	var lavasrEnabled by mutableStateOf(settings.lavasrEnabled)
 		private set
 
 	var appLocale by mutableStateOf(settings.appLocale)
@@ -1660,6 +1661,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		warmthEnabled = settings.warmthEnabled
 		deesserEnabled = settings.deesserEnabled
 		hdEnhance = settings.hdEnhance
+		lavasrEnabled = settings.lavasrEnabled
 		appLocale = settings.appLocale
 		fxProfile = settings.fxProfile
 		fxProfiles = settings.fxProfiles
@@ -2091,6 +2093,11 @@ class SettingsModel(private val app: Application) : ViewModel() {
 			settings.deesserDepth = 100
 		}
 		if (!on) markFxManual()
+	}
+
+	fun chooseLavasr(on: Boolean) {
+		lavasrEnabled = on
+		settings.lavasrEnabled = on
 	}
 
 	fun chooseHdEnhance(on: Boolean) {

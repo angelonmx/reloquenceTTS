@@ -92,7 +92,10 @@ val fullVersionName = versionName("full.versionName")
 val fullVersionCode = versionCode("full.versionCode")
 val liteVersionName = versionName("lite.versionName")
 val liteVersionCode = versionCode("lite.versionCode")
-val editionVersionName = if (isLite) liteVersionName else fullVersionName
+// 1.2.0 (prueba): una compilación privada con LavaSR (no va al actualizador).
+val withLavaSr = (findProperty("evvdroid.lavasr") as String?) == "true"
+val versionSuffix = (findProperty("evvdroid.versionSuffix") as String?).orEmpty()
+val editionVersionName = (if (isLite) liteVersionName else fullVersionName) + versionSuffix
 val editionVersionCode = if (isLite) liteVersionCode else fullVersionCode
 
 // Antes de que nada lea `layout.buildDirectory`.
@@ -329,6 +332,8 @@ android {
 
 	sourceSets.getByName("main") {
 		kotlin.srcDirs("src/main/kotlin")
+		kotlin.srcDirs(if (withLavaSr) "src/lavasrReal/kotlin" else "src/lavasrStub/kotlin")
+		if (withLavaSr) assets.srcDirs("src/lavasrReal/assets")
 		jniLibs.srcDirs(nativeOut)
 	}
 
@@ -356,6 +361,11 @@ android {
 		debug {
 			isJniDebuggable = true
 		}
+	}
+
+	// Los modelos de LavaSR se abren con openFd: sin comprimir.
+	androidResources {
+		noCompress += listOf("onnx", "data")
 	}
 
 	packaging {
@@ -560,6 +570,7 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	implementation(libs.kotlinx.serialization.json)
 	implementation(libs.timber)
+	if (withLavaSr) implementation("com.microsoft.onnxruntime:onnxruntime-android:1.23.2")
 	implementation(libs.commons.text)
 	// 4.4: ML Kit se enlaza siempre, pero en la edición Lite el
 	// código acaba fuera del APK y su biblioteca y su modelo no se

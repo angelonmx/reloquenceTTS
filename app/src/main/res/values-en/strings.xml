@@ -457,4 +457,6 @@
 	<string name="search_label">Search settings</string>
 	<string name="search_none">No results</string>
 	<string name="search_result">%1$s, in %2$s</string>
+	<string name="lavasr_label">LavaSR (test)</string>
+	<string name="lavasr_hint">Experimental. Only works with the sample rate set to 48 kHz. Adds treble with an AI model; audio comes out about 0.35 s late.</string>
 </resources>

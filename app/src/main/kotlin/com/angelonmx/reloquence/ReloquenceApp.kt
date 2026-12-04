@@ -16,6 +16,7 @@ class ReloquenceApp : Application() {
 
 	override fun onCreate() {
 		super.onCreate()
+		LavaSr.attach(this)
 		if (Timber.forest().isEmpty()) Timber.plant(Timber.DebugTree())
 		DirectBoot.storage(this)
 			.getSharedPreferences("${packageName}_preferences", MODE_PRIVATE)
