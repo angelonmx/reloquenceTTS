@@ -22,13 +22,13 @@ import kotlin.math.sqrt
  * (https://github.com/Topping1/LavaSR-ONNX). Las pruebas de JVM
  * comparan cada paso con la salida de Python.
  */
-internal fun interface LavaNet {
+fun interface LavaNet {
 	/** [mel]: 80 x [frames] (fila por banda). Devuelve real e imaginario,
 	 *  cada uno 1025 x [frames] (fila por frecuencia). */
 	fun run(mel: FloatArray, frames: Int): Array<FloatArray>
 }
 
-internal object LavaDsp {
+object LavaDsp {
 	const val RATE = 48_000
 	const val N_FFT = 2048
 	const val HOP = 512
@@ -341,7 +341,7 @@ internal object LavaDsp {
 }
 
 /** Una etapa de audio PCM16 mono en el sitio, con retraso fijo. */
-internal interface PcmStage {
+interface PcmStage {
 	/** Procesa [n] bytes de [buffer] en el sitio. */
 	fun process(buffer: ByteArray, n: Int)
 
@@ -357,7 +357,7 @@ internal interface PcmStage {
  * mismo largo que la entrada, así que se vacía pasando [tailBytes] de
  * silencio al final.
  */
-internal class LavaStage(private val net: LavaNet) : PcmStage {
+class LavaStage(private val net: LavaNet) : PcmStage {
 	private val w = LavaDsp.WINDOW
 	private val h = w / 2
 
