@@ -85,12 +85,16 @@ internal object LavaSr {
 				if (ready == null) {
 					failed = true
 				} else if (selfTest) {
-					log("Prueba: procesando una ventana")
-					val t0 = System.nanoTime()
 					val seg = FloatArray(LavaDsp.WINDOW) { (0.3 * sin(2 * PI * 300 * it / 48000)).toFloat() }
-					val out = LavaDsp.enhance(seg, ready)
-					val ms = (System.nanoTime() - t0) / 1_000_000
-					log("OK prueba: ${out.size} muestras en $ms ms (ventana de 0,34 s)")
+					var total = 0L
+					for (n in 1..3) {
+						val t0 = System.nanoTime()
+						LavaDsp.enhance(seg, ready) { step -> log("Prueba, ventana $n, paso: $step") }
+						val ms = (System.nanoTime() - t0) / 1_000_000
+						total += ms
+						log("Prueba, ventana $n lista en $ms ms")
+					}
+					log("OK prueba: 3 ventanas, media ${total / 3} ms por ventana de 0,34 s")
 				}
 			} catch (t: Throwable) {
 				failed = true

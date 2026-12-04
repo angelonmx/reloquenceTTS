@@ -321,13 +321,20 @@ object LavaDsp {
 	}
 
 	/** Una ventana de [WINDOW] muestras a 48 kHz pasa por todo LavaSR. */
-	fun enhance(seg: FloatArray, net: LavaNet): FloatArray {
+	fun enhance(seg: FloatArray, net: LavaNet, trace: ((String) -> Unit)? = null): FloatArray {
+		trace?.invoke("bandLimit")
 		val limited = bandLimit(seg)
+		trace?.invoke("mel")
 		val (features, frames) = mel(limited)
+		trace?.invoke("modelo (frames=$frames)")
 		val spec = net.run(features, frames)
+		trace?.invoke("istft")
 		val wave = istft(spec[0], spec[1], frames)
 		val same = if (wave.size == seg.size) wave else wave.copyOf(seg.size)
-		return merge(same, limited)
+		trace?.invoke("merge")
+		val out = merge(same, limited)
+		trace?.invoke("fin")
+		return out
 	}
 
 	/** Peso de ventana para solapar-sumar con salto WINDOW/2. */

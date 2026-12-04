@@ -570,7 +570,7 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	implementation(libs.kotlinx.serialization.json)
 	implementation(libs.timber)
-	if (withLavaSr) implementation("com.microsoft.onnxruntime:onnxruntime-android:1.23.2")
+	if (withLavaSr) implementation("com.microsoft.onnxruntime:onnxruntime-android:1.31.0")
 	implementation(libs.commons.text)
 	// 4.4: ML Kit se enlaza siempre, pero en la edición Lite el
 	// código acaba fuera del APK y su biblioteca y su modelo no se
