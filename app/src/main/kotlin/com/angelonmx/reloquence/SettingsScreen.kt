@@ -24,6 +24,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -561,6 +562,19 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 				color = MaterialTheme.colorScheme.onSurfaceVariant,
 				modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
 			)
+			// Solo compilación de prueba: diagnóstico sin tocar la voz.
+			Button(
+				onClick = { LavaSr.selfTest() },
+				modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+			) { Text("Probar LavaSR (sin voz)") }
+			if (LavaSr.status.isNotEmpty()) {
+				Text(
+					text = LavaSr.status,
+					style = MaterialTheme.typography.bodySmall,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+				)
+			}
 		}
 		SwitchRow(
 			label = stringResource(R.string.body_label),
