@@ -259,7 +259,6 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	/** 1.3.0: el interruptor de la mejora de voz con IA (el modelo va dentro de la app). */
 	var aiVoiceEnabled by mutableStateOf(settings.aiVoiceEnabled)
 		private set
-		private set
 
 	var appLocale by mutableStateOf(settings.appLocale)
 		private set
