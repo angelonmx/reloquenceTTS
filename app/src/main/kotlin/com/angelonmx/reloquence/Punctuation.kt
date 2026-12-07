@@ -41,41 +41,60 @@ object Punctuation {
 	 */
 	fun silence(text: String, pauseMs: Int): String {
 		if (text.isEmpty()) return text
-		if (text.none { it in SILENCED }) return text
+		if (text.all { isPlain(it) }) return text
 		val brief = pauseMs.coerceIn(0, 2000)
-		if (brief <= 0) return text.filterNot { it in SILENCED }
 		val out = StringBuilder(text.length + 16)
 		var at = 0
 		while (at < text.length) {
 			val c = text[at]
-			if (c !in SILENCED) {
+			if (isPlain(c)) {
 				out.append(c)
 				at++
 				continue
 			}
-			// 4.2: una marca entre dos dígitos no es puntuación, es
-			// parte del número. El punto de "3.14", los dos puntos de
-			// "2:30", la coma de "1,024" y el guion de "555-1234" se
-			// quedan donde están: el motor los lee sin sonido y sin
-			// pausa, que es justo lo que se quiere, y quitarlos
-			// partía el número en dos.
-			val before = if (at > 0) text[at - 1] else ' '
 			var after = at + 1
 			while (after < text.length && text[after] == c) after++
+			val before = if (at > 0) text[at - 1] else ' '
 			val next = if (after < text.length) text[after] else ' '
-			if (before.isDigit() && next.isDigit()) {
+			// Una marca entre dos dígitos es parte del número: el punto
+			// de "3.14", los dos puntos de "2:30", la coma de "1,024".
+			if (c in NUMBER_MARKS && before.isDigit() && next.isDigit()) {
 				out.append(text, at, after)
 				at = after
 				continue
 			}
-			// Una corrida de la misma marca es una sola pausa, que es
-			// como las cuenta el motor: "espera..." no son tres.
+			// Una corrida de la misma marca es una sola pausa.
 			at = after
-			if (c == ' ') continue
-			out.append(' ').append(PAUSE).append(durationFor(c, brief))
+			if (c in SILENCED && brief > 0) {
+				// Marca con pausa: raya incluida. Un guion o raya pegado a
+				// letras por los dos lados ("ex-alumno") no pausa, solo
+				// separa.
+				val glued = c in DASHES && before.isLetterOrDigit() && next.isLetterOrDigit()
+				if (!glued) {
+					out.append(' ').append(PAUSE).append(durationFor(c, brief)).append(' ')
+					continue
+				}
+			}
+			// Cualquier otro símbolo (guion bajo, @, #, *, comillas,
+			// paréntesis, barras...): ni se dice ni se deja. Un espacio
+			// separa las palabras que unía ("hola_te_conocí_ayer_").
+			// Los apóstrofos dentro de una palabra se conservan.
+			if (c == '\'' && before.isLetter() && next.isLetter()) {
+				out.append(c)
+				continue
+			}
+			out.append(' ')
 		}
-		return out.toString()
+		return SPACES.replace(out, " ")
 	}
+
+	/** Letras, dígitos, espacios y las marcas de acento pasan tal cual. */
+	private fun isPlain(c: Char): Boolean =
+		c.isLetterOrDigit() || c.isWhitespace() ||
+			Character.getType(c) == Character.NON_SPACING_MARK.toInt()
+
+	private val DASHES = "-–—―‒−"
+	private const val NUMBER_MARKS = ".,:-"
 
 	/** La duración de la pausa de cada marca, en múltiplos de la de
 	 *  referencia: una coma es un rescoldo y un punto es una frase
@@ -83,14 +102,14 @@ object Punctuation {
 	 *  promises es que la pausa siga ahí y no su duración exacta. */
 	private fun durationFor(mark: Char, brief: Int): Int = when (mark) {
 		',', ';', ':', '…' -> (brief * 2).coerceIn(1, 2000)
-		'-', '–', '—' -> brief
+		'-', '–', '—', '―', '‒', '−' -> brief
 		else -> (brief * 4).coerceIn(1, 2000)
 	}
 
 	/** Las marcas que este nivel quita. Las de abrir y cerrar
 	 *  paréntesis y las comillas no Pausean, así que se dejan: solo
 	 *  se quita lo que además de sonar hace una pausa. */
-	private const val SILENCED = ".,;:!?¡¿…-"
+	private const val SILENCED = ".,;:!?…-–—―‒−"
 
 	/** La anotación de pausa del motor: `` `p `` y los milisegundos. */
 	private const val PAUSE = "`p"
@@ -119,17 +138,33 @@ object Punctuation {
 		while (i < text.length) {
 			if (text.startsWith("...", i)) {
 				out.append(' ').append(names['…'] ?: "...").append(' ')
+				if (i + 3 >= text.length || text[i + 3].isWhitespace()) out.append("...")
 				i += 3
 				continue
 			}
 			val c = text[i]
 			val name = names[c]
-			if (name != null) out.append(' ').append(name).append(' ')
-			else out.append(c)
+			if (name != null) {
+				out.append(' ').append(name).append(' ')
+				keepPause(out, text, i)
+			} else out.append(c)
 			i++
 		}
 		return squish(out)
 	}
+
+	/** Después de decir el nombre del signo, el signo se queda para
+	 *  que el motor haga su pausa ("hola coma, cómo estás"). Solo si
+	 *  pausaría de verdad: detrás va blanco o el final, así que
+	 *  "3.14" y "a-b" no ganan una pausa en medio. */
+	private fun keepPause(out: StringBuilder, text: String, at: Int) {
+		val c = text[at]
+		if (c !in PAUSING) return
+		val next = if (at + 1 < text.length) text[at + 1] else ' '
+		if (next.isWhitespace()) out.append(c)
+	}
+
+	private const val PAUSING = ".,;:!?–—"
 
 	private fun spellEssential(text: String, names: Map<Char, String>): String {
 		val out = StringBuilder(text.length + 64)
@@ -137,14 +172,17 @@ object Punctuation {
 		while (i < text.length) {
 			if (text.startsWith("...", i)) {
 				out.append(' ').append(names['…'] ?: "...").append(' ')
+				if (i + 3 >= text.length || text[i + 3].isWhitespace()) out.append("...")
 				i += 3
 				continue
 			}
 			val c = text[i]
 			if (c in ESSENTIAL_MARKS) {
 				val name = names[c]
-				if (name != null) out.append(' ').append(name).append(' ')
-				else out.append(c)
+				if (name != null) {
+					out.append(' ').append(name).append(' ')
+					keepPause(out, text, i)
+				} else out.append(c)
 			} else {
 				out.append(c)
 			}

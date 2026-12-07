@@ -457,4 +457,9 @@
 	<string name="search_label">Search settings</string>
 	<string name="search_none">No results</string>
 	<string name="search_result">%1$s, in %2$s</string>
+	<string name="ai_voice_label">AI voice enhancement</string>
+	<string name="ai_voice_hint">A small AI model improves voice quality. It only works with the sample rate set to 48 kHz and adds about 150 ms of delay.</string>
+	<string name="about_ort_notice">Voice enhancement uses ONNX Runtime by Microsoft, under the MIT license.</string>
+	<string name="about_ort_license">ONNX Runtime license (MIT)</string>
+	<string name="about_model_notice">Credit to Sidon (Wataru Nakata, Yuki Saito and contributors), MIT license.</string>
 </resources>

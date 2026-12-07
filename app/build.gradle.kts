@@ -329,6 +329,9 @@ android {
 
 	sourceSets.getByName("main") {
 		kotlin.srcDirs("src/main/kotlin")
+		// 1.3.0: el modelo de mejora de voz (ONNX Runtime) solo va en Full.
+		kotlin.srcDirs(if (isLite) "src/mejoraStub/kotlin" else "src/mejoraReal/kotlin")
+		if (!isLite) assets.srcDirs("src/mejoraReal/assets")
 		jniLibs.srcDirs(nativeOut)
 	}
 
@@ -560,6 +563,7 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	implementation(libs.kotlinx.serialization.json)
 	implementation(libs.timber)
+	if (!isLite) implementation("com.microsoft.onnxruntime:onnxruntime-android:1.31.0")
 	implementation(libs.commons.text)
 	// 4.4: ML Kit se enlaza siempre, pero en la edición Lite el
 	// código acaba fuera del APK y su biblioteca y su modelo no se

@@ -459,4 +459,9 @@
 	<string name="search_label">Einstellungen suchen</string>
 	<string name="search_none">Keine Ergebnisse</string>
 	<string name="search_result">%1$s, in %2$s</string>
+	<string name="ai_voice_label">KI-Sprachverbesserung</string>
+	<string name="ai_voice_hint">Ein kleines KI-Modell verbessert die Stimmqualität. Es funktioniert nur bei einer Abtastrate von 48 kHz und fügt etwa 150 ms Verzögerung hinzu.</string>
+	<string name="about_ort_notice">Die Sprachverbesserung nutzt ONNX Runtime von Microsoft unter der MIT-Lizenz.</string>
+	<string name="about_ort_license">Lizenz von ONNX Runtime (MIT)</string>
+	<string name="about_model_notice">Dank an Sidon (Wataru Nakata, Yuki Saito und Mitwirkende), MIT-Lizenz.</string>
 </resources>
