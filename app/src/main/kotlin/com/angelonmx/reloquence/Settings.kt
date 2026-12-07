@@ -25,6 +25,8 @@ import android.content.SharedPreferences
  */
 class Settings(context: Context) {
 
+	private val appContext: Context = context.applicationContext
+
 	// Se lee a través de almacenamiento protegido contra arranque,
 	// porque el servicio de voz lo lee mientras el teléfono aún está
 	// bloqueado. DirectBoot tiene el resto de eso.
@@ -429,6 +431,12 @@ class Settings(context: Context) {
 	var hdEnhance: Boolean
 		get() = prefs.getBoolean(KEY_HD_ENHANCE, true)
 		set(value) = prefs.edit().putBoolean(KEY_HD_ENHANCE, value).apply()
+
+	/** 1.3.0: mejora de la voz con el modelo de IA (descarga opcional).
+	 *  Apagado de fábrica; solo actúa con la voz a 48 kHz. */
+	var aiVoiceEnabled: Boolean
+		get() = prefs.getBoolean(KEY_AI_VOICE, false)
+		set(value) = prefs.edit().putBoolean(KEY_AI_VOICE, value).apply()
 
 	/** Nombre del perfil de efectos en vigor, o nada (manual). */
 	var fxProfile: String?
@@ -1286,6 +1294,9 @@ class Settings(context: Context) {
 	 * que es como se muestran en pantalla.
 	 */
 	fun fxChain(rateHz: Int): AudioFx.Chain? {
+		val ai = if (VoiceAi.available && aiVoiceEnabled && rateHz == VoiceAi.OUT_RATE) {
+			VoiceAi.stage(appContext)
+		} else null
 		val bands = if (eqEnabled) eqBands() else null
 		return AudioFx.Chain(
 			rateHz = rateHz,
@@ -1322,7 +1333,8 @@ class Settings(context: Context) {
 			telephone = telephoneEnabled,
 			normalizer = normalizerEnabled,
 			highpass = highpassEnabled,
-			drive = driveEnabled
+			drive = driveEnabled,
+			post = ai
 		).takeUnless { it.idle }
 	}
 
@@ -1379,6 +1391,7 @@ class Settings(context: Context) {
 		const val KEY_EXCITER = "exciter"
 		const val KEY_WARMTH = "warmth"
 		const val KEY_HD_ENHANCE = "hd_enhance"
+		const val KEY_AI_VOICE = "ai_voice_enabled"
 		const val KEY_FX_PROFILE = "fx_profile"
 		const val KEY_FX_PROFILES = "fx_profiles"
 		const val KEY_VOICE_PROFILE = "voice_profile"

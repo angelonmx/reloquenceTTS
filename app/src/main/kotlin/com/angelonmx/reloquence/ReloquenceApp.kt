@@ -16,6 +16,11 @@ class ReloquenceApp : Application() {
 
 	override fun onCreate() {
 		super.onCreate()
+		// 1.3.0: si el modelo de IA mató el proceso la última vez, se apaga solo.
+		if (VoiceAi.crashedLastTime(this)) {
+			Settings(this).aiVoiceEnabled = false
+			VoiceAi.clearCrash(this)
+		}
 		if (Timber.forest().isEmpty()) Timber.plant(Timber.DebugTree())
 		DirectBoot.storage(this)
 			.getSharedPreferences("${packageName}_preferences", MODE_PRIVATE)

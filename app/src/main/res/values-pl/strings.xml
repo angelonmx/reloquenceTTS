@@ -458,4 +458,14 @@
 	<string name="search_label">Szukaj ustawień</string>
 	<string name="search_none">Brak wyników</string>
 	<string name="search_result">%1$s, w %2$s</string>
+	<string name="ai_voice_label">Poprawa głosu przez AI</string>
+	<string name="ai_voice_hint">Mały model AI poprawia jakość głosu. Działa tylko przy częstotliwości próbkowania 48 kHz i dodaje około 150 ms opóźnienia.</string>
+	<string name="ai_voice_dialog_title">Pobrać model?</string>
+	<string name="ai_voice_dialog_text">Aby użyć poprawy przez AI, trzeba pobrać model o rozmiarze około 0,6 MB. Jest zapisywany w aplikacji i nic więcej nie jest instalowane.</string>
+	<string name="ai_voice_download">Pobierz</string>
+	<string name="ai_voice_downloading">Pobieranie modelu: %1$d %%</string>
+	<string name="ai_voice_ready">Model pobrany. Poprawa głosu przez AI jest włączona.</string>
+	<string name="ai_voice_failed">Nie udało się pobrać modelu. Sprawdź połączenie i spróbuj ponownie.</string>
+	<string name="about_ort_notice">Poprawa głosu korzysta z ONNX Runtime firmy Microsoft na licencji MIT.</string>
+	<string name="about_ort_license">Licencja ONNX Runtime (MIT)</string>
 </resources>

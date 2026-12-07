@@ -256,6 +256,16 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	var hdEnhance by mutableStateOf(settings.hdEnhance)
 		private set
 
+	/** 1.3.0: el interruptor de la mejora con IA y su descarga. */
+	var aiVoiceEnabled by mutableStateOf(settings.aiVoiceEnabled)
+		private set
+	var aiAskDownload by mutableStateOf(false)
+		private set
+	/** Texto visible de la descarga: vacío si no hay. Se lee con el lector. */
+	var aiDownloadStatus by mutableStateOf("")
+		private set
+		private set
+
 	var appLocale by mutableStateOf(settings.appLocale)
 		private set
 
@@ -1660,6 +1670,7 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		warmthEnabled = settings.warmthEnabled
 		deesserEnabled = settings.deesserEnabled
 		hdEnhance = settings.hdEnhance
+		aiVoiceEnabled = settings.aiVoiceEnabled
 		appLocale = settings.appLocale
 		fxProfile = settings.fxProfile
 		fxProfiles = settings.fxProfiles
@@ -2091,6 +2102,51 @@ class SettingsModel(private val app: Application) : ViewModel() {
 			settings.deesserDepth = 100
 		}
 		if (!on) markFxManual()
+	}
+
+	/** Encender pide descargar el modelo si no está; apagar es directo. */
+	fun chooseAiVoice(on: Boolean) {
+		if (!on) {
+			aiVoiceEnabled = false
+			settings.aiVoiceEnabled = false
+			return
+		}
+		if (VoiceAi.isDownloaded(app)) {
+			aiVoiceEnabled = true
+			settings.aiVoiceEnabled = true
+		} else {
+			aiAskDownload = true
+		}
+	}
+
+	fun declineAiDownload() {
+		aiAskDownload = false
+	}
+
+	fun acceptAiDownload() {
+		aiAskDownload = false
+		aiDownloadStatus = app.getString(R.string.ai_voice_downloading, 0)
+		var last = -1
+		VoiceAi.download(
+			app,
+			onProgress = { pct ->
+				if (pct / 10 != last / 10) {
+					last = pct
+					aiDownloadStatus = app.getString(R.string.ai_voice_downloading, pct)
+				}
+			},
+			onDone = { ok ->
+				if (ok) {
+					aiVoiceEnabled = true
+					settings.aiVoiceEnabled = true
+					aiDownloadStatus = app.getString(R.string.ai_voice_ready)
+				} else {
+					aiVoiceEnabled = false
+					settings.aiVoiceEnabled = false
+					aiDownloadStatus = app.getString(R.string.ai_voice_failed)
+				}
+			}
+		)
 	}
 
 	fun chooseHdEnhance(on: Boolean) {

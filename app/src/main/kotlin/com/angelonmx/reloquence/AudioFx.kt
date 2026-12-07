@@ -227,7 +227,8 @@ object AudioFx {
 		subBassMix: Int = 0,
 		reverbSize: Int = 50,
 		crusherBits: Int = 6,
-		deesserDepth: Int = 100
+		deesserDepth: Int = 100,
+		private val post: PcmStage? = null
 	) {
 		private val boost = boostPercent.coerceIn(0, 200) / 100.0
 		private val phone: Telephone? = if (telephone) Telephone(rateHz) else null
@@ -297,13 +298,15 @@ object AudioFx {
 		 * de una frase para que el eco y la reverberación se oigan hasta el
 		 * final en vez de cortarse con la última palabra. Cero sin eco ni reverb.
 		 */
-		val tailBytes: Int = run {
+		private val fxTail: Int = run {
 			val ms = maxOf(
 				if (echoMix.coerceIn(0, 100) > 0) echoDelayMs.coerceIn(80, 600) * 2 else 0,
 				if (reverb != null) 300 else 0
 			).coerceAtMost(800)
 			(rateHz * ms / 1000) * 2
 		}
+		/** Cola de efectos más el retraso de la etapa final (modelo de IA), si hay. */
+		val tailBytes: Int get() = fxTail + (post?.tailBytes ?: 0)
 		private val hd = if (hdEnhance) hdAmount(rateHz) else 0
 		private val exciter: Exciter? = run {
 			val total = exciterMix.coerceIn(0, 100) + hd * 30 / 100
@@ -342,7 +345,7 @@ object AudioFx {
 		// pasa del techo, así que con ajustes suaves no cambia nada
 		// y con perfiles fuertes impide el recorte duro.
 		private val limiter = Limiter(rateHz)
-		val idle: Boolean = eq == null && bass == null && presence == null && noiseGate == null &&
+		val idle: Boolean = post == null && eq == null && bass == null && presence == null && noiseGate == null &&
 			comp == null && tremolo == null && vibrato == null && ringmod == null && fuzz == null &&
 			wah == null && maximizer == null && chorusFx == null && crush == null &&
 			tape == null && sub == null &&
@@ -353,6 +356,11 @@ object AudioFx {
 			bodyAir == null && boost == 1.0
 
 		fun process(buffer: ByteArray, n: Int) {
+			processFx(buffer, n)
+			post?.process(buffer, n)
+		}
+
+		private fun processFx(buffer: ByteArray, n: Int) {
 			if (idle) return
 			// Locales: los campos se leen una vez por trozo en
 			// lugar de una vez por muestra (el nulo ya no se

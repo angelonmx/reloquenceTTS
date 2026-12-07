@@ -459,4 +459,14 @@
 	<string name="search_label">Cerca impostazioni</string>
 	<string name="search_none">Nessun risultato</string>
 	<string name="search_result">%1$s, in %2$s</string>
+	<string name="ai_voice_label">Miglioramento della voce con IA</string>
+	<string name="ai_voice_hint">Un piccolo modello di IA migliora la qualità della voce. Funziona solo con la frequenza di campionamento a 48 kHz e aggiunge circa 150 ms di ritardo.</string>
+	<string name="ai_voice_dialog_title">Scaricare il modello?</string>
+	<string name="ai_voice_dialog_text">Per usare il miglioramento con IA serve scaricare un modello di circa 0,6 MB. Viene salvato nell\'app e non si installa altro.</string>
+	<string name="ai_voice_download">Scarica</string>
+	<string name="ai_voice_downloading">Download del modello: %1$d %%</string>
+	<string name="ai_voice_ready">Modello scaricato. Miglioramento della voce con IA attivato.</string>
+	<string name="ai_voice_failed">Impossibile scaricare il modello. Controlla la connessione e riprova.</string>
+	<string name="about_ort_notice">Il miglioramento della voce usa ONNX Runtime di Microsoft, con licenza MIT.</string>
+	<string name="about_ort_license">Licenza di ONNX Runtime (MIT)</string>
 </resources>
