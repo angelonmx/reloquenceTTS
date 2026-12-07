@@ -2,100 +2,70 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence",
   "edition": "full",
-  "versionName": "1.2.0",
-  "versionCode": 1200,
-  "publishedAt": "2026-12-04",
+  "versionName": "1.3.0",
+  "versionCode": 1300,
+  "publishedAt": "2026-12-07",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Los valores con muchas opciones (velocidad, volumen, tono, ecualizador...) ahora son deslizadores accesibles: TalkBack avanza de uno en uno y ofrece las acciones Subir mucho y Bajar mucho.",
-      "La prueba de voz está arriba en la pantalla de Voz. Si cambias un ajuste mientras suena, se repite enseguida con el cambio.",
-      "El eco y la reverberación se oyen hasta el final de cada frase, sin cortarse con la última palabra.",
-      "Reglas por tipo de número: elige cómo se leen los números cortos, medianos y largos (como teléfonos), con una prueba al instante de cómo sonarán.",
-      "Buscador de ajustes en la pantalla principal: escribe y abre directo el ajuste."
+      "Se integró un modelo de IA para mejorar la calidad de la voz.",
+      "Con la puntuación en Ninguna ya no se dice ningún símbolo (guion bajo, raya, arroba...): solo se hacen las pausas de la configuración del motor. Con Toda la puntuación se dice el nombre del signo y después se hace su pausa."
     ],
     "en": [
-      "Settings with many options (speed, volume, pitch, equalizer...) are now accessible sliders: TalkBack moves one step at a time and offers Increase a lot and Decrease a lot actions.",
-      "The voice test is at the top of the Voice screen. If you change a setting while it plays, it restarts right away with the change.",
-      "Echo and reverb now ring out to the end of each phrase instead of being cut off with the last word.",
-      "Rules by number type: choose how short, medium and long numbers (like phone numbers) are read, with an instant test of how they will sound.",
-      "Settings search on the main screen: type and jump straight to the setting."
+      "An AI model to improve voice quality was integrated.",
+      "With punctuation set to None, no symbol is spoken anymore (underscore, dash, at sign...): only the pauses from the engine settings are made. With All punctuation, the name of the mark is spoken and then its pause is made."
     ],
     "pt": [
-      "As definições com muitas opções (velocidade, volume, tom, equalizador...) são agora deslizadores acessíveis: o TalkBack avança um passo de cada vez e oferece as ações Aumentar muito e Diminuir muito.",
-      "O teste de voz está no topo do ecrã Voz. Se alterar uma definição enquanto fala, repete logo com a alteração.",
-      "O eco e a reverberação ouvem-se até ao fim de cada frase, sem cortar com a última palavra.",
-      "Regras por tipo de número: escolha como são lidos os números curtos, médios e longos (como telefones), com um teste imediato de como vão soar.",
-      "Pesquisa de definições no ecrã principal: escreva e abra diretamente a definição."
+      "Foi integrado um modelo de IA para melhorar a qualidade da voz.",
+      "Com a pontuação em Nenhuma, já não se diz nenhum símbolo (underscore, travessão, arroba...): só se fazem as pausas das definições do motor. Com Toda a pontuação, diz-se o nome do sinal e depois faz-se a sua pausa."
     ],
     "fr": [
-      "Les réglages à nombreuses options (vitesse, volume, hauteur, égaliseur...) sont désormais des curseurs accessibles : TalkBack avance d’un pas à la fois et propose les actions Augmenter beaucoup et Diminuer beaucoup.",
-      "Le test de la voix est en haut de l’écran Voix. Si vous changez un réglage pendant la lecture, elle reprend aussitôt avec le changement.",
-      "L’écho et la réverbération vont maintenant jusqu’au bout de chaque phrase, sans être coupés avec le dernier mot.",
-      "Règles par type de nombre : choisissez comment sont lus les nombres courts, moyens et longs (comme les téléphones), avec un test immédiat du rendu.",
-      "Recherche de réglages sur l'écran principal : saisissez et ouvrez directement le réglage."
+      "Un modèle d’IA pour améliorer la qualité de la voix a été intégré.",
+      "Avec la ponctuation sur Aucune, plus aucun symbole n’est prononcé (tiret bas, tiret long, arobase...) : seules les pauses des réglages du moteur sont faites. Avec Toute la ponctuation, le nom du signe est prononcé puis sa pause est faite."
     ],
     "it": [
-      "Le impostazioni con molte opzioni (velocità, volume, tono, equalizzatore...) sono ora cursori accessibili: TalkBack avanza un passo alla volta e offre le azioni Aumenta molto e Diminuisci molto.",
-      "La prova della voce è in cima alla schermata Voce. Se cambi un’impostazione mentre suona, riparte subito con la modifica.",
-      "Eco e riverbero si sentono fino alla fine di ogni frase, senza essere tagliati con l’ultima parola.",
-      "Regole per tipo di numero: scegli come vengono letti i numeri brevi, medi e lunghi (come i telefoni), con una prova immediata del risultato.",
-      "Ricerca delle impostazioni nella schermata principale: scrivi e apri subito l'impostazione."
+      "È stato integrato un modello di IA per migliorare la qualità della voce.",
+      "Con la punteggiatura su Nessuna, non viene più detto alcun simbolo (trattino basso, lineetta, chiocciola...): si fanno solo le pause delle impostazioni del motore. Con Tutta la punteggiatura, si dice il nome del segno e poi si fa la sua pausa."
     ],
     "de": [
-      "Einstellungen mit vielen Optionen (Tempo, Lautstärke, Tonhöhe, Equalizer...) sind jetzt barrierefreie Schieberegler: TalkBack geht Schritt für Schritt und bietet die Aktionen Stark erhöhen und Stark verringern an.",
-      "Der Stimmtest steht oben im Bildschirm Stimme. Wenn Sie eine Einstellung ändern, während er läuft, startet er sofort mit der Änderung neu.",
-      "Echo und Hall klingen jetzt bis zum Ende jedes Satzes aus, statt mit dem letzten Wort abgeschnitten zu werden.",
-      "Regeln je Zahlentyp: Legen Sie fest, wie kurze, mittlere und lange Zahlen (etwa Telefonnummern) gelesen werden, mit sofortigem Test.",
-      "Einstellungssuche auf dem Hauptbildschirm: tippen und direkt zur Einstellung springen."
+      "Ein KI-Modell zur Verbesserung der Stimmqualität wurde integriert.",
+      "Bei Satzzeichen auf Keine wird kein Symbol mehr gesprochen (Unterstrich, Gedankenstrich, At-Zeichen...): es werden nur die Pausen aus den Motoreinstellungen gemacht. Bei Alle Satzzeichen wird der Name des Zeichens gesprochen und danach seine Pause gemacht."
     ],
     "pl": [
-      "Ustawienia z wieloma opcjami (szybkość, głośność, wysokość, korektor...) to teraz dostępne suwaki: TalkBack przesuwa o jeden krok i oferuje akcje Zwiększ mocno oraz Zmniejsz mocno.",
-      "Test głosu jest na górze ekranu Głos. Jeśli zmienisz ustawienie podczas odtwarzania, test od razu rusza od nowa ze zmianą.",
-      "Echo i pogłos wybrzmiewają teraz do końca każdej frazy zamiast być ucinane razem z ostatnim słowem.",
-      "Reguły dla typu liczby: wybierz, jak czytane są liczby krótkie, średnie i długie (np. telefony), z natychmiastowym testem brzmienia.",
-      "Wyszukiwarka ustawień na ekranie głównym: wpisz i przejdź prosto do ustawienia."
+      "Zintegrowano model AI poprawiający jakość głosu.",
+      "Gdy interpunkcja jest ustawiona na Brak, żaden symbol nie jest już czytany (podkreślnik, pauza, małpa...): robione są tylko pauzy z ustawień silnika. Przy Całej interpunkcji czytana jest nazwa znaku, a potem robiona jest jego pauza."
     ],
     "ru": [
-      "Настройки с большим числом вариантов (скорость, громкость, высота, эквалайзер...) теперь доступные ползунки: TalkBack двигается по одному шагу и предлагает действия «Увеличить сильно» и «Уменьшить сильно».",
-      "Проверка голоса находится вверху экрана «Голос». Если изменить настройку во время воспроизведения, проверка сразу запускается заново с изменением.",
-      "Эхо и реверберация теперь звучат до конца каждой фразы, а не обрываются на последнем слове.",
-      "Правила по типу числа: выберите, как читаются короткие, средние и длинные числа (например, телефоны), с мгновенной проверкой.",
-      "Поиск настроек на главном экране: введите запрос и сразу откройте нужную настройку."
+      "Интегрирована модель ИИ для улучшения качества голоса.",
+      "Если пунктуация выставлена на «Нет», символы больше не произносятся (подчёркивание, тире, собака...): делаются только паузы из настроек движка. При «Вся пунктуация» произносится название знака, а затем делается его пауза."
     ],
     "tr": [
-      "Çok seçenekli ayarlar (hız, ses düzeyi, perde, ekolayzır...) artık erişilebilir kaydırıcılardır: TalkBack birer adım ilerler ve Çok artır ile Çok azalt eylemlerini sunar.",
-      "Ses denemesi Ses ekranının en üstündedir. Çalarken bir ayarı değiştirirseniz deneme değişiklikle hemen yeniden başlar.",
-      "Yankı ve yankılanma artık her cümlenin sonuna kadar duyulur, son kelimeyle birlikte kesilmez.",
-      "Sayı türüne göre kurallar: kısa, orta ve uzun sayıların (telefon gibi) nasıl okunacağını seçin, anında deneme ile.",
-      "Ana ekranda ayar arama: yazın ve doğrudan ayara gidin."
+      "Ses kalitesini artıran bir yapay zekâ modeli entegre edildi.",
+      "Noktalama Hiçbiri olarak ayarlandığında artık hiçbir sembol okunmaz (alt çizgi, uzun tire, et işareti...): yalnızca motor ayarlarındaki duraklamalar yapılır. Tüm noktalama seçildiğinde işaretin adı okunur ve ardından duraklaması yapılır."
     ],
     "ja": [
-      "選択肢の多い設定（速度、音量、ピッチ、イコライザーなど）は、アクセシブルなスライダーになりました。TalkBackでは1段階ずつ動き、「大きく上げる」「大きく下げる」の操作も使えます。",
-      "音声テストは「音声」画面の先頭にあります。再生中に設定を変えると、その変更ですぐにやり直されます。",
-      "エコーとリバーブが、最後の言葉で切れずに各フレーズの終わりまで響きます。",
-      "数字の種類ごとの規則：短い数字、中くらいの数字、長い数字（電話番号など）の読み方を選べ、すぐに試せます。",
-      "メイン画面に設定検索を追加：入力するとその設定を直接開けます。"
+      "音声の品質を高めるAIモデルを組み込みました。",
+      "句読点が「なし」のとき、記号（アンダースコア、ダッシュ、アットマークなど）は読み上げられなくなり、エンジン設定のポーズだけが入ります。「すべて」のときは記号の名前を読み上げてから、そのポーズが入ります。"
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.2.0/reloquence-full-1.2.0-1200-arm64-v8a-release.apk",
-      "sha256": "2586773af20e7704cb6d700c12e3dc7b4e7c138458a52f699187af48ac10ee04",
-      "size": 26843642
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.0/reloquence-full-1.3.0-1300-arm64-v8a-release.apk",
+      "sha256": "909e134a0393121ad876816fb09c06820673ad346c247ccdd8f4caea1a2bbadf",
+      "size": 40319279
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.2.0/reloquence-full-1.2.0-1200-armeabi-v7a-release.apk",
-      "sha256": "514e6f61ddbb3b904141d514288023c7d6d36ecbb1d1b92949bbd13f54e416dd",
-      "size": 23750005
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.0/reloquence-full-1.3.0-1300-armeabi-v7a-release.apk",
+      "sha256": "fefb2ee9dacd67e89a39a15371505b16740ecde8861cb2dfa173774f67964236",
+      "size": 35973399
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.2.0/reloquence-full-1.2.0-1200-universal-release.apk",
-      "sha256": "7c244a1cea433e93a7288281c240faada145ee347d9525ac7803c8b7a24460d1",
-      "size": 45438030
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.0/reloquence-full-1.3.0-1300-universal-release.apk",
+      "sha256": "9e1580e980edc0ec88f22bf92fa7b066bb1ec7fb4d7631eb0d4086b02494f113",
+      "size": 70578891
     }
   ]
 }
