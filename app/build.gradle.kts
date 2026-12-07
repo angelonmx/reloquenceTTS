@@ -331,6 +331,7 @@ android {
 		kotlin.srcDirs("src/main/kotlin")
 		// 1.3.0: el modelo de mejora de voz (ONNX Runtime) solo va en Full.
 		kotlin.srcDirs(if (isLite) "src/mejoraStub/kotlin" else "src/mejoraReal/kotlin")
+		if (!isLite) assets.srcDirs("src/mejoraReal/assets")
 		jniLibs.srcDirs(nativeOut)
 	}
 

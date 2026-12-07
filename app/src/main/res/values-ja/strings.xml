@@ -460,12 +460,6 @@
 	<string name="search_result">%1$s、%2$s内</string>
 	<string name="ai_voice_label">AIによる音声の改善</string>
 	<string name="ai_voice_hint">小さなAIモデルで音声の品質を高めます。サンプリング周波数が48 kHzのときだけ動作し、約150ミリ秒の遅延が加わります。</string>
-	<string name="ai_voice_dialog_title">モデルをダウンロードしますか？</string>
-	<string name="ai_voice_dialog_text">AIによる改善を使うには、約0.6 MBのモデルをダウンロードする必要があります。アプリ内に保存され、ほかには何もインストールされません。</string>
-	<string name="ai_voice_download">ダウンロード</string>
-	<string name="ai_voice_downloading">モデルをダウンロード中: %1$d %%</string>
-	<string name="ai_voice_ready">モデルをダウンロードしました。AIによる音声の改善をオンにしました。</string>
-	<string name="ai_voice_failed">モデルをダウンロードできませんでした。接続を確認して、もう一度お試しください。</string>
 	<string name="about_ort_notice">音声の改善にはMicrosoftのONNX Runtime（MITライセンス）を使用しています。</string>
 	<string name="about_ort_license">ONNX Runtimeのライセンス（MIT）</string>
 </resources>

@@ -561,32 +561,6 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 				color = MaterialTheme.colorScheme.onSurfaceVariant,
 				modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
 			)
-			if (state.aiDownloadStatus.isNotEmpty()) {
-				Text(
-					text = state.aiDownloadStatus,
-					style = MaterialTheme.typography.bodyMedium,
-					modifier = Modifier
-						.padding(horizontal = 16.dp, vertical = 4.dp)
-						.semantics { liveRegion = LiveRegionMode.Polite }
-				)
-			}
-			if (state.aiAskDownload) {
-				AlertDialog(
-					onDismissRequest = state::declineAiDownload,
-					title = { Text(stringResource(R.string.ai_voice_dialog_title)) },
-					text = { Text(stringResource(R.string.ai_voice_dialog_text)) },
-					confirmButton = {
-						TextButton(onClick = state::acceptAiDownload) {
-							Text(stringResource(R.string.ai_voice_download))
-						}
-					},
-					dismissButton = {
-						TextButton(onClick = state::declineAiDownload) {
-							Text(stringResource(R.string.cancel))
-						}
-					}
-				)
-			}
 		}
 		SwitchRow(
 			label = stringResource(R.string.body_label),

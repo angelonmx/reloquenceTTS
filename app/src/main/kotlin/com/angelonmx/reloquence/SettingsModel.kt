@@ -256,13 +256,8 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	var hdEnhance by mutableStateOf(settings.hdEnhance)
 		private set
 
-	/** 1.3.0: el interruptor de la mejora con IA y su descarga. */
+	/** 1.3.0: el interruptor de la mejora de voz con IA (el modelo va dentro de la app). */
 	var aiVoiceEnabled by mutableStateOf(settings.aiVoiceEnabled)
-		private set
-	var aiAskDownload by mutableStateOf(false)
-		private set
-	/** Texto visible de la descarga: vacío si no hay. Se lee con el lector. */
-	var aiDownloadStatus by mutableStateOf("")
 		private set
 		private set
 
@@ -2104,49 +2099,9 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		if (!on) markFxManual()
 	}
 
-	/** Encender pide descargar el modelo si no está; apagar es directo. */
 	fun chooseAiVoice(on: Boolean) {
-		if (!on) {
-			aiVoiceEnabled = false
-			settings.aiVoiceEnabled = false
-			return
-		}
-		if (VoiceAi.isDownloaded(app)) {
-			aiVoiceEnabled = true
-			settings.aiVoiceEnabled = true
-		} else {
-			aiAskDownload = true
-		}
-	}
-
-	fun declineAiDownload() {
-		aiAskDownload = false
-	}
-
-	fun acceptAiDownload() {
-		aiAskDownload = false
-		aiDownloadStatus = app.getString(R.string.ai_voice_downloading, 0)
-		var last = -1
-		VoiceAi.download(
-			app,
-			onProgress = { pct ->
-				if (pct / 10 != last / 10) {
-					last = pct
-					aiDownloadStatus = app.getString(R.string.ai_voice_downloading, pct)
-				}
-			},
-			onDone = { ok ->
-				if (ok) {
-					aiVoiceEnabled = true
-					settings.aiVoiceEnabled = true
-					aiDownloadStatus = app.getString(R.string.ai_voice_ready)
-				} else {
-					aiVoiceEnabled = false
-					settings.aiVoiceEnabled = false
-					aiDownloadStatus = app.getString(R.string.ai_voice_failed)
-				}
-			}
-		)
+		aiVoiceEnabled = on && VoiceAi.available
+		settings.aiVoiceEnabled = aiVoiceEnabled
 	}
 
 	fun chooseHdEnhance(on: Boolean) {
@@ -3801,7 +3756,7 @@ object BackupStore {
 		Settings.KEY_NUMBER_FORCE, Settings.KEY_MIX_ENABLED,
 		Settings.KEY_MIX_MIGRATED, Settings.KEY_PHASER, Settings.KEY_TELEPHONE,
 		Settings.KEY_NORMALIZER, Settings.KEY_HIGHPASS, Settings.KEY_DRIVE,
-		Settings.KEY_BODY,
+		Settings.KEY_BODY, Settings.KEY_AI_VOICE,
 		// 5.4: el interruptor de registro viaja en la copia y se restaura
 		// al importar, para que la app arranque con el mismo estado.
 		Diagnostics.KEY_ENABLED
@@ -3847,6 +3802,7 @@ object BackupStore {
 		Settings.KEY_TREMOLO, Settings.KEY_TREMOLO_RATE, Settings.KEY_CHORUS,
 		Settings.KEY_CRUSHER, Settings.KEY_FLANGER, Settings.KEY_DEESSER,
 		Settings.KEY_EXCITER, Settings.KEY_WARMTH, Settings.KEY_HD_ENHANCE,
+		Settings.KEY_AI_VOICE,
 		Settings.KEY_FX_PROFILE, Settings.KEY_FX_PROFILES,
 		Settings.KEY_VOICE_PROFILE, Settings.KEY_VOICE_PROFILES, Settings.KEY_APP_LOCALE,
 		Settings.KEY_EMOJIS, Settings.KEY_UNICODE_SYMBOLS,

@@ -461,12 +461,6 @@
 	<string name="search_result">%1$s, in %2$s</string>
 	<string name="ai_voice_label">KI-Sprachverbesserung</string>
 	<string name="ai_voice_hint">Ein kleines KI-Modell verbessert die Stimmqualität. Es funktioniert nur bei einer Abtastrate von 48 kHz und fügt etwa 150 ms Verzögerung hinzu.</string>
-	<string name="ai_voice_dialog_title">Modell herunterladen?</string>
-	<string name="ai_voice_dialog_text">Für die KI-Verbesserung muss ein Modell von etwa 0,6 MB heruntergeladen werden. Es wird in der App gespeichert, sonst wird nichts installiert.</string>
-	<string name="ai_voice_download">Herunterladen</string>
-	<string name="ai_voice_downloading">Modell wird heruntergeladen: %1$d %%</string>
-	<string name="ai_voice_ready">Modell heruntergeladen. KI-Sprachverbesserung ist an.</string>
-	<string name="ai_voice_failed">Das Modell konnte nicht heruntergeladen werden. Prüfe die Verbindung und versuche es erneut.</string>
 	<string name="about_ort_notice">Die Sprachverbesserung nutzt ONNX Runtime von Microsoft unter der MIT-Lizenz.</string>
 	<string name="about_ort_license">Lizenz von ONNX Runtime (MIT)</string>
 </resources>

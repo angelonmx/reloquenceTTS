@@ -8,43 +8,43 @@
         "date": "2026-12-07",
         "notes": {
           "es": [
-            "Se integró un modelo de IA para mejorar la calidad de la voz (opcional, se descarga al activarlo).",
+            "Se integró un modelo de IA para mejorar la calidad de la voz.",
             "Con la puntuación en Ninguna ya no se dice ningún símbolo (guion bajo, raya, arroba...): solo se hacen las pausas de la configuración del motor. Con Toda la puntuación se dice el nombre del signo y después se hace su pausa."
           ],
           "en": [
-            "An AI model to improve voice quality was integrated (optional, downloaded when you turn it on).",
+            "An AI model to improve voice quality was integrated.",
             "With punctuation set to None, no symbol is spoken anymore (underscore, dash, at sign...): only the pauses from the engine settings are made. With All punctuation, the name of the mark is spoken and then its pause is made."
           ],
           "pt": [
-            "Foi integrado um modelo de IA para melhorar a qualidade da voz (opcional, descarregado ao ativar).",
+            "Foi integrado um modelo de IA para melhorar a qualidade da voz.",
             "Com a pontuação em Nenhuma, já não se diz nenhum símbolo (underscore, travessão, arroba...): só se fazem as pausas das definições do motor. Com Toda a pontuação, diz-se o nome do sinal e depois faz-se a sua pausa."
           ],
           "fr": [
-            "Un modèle d’IA pour améliorer la qualité de la voix a été intégré (facultatif, téléchargé à l’activation).",
+            "Un modèle d’IA pour améliorer la qualité de la voix a été intégré.",
             "Avec la ponctuation sur Aucune, plus aucun symbole n’est prononcé (tiret bas, tiret long, arobase...) : seules les pauses des réglages du moteur sont faites. Avec Toute la ponctuation, le nom du signe est prononcé puis sa pause est faite."
           ],
           "it": [
-            "È stato integrato un modello di IA per migliorare la qualità della voce (facoltativo, scaricato all’attivazione).",
+            "È stato integrato un modello di IA per migliorare la qualità della voce.",
             "Con la punteggiatura su Nessuna, non viene più detto alcun simbolo (trattino basso, lineetta, chiocciola...): si fanno solo le pause delle impostazioni del motore. Con Tutta la punteggiatura, si dice il nome del segno e poi si fa la sua pausa."
           ],
           "de": [
-            "Ein KI-Modell zur Verbesserung der Stimmqualität wurde integriert (optional, wird beim Einschalten heruntergeladen).",
+            "Ein KI-Modell zur Verbesserung der Stimmqualität wurde integriert.",
             "Bei Satzzeichen auf Keine wird kein Symbol mehr gesprochen (Unterstrich, Gedankenstrich, At-Zeichen...): es werden nur die Pausen aus den Motoreinstellungen gemacht. Bei Alle Satzzeichen wird der Name des Zeichens gesprochen und danach seine Pause gemacht."
           ],
           "pl": [
-            "Zintegrowano model AI poprawiający jakość głosu (opcjonalny, pobierany po włączeniu).",
+            "Zintegrowano model AI poprawiający jakość głosu.",
             "Gdy interpunkcja jest ustawiona na Brak, żaden symbol nie jest już czytany (podkreślnik, pauza, małpa...): robione są tylko pauzy z ustawień silnika. Przy Całej interpunkcji czytana jest nazwa znaku, a potem robiona jest jego pauza."
           ],
           "ru": [
-            "Интегрирована модель ИИ для улучшения качества голоса (необязательная, скачивается при включении).",
+            "Интегрирована модель ИИ для улучшения качества голоса.",
             "Если пунктуация выставлена на «Нет», символы больше не произносятся (подчёркивание, тире, собака...): делаются только паузы из настроек движка. При «Вся пунктуация» произносится название знака, а затем делается его пауза."
           ],
           "tr": [
-            "Ses kalitesini artıran bir yapay zekâ modeli entegre edildi (isteğe bağlı, açıldığında indirilir).",
+            "Ses kalitesini artıran bir yapay zekâ modeli entegre edildi.",
             "Noktalama Hiçbiri olarak ayarlandığında artık hiçbir sembol okunmaz (alt çizgi, uzun tire, et işareti...): yalnızca motor ayarlarındaki duraklamalar yapılır. Tüm noktalama seçildiğinde işaretin adı okunur ve ardından duraklaması yapılır."
           ],
           "ja": [
-            "音声の品質を高めるAIモデルを組み込みました（任意。オンにするとダウンロードされます）。",
+            "音声の品質を高めるAIモデルを組み込みました。",
             "句読点が「なし」のとき、記号（アンダースコア、ダッシュ、アットマークなど）は読み上げられなくなり、エンジン設定のポーズだけが入ります。「すべて」のときは記号の名前を読み上げてから、そのポーズが入ります。"
           ]
         }

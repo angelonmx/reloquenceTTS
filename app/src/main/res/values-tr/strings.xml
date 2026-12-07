@@ -460,12 +460,6 @@
 	<string name="search_result">%1$s, bölüm: %2$s</string>
 	<string name="ai_voice_label">Yapay zekâ ile ses iyileştirme</string>
 	<string name="ai_voice_hint">Küçük bir yapay zekâ modeli ses kalitesini artırır. Yalnızca örnekleme hızı 48 kHz iken çalışır ve yaklaşık 150 ms gecikme ekler.</string>
-	<string name="ai_voice_dialog_title">Model indirilsin mi?</string>
-	<string name="ai_voice_dialog_text">Yapay zekâ iyileştirmesini kullanmak için yaklaşık 0,6 MB boyutunda bir model indirmeniz gerekir. Uygulamada saklanır, başka bir şey kurulmaz.</string>
-	<string name="ai_voice_download">İndir</string>
-	<string name="ai_voice_downloading">Model indiriliyor: %1$d %%</string>
-	<string name="ai_voice_ready">Model indirildi. Yapay zekâ ses iyileştirme açık.</string>
-	<string name="ai_voice_failed">Model indirilemedi. Bağlantını kontrol edip tekrar dene.</string>
 	<string name="about_ort_notice">Ses iyileştirme, Microsoft ONNX Runtime kütüphanesini MIT lisansıyla kullanır.</string>
 	<string name="about_ort_license">ONNX Runtime lisansı (MIT)</string>
 </resources>

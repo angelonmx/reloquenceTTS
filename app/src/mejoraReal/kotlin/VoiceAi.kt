@@ -7,17 +7,13 @@ import android.content.Context
 import android.os.Build
 import timber.log.Timber
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.security.MessageDigest
 
 /**
  * 1.3.0: mejora de la voz con un modelo de IA pequeño (opcional).
  *
- * El modelo no va dentro de la app: se descarga una vez, con permiso
- * del usuario, a la carpeta privada de la app. Recibe audio a 16 kHz
+ * El modelo (unos 0,6 MB) va dentro de la app. Recibe audio a 16 kHz
  * y devuelve audio a 48 kHz (tres veces más muestras). Funciona con
  * ONNX Runtime de Microsoft (MIT).
  *
@@ -29,12 +25,8 @@ import java.security.MessageDigest
 internal object VoiceAi {
 	val available: Boolean get() = Build.VERSION.SDK_INT >= 24
 
-	/** Dónde está el modelo y cómo comprobarlo. */
-	private const val MODEL_URL =
-		"https://github.com/angelonmx/reloquenceTTS/releases/download/modelo-mejora-1/mejora-voz.onnx"
-	private const val MODEL_SHA256 = "6adec6c1e9857698d37061390efd09b2af669cc0f7866f24ff3abf05aa7caab1"
-	private const val MODEL_SIZE = 582039L
-
+	/** El modelo viaja dentro de la app. */
+	private const val MODEL_ASSET = "mejora/mejora-voz.onnx"
 	private const val IN_RATE = 16_000
 	const val OUT_RATE = 48_000
 
@@ -42,73 +34,15 @@ internal object VoiceAi {
 	@Volatile private var env: OrtEnvironment? = null
 	@Volatile private var loading = false
 	@Volatile private var failed = false
-	@Volatile private var cancel = false
 
 	private fun dir(context: Context) = File(context.noBackupFilesDir, "mejora").apply { mkdirs() }
-	private fun modelFile(context: Context) = File(dir(context), "mejora-voz.onnx")
 	private fun marker(context: Context) = File(dir(context), "en-uso")
-
-	fun isDownloaded(context: Context): Boolean =
-		modelFile(context).let { it.exists() && it.length() == MODEL_SIZE }
 
 	/** Hubo una carga o inferencia que no terminó: el proceso murió. */
 	fun crashedLastTime(context: Context): Boolean = marker(context).exists()
 
 	fun clearCrash(context: Context) {
 		marker(context).delete()
-	}
-
-	/** Baja el modelo. [onProgress] da el porcentaje; [onDone] true si quedó listo. */
-	fun download(context: Context, onProgress: (Int) -> Unit, onDone: (Boolean) -> Unit): Thread {
-		cancel = false
-		val app = context.applicationContext
-		val t = Thread {
-			var ok = false
-			val part = File(dir(app), "mejora-voz.onnx.part")
-			try {
-				val conn = URL(MODEL_URL).openConnection() as HttpURLConnection
-				conn.connectTimeout = 15_000
-				conn.readTimeout = 30_000
-				conn.instanceFollowRedirects = true
-				conn.setRequestProperty("User-Agent", "reloquenceTTS")
-				if (conn.responseCode == 200) {
-					val total = conn.contentLengthLong.takeIf { it > 0 } ?: MODEL_SIZE
-					val sha = MessageDigest.getInstance("SHA-256")
-					conn.inputStream.use { input ->
-						part.outputStream().use { out ->
-							val buf = ByteArray(16 * 1024)
-							var done = 0L
-							while (!cancel) {
-								val n = input.read(buf)
-								if (n < 0) break
-								out.write(buf, 0, n)
-								sha.update(buf, 0, n)
-								done += n
-								onProgress(((done * 100) / total).toInt().coerceIn(0, 100))
-							}
-						}
-					}
-					val hex = sha.digest().joinToString("") { "%02x".format(it) }
-					if (!cancel && part.length() == MODEL_SIZE && hex == MODEL_SHA256) {
-						val target = modelFile(app)
-						target.delete()
-						ok = part.renameTo(target)
-					}
-				}
-				conn.disconnect()
-			} catch (t: Throwable) {
-				Timber.w(t, "mejora: la descarga falló")
-			} finally {
-				if (!ok) part.delete()
-			}
-			onDone(ok)
-		}
-		t.start()
-		return t
-	}
-
-	fun cancelDownload() {
-		cancel = true
 	}
 
 	/**
@@ -121,7 +55,7 @@ internal object VoiceAi {
 		if (!available) return null
 		val ready = session
 		if (ready != null) return SafeStage(AiStage(Runner(ready, env!!)))
-		if (!failed && !loading && isDownloaded(context) && !crashedLastTime(context)) {
+		if (!failed && !loading && !crashedLastTime(context)) {
 			loading = true
 			val app = context.applicationContext
 			Thread {
@@ -134,7 +68,7 @@ internal object VoiceAi {
 						addConfigEntry("mlas.disable_kleidiai", "1")
 						setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
 					}
-					val s = e.createSession(modelFile(app).readBytes(), options)
+					val s = e.createSession(app.assets.open(MODEL_ASSET).use { it.readBytes() }, options)
 					// Una inferencia de prueba: si el código nativo muere, la marca queda.
 					Runner(s, e).run(FloatArray(3200))
 					env = e
