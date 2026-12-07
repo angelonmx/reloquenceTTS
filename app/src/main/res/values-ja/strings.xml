@@ -462,5 +462,5 @@
 	<string name="ai_voice_hint">小さなAIモデルで音声の品質を高めます。サンプリング周波数が48 kHzのときだけ動作し、約150ミリ秒の遅延が加わります。</string>
 	<string name="about_ort_notice">音声の改善にはMicrosoftのONNX Runtime（MITライセンス）を使用しています。</string>
 	<string name="about_ort_license">ONNX Runtimeのライセンス（MIT）</string>
-	<string name="about_model_notice">音声改善モデルはSidon（Wataru Nakata、Yuki Saitoほか、MITライセンス）から蒸留されたもので、MITライセンスで配布されています。</string>
+	<string name="about_model_notice">Sidon（Wataru Nakata、Yuki Saitoほか）に謝意を表します。MITライセンス。</string>
 </resources>

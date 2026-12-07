@@ -460,5 +460,5 @@
 	<string name="ai_voice_hint">Un modelo pequeño de IA mejora la calidad de la voz. Solo actúa con la frecuencia de muestreo en 48 kHz y añade unos 150 ms de retraso.</string>
 	<string name="about_ort_notice">La mejora de la voz usa ONNX Runtime de Microsoft, con licencia MIT.</string>
 	<string name="about_ort_license">Licencia de ONNX Runtime (MIT)</string>
-	<string name="about_model_notice">El modelo de mejora de voz se destila de Sidon (Wataru Nakata, Yuki Saito y colaboradores), con licencia MIT, y se distribuye bajo la licencia MIT.</string>
+	<string name="about_model_notice">Crédito a Sidon (Wataru Nakata, Yuki Saito y colaboradores), con licencia MIT.</string>
 </resources>
