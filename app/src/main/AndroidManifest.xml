@@ -2,10 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools">
 
-	<!-- 1.3.0: ONNX Runtime pide API 24. La app sigue en 23 y el modelo
-	     de mejora de voz solo se ofrece desde la 24 (VoiceAi.available). -->
-	<uses-sdk tools:overrideLibrary="ai.onnxruntime" />
-
 	<!-- Solo para el selector en Android 12 e inferiores. En 13+
 	     se usa el selector del sistema (SAF), que no pide nada. -->
 	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />

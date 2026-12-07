@@ -458,9 +458,4 @@
 	<string name="search_label">Szukaj ustawień</string>
 	<string name="search_none">Brak wyników</string>
 	<string name="search_result">%1$s, w %2$s</string>
-	<string name="ai_voice_label">Poprawa głosu przez AI</string>
-	<string name="ai_voice_hint">Mały model AI poprawia jakość głosu. Działa tylko przy częstotliwości próbkowania 48 kHz i dodaje około 150 ms opóźnienia.</string>
-	<string name="about_ort_notice">Poprawa głosu korzysta z ONNX Runtime firmy Microsoft na licencji MIT.</string>
-	<string name="about_ort_license">Licencja ONNX Runtime (MIT)</string>
-	<string name="about_model_notice">Podziękowania dla Sidon (Wataru Nakata, Yuki Saito i współautorzy), licencja MIT.</string>
 </resources>

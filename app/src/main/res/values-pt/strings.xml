@@ -458,9 +458,4 @@
 	<string name="search_label">Procurar definições</string>
 	<string name="search_none">Sem resultados</string>
 	<string name="search_result">%1$s, em %2$s</string>
-	<string name="ai_voice_label">Melhoria da voz com IA</string>
-	<string name="ai_voice_hint">Um pequeno modelo de IA melhora a qualidade da voz. Só funciona com a taxa de amostragem em 48 kHz e acrescenta cerca de 150 ms de atraso.</string>
-	<string name="about_ort_notice">A melhoria da voz usa o ONNX Runtime da Microsoft, com licença MIT.</string>
-	<string name="about_ort_license">Licença do ONNX Runtime (MIT)</string>
-	<string name="about_model_notice">Crédito ao Sidon (Wataru Nakata, Yuki Saito e colaboradores), licença MIT.</string>
 </resources>

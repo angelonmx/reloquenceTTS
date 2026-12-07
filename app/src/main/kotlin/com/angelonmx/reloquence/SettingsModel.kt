@@ -256,9 +256,6 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	var hdEnhance by mutableStateOf(settings.hdEnhance)
 		private set
 
-	/** 1.3.0: el interruptor de la mejora de voz con IA (el modelo va dentro de la app). */
-	var aiVoiceEnabled by mutableStateOf(settings.aiVoiceEnabled)
-		private set
 
 	var appLocale by mutableStateOf(settings.appLocale)
 		private set
@@ -1664,7 +1661,6 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		warmthEnabled = settings.warmthEnabled
 		deesserEnabled = settings.deesserEnabled
 		hdEnhance = settings.hdEnhance
-		aiVoiceEnabled = settings.aiVoiceEnabled
 		appLocale = settings.appLocale
 		fxProfile = settings.fxProfile
 		fxProfiles = settings.fxProfiles
@@ -2096,11 +2092,6 @@ class SettingsModel(private val app: Application) : ViewModel() {
 			settings.deesserDepth = 100
 		}
 		if (!on) markFxManual()
-	}
-
-	fun chooseAiVoice(on: Boolean) {
-		aiVoiceEnabled = on && VoiceAi.available
-		settings.aiVoiceEnabled = aiVoiceEnabled
 	}
 
 	fun chooseHdEnhance(on: Boolean) {
@@ -3732,7 +3723,7 @@ object BackupStore {
 	/** 5.4.3: claves retiradas que las copias anteriores todavía
 	 *  pueden traer. Se descartan sin avisar. */
 	private val LEGACY_SETTINGS_KEYS: Set<String> = setOf(
-		Settings.LEGACY_LOW_LATENCY
+		Settings.LEGACY_LOW_LATENCY, Settings.LEGACY_AI_VOICE
 	)
 
 	/** Claves que una copia puede traer. Todo lo demás se ignora. */
@@ -3755,7 +3746,7 @@ object BackupStore {
 		Settings.KEY_NUMBER_FORCE, Settings.KEY_MIX_ENABLED,
 		Settings.KEY_MIX_MIGRATED, Settings.KEY_PHASER, Settings.KEY_TELEPHONE,
 		Settings.KEY_NORMALIZER, Settings.KEY_HIGHPASS, Settings.KEY_DRIVE,
-		Settings.KEY_BODY, Settings.KEY_AI_VOICE,
+		Settings.KEY_BODY,
 		// 5.4: el interruptor de registro viaja en la copia y se restaura
 		// al importar, para que la app arranque con el mismo estado.
 		Diagnostics.KEY_ENABLED
@@ -3801,7 +3792,6 @@ object BackupStore {
 		Settings.KEY_TREMOLO, Settings.KEY_TREMOLO_RATE, Settings.KEY_CHORUS,
 		Settings.KEY_CRUSHER, Settings.KEY_FLANGER, Settings.KEY_DEESSER,
 		Settings.KEY_EXCITER, Settings.KEY_WARMTH, Settings.KEY_HD_ENHANCE,
-		Settings.KEY_AI_VOICE,
 		Settings.KEY_FX_PROFILE, Settings.KEY_FX_PROFILES,
 		Settings.KEY_VOICE_PROFILE, Settings.KEY_VOICE_PROFILES, Settings.KEY_APP_LOCALE,
 		Settings.KEY_EMOJIS, Settings.KEY_UNICODE_SYMBOLS,

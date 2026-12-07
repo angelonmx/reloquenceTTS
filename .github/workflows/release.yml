@@ -124,11 +124,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Reloquence ${{ github.event.inputs.tag }}
           body: |
-            Versión 1.2.0 — ediciones Full y Lite, compiladas y firmadas en GitHub Actions.
-
-            Ajustes con muchas opciones (velocidad, volumen, tono, ecualizador) como deslizadores accesibles con acciones Subir mucho y Bajar mucho para TalkBack.
-
-            La prueba de voz sube al principio de la pantalla de Voz y se repite al cambiar un ajuste mientras suena. El eco y la reverberación se oyen hasta el final de cada frase.
+            Reloquence ${{ github.event.inputs.tag }}, ediciones Full y Lite, compiladas y firmadas en GitHub Actions. Las novedades de cada versión están en el historial de cambios de la app.
 
             - Full: `com.angelonmx.reloquence`
             - Lite: `com.angelonmx.reloquence.lite`
