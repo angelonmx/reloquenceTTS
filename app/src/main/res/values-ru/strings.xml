@@ -462,4 +462,5 @@
 	<string name="ai_voice_hint">Небольшая модель ИИ улучшает качество голоса. Работает только при частоте дискретизации 48 кГц и добавляет около 150 мс задержки.</string>
 	<string name="about_ort_notice">Улучшение голоса использует ONNX Runtime от Microsoft по лицензии MIT.</string>
 	<string name="about_ort_license">Лицензия ONNX Runtime (MIT)</string>
+	<string name="about_model_notice">Модель улучшения голоса дистиллирована из Sidon (Wataru Nakata, Yuki Saito и участники), лицензия MIT, и распространяется по лицензии MIT.</string>
 </resources>

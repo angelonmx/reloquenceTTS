@@ -462,4 +462,5 @@
 	<string name="ai_voice_hint">Küçük bir yapay zekâ modeli ses kalitesini artırır. Yalnızca örnekleme hızı 48 kHz iken çalışır ve yaklaşık 150 ms gecikme ekler.</string>
 	<string name="about_ort_notice">Ses iyileştirme, Microsoft ONNX Runtime kütüphanesini MIT lisansıyla kullanır.</string>
 	<string name="about_ort_license">ONNX Runtime lisansı (MIT)</string>
+	<string name="about_model_notice">Ses iyileştirme modeli, Sidon\'dan (Wataru Nakata, Yuki Saito ve katkıda bulunanlar, MIT lisansı) damıtılmıştır ve MIT lisansıyla dağıtılır.</string>
 </resources>
