@@ -114,6 +114,21 @@ jobs:
             "$ANDROID_SDK_ROOT/build-tools/36.0.0/apksigner" verify "$apk"
           done
 
+      - name: Verifica que los APKs no llevan ONNX Runtime ni modelos
+        run: |
+          set -euo pipefail
+          for apk in dist/full/release/*.apk dist/lite/release/*.apk; do
+            if unzip -l "$apk" | grep -iE 'onnx|\.onnx'; then
+              echo "::error::$apk lleva archivos ONNX"; exit 1
+            fi
+            rm -rf "$RUNNER_TEMP/dexchk" && mkdir "$RUNNER_TEMP/dexchk"
+            unzip -qo "$apk" 'classes*.dex' -d "$RUNNER_TEMP/dexchk"
+            if grep -rl 'ai/onnxruntime' "$RUNNER_TEMP/dexchk"; then
+              echo "::error::$apk lleva clases ai.onnxruntime"; exit 1
+            fi
+            echo "OK sin ONNX: $apk"
+          done
+
       - name: Crea la release y sube los APKs
         id: create_release
         uses: softprops/action-gh-release@v2
