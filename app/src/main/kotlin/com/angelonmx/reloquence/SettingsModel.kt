@@ -2743,7 +2743,8 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		val tag = Eci.localeOf(previewLang)?.first ?: "eng"
 		val said = if (processEmojis) EmojiSpeech.describeLang(raw, tag) else raw
 		val symbols = if (readUnicodeSymbols) UnicodeSpeech.describeLang(said, tag) else said
-		val punctuated = Punctuation.apply(symbols, punctEnabled, punctLevel, tag)
+		val punctuated = Punctuation.apply(symbols, punctEnabled, punctLevel, tag, pauseDurationMs)
+			.let { if (punctEnabled && punctLevel == Punctuation.NONE) Punctuation.silence(it, pauseDurationMs) else it }
 		val unparened = if (skipParentheses) TextFixes.withoutParens(punctuated) else punctuated
 		val fixed = TextFixes.apply(unparened, tag)
 		val numbered = Numbers.applyRules(fixed, numberForceEnabled, numberGroup, numberRules.toIntArray())

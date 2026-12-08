@@ -31,7 +31,7 @@ internal class TtsTextPipeline(
 		if (emojis) out = step(out) { EmojiSpeech.describeLang(it, tag) }
 		if (unicodeSymbols) out = step(out) { UnicodeSpeech.describeLang(it, tag) }
 		if (skipParens) out = step(out) { TextFixes.withoutParens(it) }
-		if (punctOn) out = step(out) { Punctuation.apply(it, true, punctLevel, tag) }
+		if (punctOn) out = step(out) { Punctuation.apply(it, true, punctLevel, tag, pauseMs) }
 		if (silentPunct) out = step(out) { Punctuation.silence(it, pauseMs) }
 		out = step(out) { TextFixes.apply(it, tag) }
 		out = step(out) { Numbers.applyRules(it, numbersOn, numberGroup, numberRules) }

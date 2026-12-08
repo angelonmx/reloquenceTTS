@@ -5,10 +5,10 @@ package com.angelonmx.reloquence
  *  Apagado va el texto tal cual (la lee el lector si sabe).
  *  Encendido hay tres niveles: TODO la deletrea toda ("hola,
  *  coma, cómo estás"), ESENCIAL solo la que lleva significado
- *  (. , ; : ! ? ¡ ¿ …) y NINGUNA no dice ningún nombre pero deja
- *  los signos para que el motor haga sus pausas (hola, [pausa]
- *  cómo estás). Quitarlos también quitaría la pausa, que es lo
- *  que se corrige aquí.
+ *  (. ; : ! ? ¡ ¿ …) y NINGUNA no dice ningún nombre. En los
+ *  tres, cada signo sigue haciendo su pausa: la misma que hace
+ *  el motor para ese signo, para que los niveles solo cambien
+ *  lo que se nombra y no cómo suena la frase.
  */
 object Punctuation {
 
@@ -16,28 +16,46 @@ object Punctuation {
 	const val ESSENTIAL = 1
 	const val NONE = 2
 
-	fun apply(text: String, enabled: Boolean, level: Int, lang: String): String {
+	fun apply(text: String, enabled: Boolean, level: Int, lang: String, pauseMs: Int = 0): String {
 		if (!enabled || text.isEmpty()) return text
 		return when (level) {
-			ALL -> spellAll(text, tableOf(lang))
+			ALL -> spellAll(text, tableOf(lang), pauseMs)
 			NONE -> keepForPauses(text)
-			else -> spellEssential(text, tableOf(lang))
+			else -> spellEssential(text, tableOf(lang), pauseMs)
 		}
 	}
 
 	/**
-	 * NINGUNA: ni un nombre de signo, ni un signo. 4.2: antes esta
-	 * opción dejaba el texto tal cual y confiaba en que el motor
-	 * callara la puntuación, que es lo que hace normalmente, pero
-	 * no siempre: con un `` `v `` puesto antes, el motor se quedaba
-	 * en un modo en el que un punto suelto o un "1." sí se leían.
+	 * NINGUNA: ni un nombre de signo, pero cada signo hace su pausa.
 	 *
-	 * Ahora no se confía: **la marca se quita y en su lugar se deja
-	 * la pausa**, con la duración que le tocaba según la marca. Así
-	 * el texto que llega al motor no tiene nada que verbalizar (ni
-	 * por el motor, ni por el diccionario, ni porque el estado
-	 * interno fuera el que fuera) y la pausa sigue ahí, que es lo
-	 * único que este nivel promete.
+	 * 1.3.2: antes la marca se quitaba y en su lugar se escribía una
+	 * pausa `` `p `` con una duración repartida a ojo. Medido contra
+	 * el motor, eso sonaba raro dos veces: la duración no era la del
+	 * signo (una coma salía de 287 ms cuando la suya es de 163 ms,
+	 * un punto de 586 ms cuando el suyo es de 423 ms) y, al no ver
+	 * el signo, el motor no pone la melodía de fin de frase: la
+	 * última sílaba sale cortada y corrida ("PM," sonaba a "P" y una
+	 * M atropellada). Con la marca puesta y la pausa antes de ella
+	 * la sílaba dura exactamente lo mismo que al leer normal.
+	 *
+	 * Así que ahora la marca SE QUEDA. El motor no la nombra nunca
+	 * (probado con . , ; : ! ? - y con los paréntesis, a los que
+	 * pausa como a una coma, corchetes y llaves incluidos), la pausa
+	 * es la suya y, si el usuario acorta las pausas en ajustes,
+	 * [Pauses] le pone la misma medida que en los demás niveles.
+	 *
+	 * Lo que sí se quita:
+	 *
+	 *  - Las comillas: el motor nombra « » y pasa de ". Se van y en
+	 *    su lugar queda una pausa de coma, que es la que les toca.
+	 *  - Los signos de apertura ¿ ¡: no pausan; se van y ya.
+	 *  - Los símbolos que el motor sí lee (guion bajo, @, #, ...):
+	 *    se van, como siempre. Un espacio separa las palabras que
+	 *    unían ("hola_te_conocí_ayer_").
+	 *
+	 * Los números ("3.14", "2:30", "1,024"), los apóstrofos dentro
+	 * de una palabra y los guiones pegados a letras ("ex-alumno")
+	 * no se tocan.
 	 */
 	fun silence(text: String, pauseMs: Int): String {
 		if (text.isEmpty()) return text
@@ -63,27 +81,34 @@ object Punctuation {
 				at = after
 				continue
 			}
-			// Una corrida de la misma marca es una sola pausa.
+			val start = at
 			at = after
-			if (c in SILENCED && brief > 0) {
-				// Marca con pausa: raya incluida. Un guion o raya pegado a
-				// letras por los dos lados ("ex-alumno") no pausa, solo
-				// separa.
-				val glued = c in DASHES && before.isLetterOrDigit() && next.isLetterOrDigit()
-				if (!glued) {
-					out.append(' ').append(PAUSE).append(durationFor(c, brief)).append(' ')
-					continue
-				}
+			when {
+				// Un guion o raya pegado a letras por los dos lados
+				// ("ex-alumno") no pausa, solo separa.
+				c in DASHES && before.isLetterOrDigit() && next.isLetterOrDigit() ->
+					out.append(text, start, after)
+				// Marcas en las que el motor pausa de suyo: se quedan,
+				// una corrida de la misma es una sola pausa.
+				c in ENGINE_PAUSES -> out.append(text, start, after)
+				// Otras rayas Unicode que el motor no conoce: su guion.
+				c in EXTRA_DASHES -> out.append('-')
+				// El motor pausa en un paréntesis como en una coma, y
+				// lee los corchetes y las llaves como paréntesis.
+				c in PARENS -> out.append(text, start, after)
+				// Los puntos suspensivos: sus tres puntos, que pausan.
+				c == '…' -> out.append("...")
+				// Las comillas no pausan y las « » hasta se nombran:
+				// fuera, con una pausa de coma en su lugar.
+				c in QUOTES ->
+					if (brief > 0) out.append(' ').append(PAUSE).append(brief).append(' ')
+					else out.append(' ')
+				// Los apóstrofos dentro de una palabra se conservan.
+				c == '\'' && before.isLetter() && next.isLetter() -> out.append(c)
+				// ¿ ¡ y cualquier otro símbolo (guion bajo, @, #, *,
+				// %, barras...): ni se dice ni se deja.
+				else -> out.append(' ')
 			}
-			// Cualquier otro símbolo (guion bajo, @, #, *, comillas,
-			// paréntesis, barras...): ni se dice ni se deja. Un espacio
-			// separa las palabras que unía ("hola_te_conocí_ayer_").
-			// Los apóstrofos dentro de una palabra se conservan.
-			if (c == '\'' && before.isLetter() && next.isLetter()) {
-				out.append(c)
-				continue
-			}
-			out.append(' ')
 		}
 		return SPACES.replace(out, " ")
 	}
@@ -96,20 +121,20 @@ object Punctuation {
 	private val DASHES = "-–—―‒−"
 	private const val NUMBER_MARKS = ".,:-"
 
-	/** La duración de la pausa de cada marca, en múltiplos de la de
-	 *  referencia: una coma es un rescoldo y un punto es una frase
-	 *  que acaba. Proporcionado a ojo, no medido, porque lo que se
-	 *  promises es que la pausa siga ahí y no su duración exacta. */
-	private fun durationFor(mark: Char, brief: Int): Int = when (mark) {
-		',', ';', ':', '…' -> (brief * 2).coerceIn(1, 2000)
-		'-', '–', '—', '―', '‒', '−' -> brief
-		else -> (brief * 4).coerceIn(1, 2000)
-	}
+	/** Las marcas en las que el motor pausa sin que nadie le diga
+	 *  (eci_synthwork.c, isMark: los guiones largos llegan como 0x96
+	 *  y 0x97). Nunca las nombra: se quedan y la pausa es la suya. */
+	private const val ENGINE_PAUSES = ".,;:!?-–—"
 
-	/** Las marcas que este nivel quita. Las de abrir y cerrar
-	 *  paréntesis y las comillas no Pausean, así que se dejan: solo
-	 *  se quita lo que además de sonar hace una pausa. */
-	private const val SILENCED = ".,;:!?…-–—―‒−"
+	/** Rayas que el motor no conoce: se cambian por el guion. */
+	private const val EXTRA_DASHES = "―‒−"
+
+	/** El motor pausa en "(" como en una coma y lee "[", "]", "{"
+	 *  y "}" como paréntesis (eci_synthwork.c, la parte de brackets). */
+	private const val PARENS = "()[]{}"
+
+	/** Las comillas: " no pausa ni suena y « » se nombran solas. */
+	private val QUOTES = "\"«»“”‘’‹›"
 
 	/** La anotación de pausa del motor: `` `p `` y los milisegundos. */
 	private const val PAUSE = "`p"
@@ -132,7 +157,7 @@ object Punctuation {
 	private fun squish(out: StringBuilder): String =
 		SPACES.replace(out, " ").trim()
 
-	private fun spellAll(text: String, names: Map<Char, String>): String {
+	private fun spellAll(text: String, names: Map<Char, String>, pauseMs: Int): String {
 		val out = StringBuilder(text.length + 64)
 		var i = 0
 		while (i < text.length) {
@@ -146,27 +171,51 @@ object Punctuation {
 			val name = names[c]
 			if (name != null) {
 				out.append(' ').append(name).append(' ')
-				keepPause(out, text, i)
+				keepPause(out, text, i, pauseMs)
 			} else out.append(c)
 			i++
 		}
 		return squish(out)
 	}
 
-	/** Después de decir el nombre del signo, el signo se queda para
-	 *  que el motor haga su pausa ("hola coma, cómo estás"). Solo si
-	 *  pausaría de verdad: detrás va blanco o el final, así que
-	 *  "3.14" y "a-b" no ganan una pausa en medio. */
-	private fun keepPause(out: StringBuilder, text: String, at: Int) {
+	/** Después de decir el nombre del signo, la pausa que le toca
+	 *  ("hola coma, cómo estás"). Las marcas en las que el motor
+	 *  pausa solo se quedan y él la hace; los puntos suspensivos se
+	 *  quedan como sus tres puntos; las comillas, que el motor no
+	 *  pausa (y las « » hasta nombra), se cambian por una pausa de
+	 *  coma escrita a mano. Solo si pausaría de verdad: detrás va
+	 *  blanco o el final, así que "3.14" y "a-b" no ganan una pausa
+	 *  en medio. */
+	private fun keepPause(out: StringBuilder, text: String, at: Int, pauseMs: Int) {
 		val c = text[at]
-		if (c !in PAUSING) return
 		val next = if (at + 1 < text.length) text[at + 1] else ' '
-		if (next.isWhitespace()) out.append(c)
+		// Un paréntesis pausa en el motor con su regla de paréntesis:
+		// el que abre sin letra o dígito delante (" (creo") y el que
+		// cierra sin letra o dígito detrás ("creo) "), no solo con
+		// blanco detrás como el resto.
+		if (c == '(' || c == ')') {
+			val before = if (at > 0) text[at - 1] else ' '
+			val opens = c == '(' && !before.isLetterOrDigit() && !next.isWhitespace()
+			val closes = c == ')' && !next.isLetterOrDigit()
+			if (opens || closes) out.append(c)
+			return
+		}
+		// Las comillas se pegan a su palabra: la pausa no depende de
+		// un blanco detrás como la del resto de marcas.
+		if (c in QUOTES) {
+			if (pauseMs > 0) out.append(' ').append(PAUSE).append(pauseMs.coerceIn(0, 2000)).append(' ')
+			return
+		}
+		if (!next.isWhitespace()) return
+		when {
+			c in PAUSING -> out.append(c)
+			c == '…' -> out.append("...")
+		}
 	}
 
 	private const val PAUSING = ".,;:!?–—"
 
-	private fun spellEssential(text: String, names: Map<Char, String>): String {
+	private fun spellEssential(text: String, names: Map<Char, String>, pauseMs: Int): String {
 		val out = StringBuilder(text.length + 64)
 		var i = 0
 		while (i < text.length) {
@@ -181,8 +230,14 @@ object Punctuation {
 				val name = names[c]
 				if (name != null) {
 					out.append(' ').append(name).append(' ')
-					keepPause(out, text, i)
+					keepPause(out, text, i, pauseMs)
 				} else out.append(c)
+			} else if (c in QUOTES) {
+				// Las comillas no son esenciales: no se nombran, pero
+				// pausan como en NINGUNA. (El motor nombraría « ».)
+				val brief = pauseMs.coerceIn(0, 2000)
+				if (brief > 0) out.append(' ').append(PAUSE).append(brief).append(' ')
+				else out.append(' ')
 			} else {
 				out.append(c)
 			}
@@ -191,7 +246,10 @@ object Punctuation {
 		return squish(out)
 	}
 
-	private val ESSENTIAL_MARKS: Set<Char> = setOf('.', ',', ';', ':', '!', '?', '¡', '¿', '…')
+	// 1.3.2: la coma se fue de aquí a petición del autor ("esencial"
+	// no la nombra): como el motor pausa en ella solo, pasarla tal
+	// cual ya la deja sin nombre y con su pausa.
+	private val ESSENTIAL_MARKS: Set<Char> = setOf('.', ';', ':', '!', '?', '¡', '¿', '…')
 
 	private val TABLES: Map<String, Map<Char, String>> = mapOf(
 		"spa" to mapOf(
