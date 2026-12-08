@@ -48,7 +48,11 @@ object Pauses {
 	 *  (handle_non_phrasal_commas, lang/eses/rules/ut_inton.dr:276), que
 	 *  es de donde salían las pausas donde no las había puesto
 	 *  quien escribió el texto. */
-	private const val MARKS = "-,.:;?!–—"
+	private const val MARKS = "-,.:;?!–—()[]{}"
+
+	/* Lo de arriba interpolado en una clase de caracteres: los
+	 * corchetes van escapados para no cerrar la clase. */
+	private val MARKS_CLASS = MARKS.replace("[", "\\[").replace("]", "\\]")
 
 	/** Una marca que es de verdad puntuación en vez de parte de un
 	 *  número: después de una letra, dígito o espacio, y antes de
@@ -56,7 +60,7 @@ object Pauses {
 	 *  de la misma marca, así que "espera..." es una sola pausa.
 	 *  Letras y números en Unicode: "está, ..." acorta igual que
 	 *  "esta, ..."; con solo ASCII el español nunca acortaba. */
-	private val AT_A_MARK = Regex("([\\p{L}\\p{N}]|\\s)([$MARKS])(\\2*?)(\\s|[\\\\/]|$)")
+	private val AT_A_MARK = Regex("([\\p{L}\\p{N}]|\\s)([$MARKS_CLASS])(\\2*?)(\\s|[\\\\/]|$)")
 
 	/** El hueco después de lo último dicho, que no se hace tan corto
 	 *  como el resto. El motor deja unos cuatrocientos milisegundos ahí,
@@ -93,7 +97,9 @@ object Pauses {
 	}
 
 	private fun durationFor(mark: Char, brief: Int): Int = when (mark) {
-		',', '-', '–', '—' -> brief
+		// El motor pausa en los paréntesis (y en lo que lee como
+		// paréntesis) como en una coma: su medida es la de la coma.
+		',', '-', '–', '—', '(', ')', '[', ']', '{', '}' -> brief
 		';', ':' -> (brief * 3 / 2).coerceIn(1, 2000)
 		else -> (brief * 5 / 2).coerceIn(1, 2000)
 	}

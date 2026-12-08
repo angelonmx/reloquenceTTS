@@ -3,6 +3,43 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.3.2",
+        "versionCode": 1302,
+        "date": "2026-12-07",
+        "notes": {
+          "es": [
+            "Las pausas de la puntuación ya son coherentes con cada signo en los tres niveles: suenan como en la lectura normal y la palabra antes de la pausa ya no sale cortada. En Ninguna no se dice ningún signo y todos pausan, ahora también paréntesis, corchetes, llaves y comillas; en Esencial la coma ya no se dice, solo pausa; en Toda los paréntesis y las comillas también pausan después de su nombre. Las pausas siguen la duración elegida en ajustes."
+          ],
+          "en": [
+            "Punctuation pauses are now coherent with each mark in all three levels: they sound like natural reading, and the word before a pause no longer comes out clipped. In None no mark is spoken and all of them pause, now including parentheses, brackets, braces and quotes; in Essential the comma is no longer spoken and only pauses; in All, parentheses and quotes also pause after their name. Pauses still follow the duration chosen in settings."
+          ],
+          "pt": [
+            "As pausas da pontuação agora são coerentes com cada sinal nos três níveis: soam como na leitura normal e a palavra antes da pausa já não sai cortada. Em Nenhuma nenhum sinal é falado e todos pausam, agora também parênteses, colchetes, chaves e aspas; em Essencial a vírgula já não é falada, apenas pausa; em Toda os parênteses e as aspas também pausam depois do nome. As pausas seguem a duração escolhida nas definições."
+          ],
+          "fr": [
+            "Les pauses de ponctuation sont désormais cohérentes avec chaque signe dans les trois niveaux : elles sonnent comme la lecture normale et le mot avant la pause n'est plus coupé. En Aucune, aucun signe n'est dit et tous pausent, y compris maintenant parenthèses, crochets, accolades et guillemets ; en Essentielle, la virgule n'est plus dite, elle ne fait que pauser ; en Toute, les parenthèses et les guillemets pausent aussi après leur nom. Les pauses suivent la durée choisie dans les réglages."
+          ],
+          "it": [
+            "Le pause della punteggiatura ora sono coerenti con ogni segno nei tre livelli: suonano come nella lettura normale e la parola prima della pausa non esce più tagliata. In Nessuna non viene detto alcun segno e tutti pausano, ora anche parentesi, quadre, graffe e virgolette; in Essenziale la virgola non viene più detta, fa solo pausa; in Tutta le parentesi e le virgolette pausano anche dopo il loro nome. Le pause seguono la durata scelta nelle impostazioni."
+          ],
+          "de": [
+            "Die Pausen bei der Interpunktion sind jetzt in allen drei Stufen kohärent mit jedem Zeichen: Sie klingen wie beim normalen Lesen, und das Wort vor der Pause wird nicht mehr abgeschnitten. Bei Keine wird kein Zeichen gesagt und alle pausieren, jetzt auch runde, eckige und geschweifte Klammern sowie Anführungszeichen; bei Wesentliche wird das Komma nicht mehr gesagt, es pausiert nur; bei Alle pausieren Klammern und Anführungszeichen auch nach ihrem Namen. Die Pausen folgen der in den Einstellungen gewählten Dauer."
+          ],
+          "pl": [
+            "Pauzy przy interpunkcji są teraz spójne z każdym znakiem we wszystkich trzech poziomach: brzmią jak przy normalnym czytaniu, a słowo przed pauzą nie jest już ucinane. W poziomie Żadna żaden znak nie jest wymawiany i wszystkie robią pauzę, teraz także nawiasy okrągłe, kwadratowe i klamrowe oraz cudzysłowy; w poziomie Podstawowa przecinek nie jest już wymawiany, robi tylko pauzę; w poziomie Wszystka nawiasy i cudzysłowy robią pauzę także po swojej nazwie. Pauzy stosują się do długości wybranej w ustawieniach."
+          ],
+          "ru": [
+            "Паузы на знаках препинания теперь согласованы с каждым знаком во всех трёх уровнях: они звучат как при обычном чтении, а слово перед паузой больше не обрывается. На уровне «Никакая» ни один знак не произносится и все делают паузу, теперь также круглые, квадратные и фигурные скобки и кавычки; на уровне «Основная» запятая больше не произносится, а только делает паузу; на уровне «Вся» скобки и кавычки тоже делают паузу после своего названия. Паузы следуют длительности, выбранной в настройках."
+          ],
+          "tr": [
+            "Noktalama işaretlerindeki duraklamalar artık üç düzeyde de her işaretle tutarlı: normal okumadaki gibi duyuluyor ve duraklamadan önceki sözcük artık kesik çıkmıyor. Hiçbiri düzeyinde hiçbir işaret söylenmiyor ve hepsi duraklıyor, artık parantezler, köşeli ve süslü parantezler ve tırnak işaretleri de; Temel düzeyde virgül artık söylenmiyor, yalnızca duraklıyor; Tümü düzeyinde parantezler ve tırnaklar adlarından sonra da duraklıyor. Duraklamalar ayarlarda seçilen süreyi izliyor."
+          ],
+          "ja": [
+            "句読点のポーズが3つのレベルすべてで各記号と一致するようになりました。通常の読みと同じように聞こえ、ポーズの前の語が途切れなくなりました。「なし」ではどの記号も読み上げずすべてがポーズを取り、今回から丸括弧・角括弧・波括弧・引用符も含まれます。「基本」ではコンマは読み上げずポーズだけを取ります。「すべて」では括弧と引用符も名前の後にポーズを取ります。ポーズは設定で選んだ長さに従います。"
+          ]
+        }
+      },
+      {
         "versionName": "1.3.1",
         "versionCode": 1301,
         "date": "2026-12-07",
@@ -436,6 +473,43 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.3.2",
+        "versionCode": 1302,
+        "date": "2026-12-07",
+        "notes": {
+          "es": [
+            "Sin cambios funcionales en Lite: se alinea con la versión 1.3.2 de Full."
+          ],
+          "en": [
+            "No functional changes in Lite: aligned with Full version 1.3.2."
+          ],
+          "pt": [
+            "Sem alterações funcionais no Lite: alinhado com a versão 1.3.2 do Full."
+          ],
+          "fr": [
+            "Aucun changement fonctionnel dans Lite : aligné sur la version 1.3.2 de Full."
+          ],
+          "it": [
+            "Nessuna modifica funzionale in Lite: allineata alla versione 1.3.2 di Full."
+          ],
+          "de": [
+            "Keine funktionalen Änderungen in Lite: auf Stand der Full-Version 1.3.2."
+          ],
+          "pl": [
+            "Brak zmian funkcjonalnych w Lite: dopasowano do wersji 1.3.2 Full."
+          ],
+          "ru": [
+            "В Lite нет функциональных изменений: версия сопоставлена с Full 1.3.2."
+          ],
+          "tr": [
+            "Lite'ta işlevsel değişiklik yok: Full 1.3.2 sürümüyle eşitlendi."
+          ],
+          "ja": [
+            "Liteに機能の変更はありません。Full 1.3.2にバージョンをそろえました。"
+          ]
+        }
+      },
       {
         "versionName": "1.3.1",
         "versionCode": 1301,
