@@ -52,7 +52,7 @@ object Pauses {
 
 	/* Lo de arriba interpolado en una clase de caracteres: los
 	 * corchetes van escapados para no cerrar la clase. */
-	private val MARKS_CLASS = MARKS.replace("[", "\[").replace("]", "\]")
+	private val MARKS_CLASS = MARKS.replace("[", "\\[").replace("]", "\\]")
 
 	/** Una marca que es de verdad puntuación en vez de parte de un
 	 *  número: después de una letra, dígito o espacio, y antes de
