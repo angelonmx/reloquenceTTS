@@ -3,6 +3,43 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.3.1",
+        "versionCode": 1301,
+        "date": "2026-12-07",
+        "notes": {
+          "es": [
+            "Se quitó el modelo de IA integrado en 1.3.0: la mejora que hacía no existía de verdad y empeoraba la voz. Se eliminan el modelo, ONNX Runtime y el interruptor. Las copias de seguridad antiguas se siguen restaurando sin problema."
+          ],
+          "en": [
+            "The AI model integrated in 1.3.0 was removed: the improvement it made did not really exist and made the voice worse. The model, ONNX Runtime and the switch are gone. Older backups still restore without problems."
+          ],
+          "pt": [
+            "Foi removido o modelo de IA integrado na 1.3.0: a melhoria que fazia não existia de verdade e piorava a voz. Saem o modelo, o ONNX Runtime e o interruptor. As cópias de segurança antigas continuam a restaurar-se sem problemas."
+          ],
+          "fr": [
+            "Le modèle d’IA intégré dans la 1.3.0 a été retiré : l’amélioration qu’il apportait n’existait pas vraiment et dégradait la voix. Le modèle, ONNX Runtime et l’interrupteur disparaissent. Les anciennes sauvegardes se restaurent toujours sans problème."
+          ],
+          "it": [
+            "È stato rimosso il modello di IA integrato nella 1.3.0: il miglioramento che faceva non esisteva davvero e peggiorava la voce. Spariscono il modello, ONNX Runtime e l’interruttore. I vecchi backup si ripristinano ancora senza problemi."
+          ],
+          "de": [
+            "Das in 1.3.0 integrierte KI-Modell wurde entfernt: die Verbesserung gab es in Wirklichkeit nicht und die Stimme wurde schlechter. Modell, ONNX Runtime und der Schalter entfallen. Ältere Sicherungen lassen sich weiterhin problemlos wiederherstellen."
+          ],
+          "pl": [
+            "Usunięto model AI zintegrowany w wersji 1.3.0: poprawa, którą wprowadzał, tak naprawdę nie istniała i pogarszała głos. Znikają model, ONNX Runtime i przełącznik. Starsze kopie zapasowe nadal przywracają się bez problemów."
+          ],
+          "ru": [
+            "Модель ИИ, добавленная в 1.3.0, удалена: улучшения на самом деле не было, а голос звучал хуже. Удалены модель, ONNX Runtime и переключатель. Старые резервные копии по-прежнему восстанавливаются без проблем."
+          ],
+          "tr": [
+            "1.3.0'da entegre edilen yapay zeka modeli kaldırıldı: sağladığı iyileştirme gerçekte yoktu ve sesi kötüleştiriyordu. Model, ONNX Runtime ve anahtar kaldırıldı. Eski yedekler sorunsuz geri yüklenmeye devam eder."
+          ],
+          "ja": [
+            "1.3.0で組み込んだAIモデルを削除しました。改善は実際にはなく、音声が悪化していました。モデル、ONNX Runtime、スイッチを取り除きました。古いバックアップも問題なく復元できます。"
+          ]
+        }
+      },
+      {
         "versionName": "1.3.0",
         "versionCode": 1300,
         "date": "2026-12-07",
@@ -399,6 +436,43 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.3.1",
+        "versionCode": 1301,
+        "date": "2026-12-07",
+        "notes": {
+          "es": [
+            "Sin cambios funcionales en Lite: se alinea con la versión 1.3.1 de Full."
+          ],
+          "en": [
+            "No functional changes in Lite: aligned with Full version 1.3.1."
+          ],
+          "pt": [
+            "Sem alterações funcionais no Lite: alinhado com a versão 1.3.1 do Full."
+          ],
+          "fr": [
+            "Aucun changement fonctionnel dans Lite : aligné sur la version 1.3.1 de Full."
+          ],
+          "it": [
+            "Nessuna modifica funzionale in Lite: allineata alla versione 1.3.1 di Full."
+          ],
+          "de": [
+            "Keine funktionalen Änderungen in Lite: auf Stand der Full-Version 1.3.1."
+          ],
+          "pl": [
+            "Brak zmian funkcjonalnych w Lite: dopasowano do wersji 1.3.1 Full."
+          ],
+          "ru": [
+            "В Lite нет функциональных изменений: версия сопоставлена с Full 1.3.1."
+          ],
+          "tr": [
+            "Lite'ta işlevsel değişiklik yok: Full 1.3.1 sürümüyle eşitlendi."
+          ],
+          "ja": [
+            "Liteに機能の変更はありません。Full 1.3.1にバージョンをそろえました。"
+          ]
+        }
+      },
       {
         "versionName": "1.3.0",
         "versionCode": 1300,

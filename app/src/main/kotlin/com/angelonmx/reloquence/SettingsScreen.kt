@@ -549,19 +549,6 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 			checked = state.hdEnhance,
 			onChange = state::chooseHdEnhance
 		)
-		if (VoiceAi.available && android.os.Build.VERSION.SDK_INT >= 24) {
-			SwitchRow(
-				label = stringResource(R.string.ai_voice_label),
-				checked = state.aiVoiceEnabled,
-				onChange = state::chooseAiVoice
-			)
-			Text(
-				text = stringResource(R.string.ai_voice_hint),
-				style = MaterialTheme.typography.bodySmall,
-				color = MaterialTheme.colorScheme.onSurfaceVariant,
-				modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-			)
-		}
 		SwitchRow(
 			label = stringResource(R.string.body_label),
 			checked = state.bodyEnabled,
@@ -3121,24 +3108,6 @@ private fun AboutScreen(state: SettingsModel, modifier: Modifier = Modifier, onB
 		}
 		ActionRow(stringResource(R.string.about_tarsos_license_title)) {
 			showTarsosLicense = true
-		}
-		if (VoiceAi.available) {
-			Text(
-				text = stringResource(R.string.about_ort_notice),
-				style = MaterialTheme.typography.bodyMedium,
-				modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-			)
-			ActionRow(stringResource(R.string.about_ort_license)) {
-				openUrl("https://github.com/microsoft/onnxruntime/blob/main/LICENSE")
-			}
-			Text(
-				text = stringResource(R.string.about_model_notice),
-				style = MaterialTheme.typography.bodyMedium,
-				modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-			)
-			ActionRow(stringResource(R.string.about_ort_license).replace("ONNX Runtime", "Sidon")) {
-				openUrl("https://github.com/sarulab-speech/Sidon/blob/main/LICENSE")
-			}
 		}
 		ActionRow(stringResource(R.string.about_whatsapp), { openUrl("https://wa.me/523411119890") })
 		ActionRow(stringResource(R.string.about_instagram), { openUrl("https://instagram.com/angjl25.lv") })

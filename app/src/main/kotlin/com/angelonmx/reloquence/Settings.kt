@@ -432,12 +432,6 @@ class Settings(context: Context) {
 		get() = prefs.getBoolean(KEY_HD_ENHANCE, true)
 		set(value) = prefs.edit().putBoolean(KEY_HD_ENHANCE, value).apply()
 
-	/** 1.3.0: mejora de la voz con el modelo de IA (descarga opcional).
-	 *  Apagado de fábrica; solo actúa con la voz a 48 kHz. */
-	var aiVoiceEnabled: Boolean
-		get() = prefs.getBoolean(KEY_AI_VOICE, false)
-		set(value) = prefs.edit().putBoolean(KEY_AI_VOICE, value).apply()
-
 	/** Nombre del perfil de efectos en vigor, o nada (manual). */
 	var fxProfile: String?
 		get() = prefs.getString(KEY_FX_PROFILE, null)
@@ -943,13 +937,13 @@ class Settings(context: Context) {
 	/** Todo lo guardado, para la copia de seguridad. Las claves de
 	 *  versiones anteriores que ya no existen se quedan fuera. */
 	fun dumpPrefs(): Map<String, Any?> =
-		prefs.all.filterKeys { it != LEGACY_LOW_LATENCY }
+		prefs.all.filterKeys { it != LEGACY_LOW_LATENCY && it != LEGACY_AI_VOICE }
 
 	/** Repone lo guardado por [dumpPrefs], tal cual. */
 	fun restorePrefs(values: Map<String, Any?>) {
 		val editor = prefs.edit().clear()
 		for ((key, value) in values) {
-			if (key == LEGACY_LOW_LATENCY) continue
+			if (key == LEGACY_LOW_LATENCY || key == LEGACY_AI_VOICE) continue
 			when (value) {
 				is Int -> editor.putInt(key, value)
 				is Long -> editor.putLong(key, value)
@@ -1044,8 +1038,8 @@ class Settings(context: Context) {
 	 * una copia de seguridad nueva ni engorden el almacenamiento.
 	 */
 	private fun dropLegacyKeys() {
-		if (prefs.contains(LEGACY_LOW_LATENCY)) {
-			prefs.edit().remove(LEGACY_LOW_LATENCY).apply()
+		if (prefs.contains(LEGACY_LOW_LATENCY) || prefs.contains(LEGACY_AI_VOICE)) {
+			prefs.edit().remove(LEGACY_LOW_LATENCY).remove(LEGACY_AI_VOICE).apply()
 		}
 	}
 
@@ -1294,9 +1288,6 @@ class Settings(context: Context) {
 	 * que es como se muestran en pantalla.
 	 */
 	fun fxChain(rateHz: Int): AudioFx.Chain? {
-		val ai = if (VoiceAi.available && aiVoiceEnabled && rateHz == VoiceAi.OUT_RATE) {
-			VoiceAi.stage(appContext)
-		} else null
 		val bands = if (eqEnabled) eqBands() else null
 		return AudioFx.Chain(
 			rateHz = rateHz,
@@ -1333,8 +1324,7 @@ class Settings(context: Context) {
 			telephone = telephoneEnabled,
 			normalizer = normalizerEnabled,
 			highpass = highpassEnabled,
-			drive = driveEnabled,
-			post = ai
+			drive = driveEnabled
 		).takeUnless { it.idle }
 	}
 
@@ -1354,6 +1344,9 @@ class Settings(context: Context) {
 		 *  para dejarla fuera de las copias de seguridad y no
 		 *  restaurarla: el modo ya no existe. */
 		const val LEGACY_LOW_LATENCY = "low_latency"
+
+		/** 1.3.1: el interruptor del modelo de IA de 1.3.0, retirado. Las copias viejas aún lo traen. */
+		const val LEGACY_AI_VOICE = "ai_voice_enabled"
 		const val KEY_AUTO_DETECT = "auto_detect_language"
 		const val KEY_AUTO_VARIANT_EN = "auto_variant_en"
 		const val KEY_AUTO_VARIANT_ES = "auto_variant_es"
@@ -1391,7 +1384,6 @@ class Settings(context: Context) {
 		const val KEY_EXCITER = "exciter"
 		const val KEY_WARMTH = "warmth"
 		const val KEY_HD_ENHANCE = "hd_enhance"
-		const val KEY_AI_VOICE = "ai_voice_enabled"
 		const val KEY_FX_PROFILE = "fx_profile"
 		const val KEY_FX_PROFILES = "fx_profiles"
 		const val KEY_VOICE_PROFILE = "voice_profile"

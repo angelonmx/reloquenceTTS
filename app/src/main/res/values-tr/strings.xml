@@ -458,9 +458,4 @@
 	<string name="search_label">Ayarlarda ara</string>
 	<string name="search_none">Sonuç yok</string>
 	<string name="search_result">%1$s, bölüm: %2$s</string>
-	<string name="ai_voice_label">Yapay zekâ ile ses iyileştirme</string>
-	<string name="ai_voice_hint">Küçük bir yapay zekâ modeli ses kalitesini artırır. Yalnızca örnekleme hızı 48 kHz iken çalışır ve yaklaşık 150 ms gecikme ekler.</string>
-	<string name="about_ort_notice">Ses iyileştirme, Microsoft ONNX Runtime kütüphanesini MIT lisansıyla kullanır.</string>
-	<string name="about_ort_license">ONNX Runtime lisansı (MIT)</string>
-	<string name="about_model_notice">Sidon için teşekkürler (Wataru Nakata, Yuki Saito ve katkıda bulunanlar), MIT lisansı.</string>
 </resources>

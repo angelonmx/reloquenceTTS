@@ -16,11 +16,6 @@ class ReloquenceApp : Application() {
 
 	override fun onCreate() {
 		super.onCreate()
-		// 1.3.0: si el modelo de IA mató el proceso la última vez, se apaga solo.
-		if (VoiceAi.crashedLastTime(this)) {
-			Settings(this).aiVoiceEnabled = false
-			VoiceAi.clearCrash(this)
-		}
 		if (Timber.forest().isEmpty()) Timber.plant(Timber.DebugTree())
 		DirectBoot.storage(this)
 			.getSharedPreferences("${packageName}_preferences", MODE_PRIVATE)
@@ -28,6 +23,8 @@ class ReloquenceApp : Application() {
 			.remove("sidon_enhance")
 			.apply()
 		Thread({
+			// 1.3.1: restos del modelo de IA de 1.3.0 (marca de carga).
+			File(noBackupFilesDir, "mejora").deleteRecursively()
 			val legacyModels = File(noBackupFilesDir, "sidon-int8")
 			if (legacyModels.exists() && !legacyModels.deleteRecursively()) {
 				Timber.w("No se pudieron eliminar los modelos Sidon obsoletos")
