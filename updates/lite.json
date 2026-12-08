@@ -2,60 +2,60 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence.lite",
   "edition": "lite",
-  "versionName": "1.3.1",
-  "versionCode": 1301,
+  "versionName": "1.3.2",
+  "versionCode": 1302,
   "publishedAt": "2026-12-08",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Sin cambios funcionales en Lite: se alinea con la versión 1.3.1 de Full."
+      "Sin cambios funcionales en Lite: se alinea con la versión 1.3.2 de Full."
     ],
     "en": [
-      "No functional changes in Lite: aligned with Full version 1.3.1."
+      "No functional changes in Lite: aligned with Full version 1.3.2."
     ],
     "pt": [
-      "Sem alterações funcionais no Lite: alinhado com a versão 1.3.1 do Full."
+      "Sem alterações funcionais no Lite: alinhado com a versão 1.3.2 do Full."
     ],
     "fr": [
-      "Aucun changement fonctionnel dans Lite : aligné sur la version 1.3.1 de Full."
+      "Aucun changement fonctionnel dans Lite : aligné sur la version 1.3.2 de Full."
     ],
     "it": [
-      "Nessuna modifica funzionale in Lite: allineata alla versione 1.3.1 di Full."
+      "Nessuna modifica funzionale in Lite: allineata alla versione 1.3.2 di Full."
     ],
     "de": [
-      "Keine funktionalen Änderungen in Lite: auf Stand der Full-Version 1.3.1."
+      "Keine funktionalen Änderungen in Lite: auf Stand der Full-Version 1.3.2."
     ],
     "pl": [
-      "Brak zmian funkcjonalnych w Lite: dopasowano do wersji 1.3.1 Full."
+      "Brak zmian funkcjonalnych w Lite: dopasowano do wersji 1.3.2 Full."
     ],
     "ru": [
-      "В Lite нет функциональных изменений: версия сопоставлена с Full 1.3.1."
+      "В Lite нет функциональных изменений: версия сопоставлена с Full 1.3.2."
     ],
     "tr": [
-      "Lite'ta işlevsel değişiklik yok: Full 1.3.1 sürümüyle eşitlendi."
+      "Lite'ta işlevsel değişiklik yok: Full 1.3.2 sürümüyle eşitlendi."
     ],
     "ja": [
-      "Liteに機能の変更はありません。Full 1.3.1にバージョンをそろえました。"
+      "Liteに機能の変更はありません。Full 1.3.2にバージョンをそろえました。"
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.1/reloquence-lite-1.3.1-1301-arm64-v8a-release.apk",
-      "sha256": "55a952be7b7af08c842beb7ea71ab028684ea05e2d8b5fe26d2ea65d3856c714",
-      "size": 7267091
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.2/reloquence-lite-1.3.2-1302-arm64-v8a-release.apk",
+      "sha256": "2b7bbefd87915f66125ccc40335eaaa530885e858dbfc4a5f07b74723b0dba6c",
+      "size": 7269723
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.1/reloquence-lite-1.3.1-1301-armeabi-v7a-release.apk",
-      "sha256": "72e5ab0e7c33dbbe0a97b7c714ffb64784f67c6be8e745027499bc188cf20e49",
-      "size": 6832772
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.2/reloquence-lite-1.3.2-1302-armeabi-v7a-release.apk",
+      "sha256": "c1d10ee9f566d7fdbadc4aa93873bcf62266f1e42a238fe470cc389ed4c1b8a0",
+      "size": 6835407
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.1/reloquence-lite-1.3.1-1301-universal-release.apk",
-      "sha256": "d7c094252afb4dcf5407a6005cdfcb9cb1e4dc2455a91d0f52c1f504f3801539",
-      "size": 9275393
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.2/reloquence-lite-1.3.2-1302-universal-release.apk",
+      "sha256": "50e58e2c8a19c8d2566c41bcecf84e92ac8c90eecf7f584524ffe9a4f8fb822d",
+      "size": 9278019
     }
   ]
 }

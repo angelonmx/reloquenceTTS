@@ -2,60 +2,60 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence",
   "edition": "full",
-  "versionName": "1.3.1",
-  "versionCode": 1301,
+  "versionName": "1.3.2",
+  "versionCode": 1302,
   "publishedAt": "2026-12-08",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Se quitó el modelo de IA integrado en 1.3.0: la mejora que hacía no existía de verdad y empeoraba la voz. Se eliminan el modelo, ONNX Runtime y el interruptor. Las copias de seguridad antiguas se siguen restaurando sin problema."
+      "Las pausas de la puntuación ya son coherentes con cada signo en los tres niveles: suenan como en la lectura normal y la palabra antes de la pausa ya no sale cortada. En Ninguna no se dice ningún signo y todos pausan, ahora también paréntesis, corchetes, llaves y comillas; en Esencial la coma ya no se dice, solo pausa; en Toda los paréntesis y las comillas también pausan después de su nombre. Las pausas siguen la duración elegida en ajustes."
     ],
     "en": [
-      "The AI model integrated in 1.3.0 was removed: the improvement it made did not really exist and made the voice worse. The model, ONNX Runtime and the switch are gone. Older backups still restore without problems."
+      "Punctuation pauses are now coherent with each mark in all three levels: they sound like natural reading, and the word before a pause no longer comes out clipped. In None no mark is spoken and all of them pause, now including parentheses, brackets, braces and quotes; in Essential the comma is no longer spoken and only pauses; in All, parentheses and quotes also pause after their name. Pauses still follow the duration chosen in settings."
     ],
     "pt": [
-      "Foi removido o modelo de IA integrado na 1.3.0: a melhoria que fazia não existia de verdade e piorava a voz. Saem o modelo, o ONNX Runtime e o interruptor. As cópias de segurança antigas continuam a restaurar-se sem problemas."
+      "As pausas da pontuação agora são coerentes com cada sinal nos três níveis: soam como na leitura normal e a palavra antes da pausa já não sai cortada. Em Nenhuma nenhum sinal é falado e todos pausam, agora também parênteses, colchetes, chaves e aspas; em Essencial a vírgula já não é falada, apenas pausa; em Toda os parênteses e as aspas também pausam depois do nome. As pausas seguem a duração escolhida nas definições."
     ],
     "fr": [
-      "Le modèle d’IA intégré dans la 1.3.0 a été retiré : l’amélioration qu’il apportait n’existait pas vraiment et dégradait la voix. Le modèle, ONNX Runtime et l’interrupteur disparaissent. Les anciennes sauvegardes se restaurent toujours sans problème."
+      "Les pauses de ponctuation sont désormais cohérentes avec chaque signe dans les trois niveaux : elles sonnent comme la lecture normale et le mot avant la pause n'est plus coupé. En Aucune, aucun signe n'est dit et tous pausent, y compris maintenant parenthèses, crochets, accolades et guillemets ; en Essentielle, la virgule n'est plus dite, elle ne fait que pauser ; en Toute, les parenthèses et les guillemets pausent aussi après leur nom. Les pauses suivent la durée choisie dans les réglages."
     ],
     "it": [
-      "È stato rimosso il modello di IA integrato nella 1.3.0: il miglioramento che faceva non esisteva davvero e peggiorava la voce. Spariscono il modello, ONNX Runtime e l’interruttore. I vecchi backup si ripristinano ancora senza problemi."
+      "Le pause della punteggiatura ora sono coerenti con ogni segno nei tre livelli: suonano come nella lettura normale e la parola prima della pausa non esce più tagliata. In Nessuna non viene detto alcun segno e tutti pausano, ora anche parentesi, quadre, graffe e virgolette; in Essenziale la virgola non viene più detta, fa solo pausa; in Tutta le parentesi e le virgolette pausano anche dopo il loro nome. Le pause seguono la durata scelta nelle impostazioni."
     ],
     "de": [
-      "Das in 1.3.0 integrierte KI-Modell wurde entfernt: die Verbesserung gab es in Wirklichkeit nicht und die Stimme wurde schlechter. Modell, ONNX Runtime und der Schalter entfallen. Ältere Sicherungen lassen sich weiterhin problemlos wiederherstellen."
+      "Die Pausen bei der Interpunktion sind jetzt in allen drei Stufen kohärent mit jedem Zeichen: Sie klingen wie beim normalen Lesen, und das Wort vor der Pause wird nicht mehr abgeschnitten. Bei Keine wird kein Zeichen gesagt und alle pausieren, jetzt auch runde, eckige und geschweifte Klammern sowie Anführungszeichen; bei Wesentliche wird das Komma nicht mehr gesagt, es pausiert nur; bei Alle pausieren Klammern und Anführungszeichen auch nach ihrem Namen. Die Pausen folgen der in den Einstellungen gewählten Dauer."
     ],
     "pl": [
-      "Usunięto model AI zintegrowany w wersji 1.3.0: poprawa, którą wprowadzał, tak naprawdę nie istniała i pogarszała głos. Znikają model, ONNX Runtime i przełącznik. Starsze kopie zapasowe nadal przywracają się bez problemów."
+      "Pauzy przy interpunkcji są teraz spójne z każdym znakiem we wszystkich trzech poziomach: brzmią jak przy normalnym czytaniu, a słowo przed pauzą nie jest już ucinane. W poziomie Żadna żaden znak nie jest wymawiany i wszystkie robią pauzę, teraz także nawiasy okrągłe, kwadratowe i klamrowe oraz cudzysłowy; w poziomie Podstawowa przecinek nie jest już wymawiany, robi tylko pauzę; w poziomie Wszystka nawiasy i cudzysłowy robią pauzę także po swojej nazwie. Pauzy stosują się do długości wybranej w ustawieniach."
     ],
     "ru": [
-      "Модель ИИ, добавленная в 1.3.0, удалена: улучшения на самом деле не было, а голос звучал хуже. Удалены модель, ONNX Runtime и переключатель. Старые резервные копии по-прежнему восстанавливаются без проблем."
+      "Паузы на знаках препинания теперь согласованы с каждым знаком во всех трёх уровнях: они звучат как при обычном чтении, а слово перед паузой больше не обрывается. На уровне «Никакая» ни один знак не произносится и все делают паузу, теперь также круглые, квадратные и фигурные скобки и кавычки; на уровне «Основная» запятая больше не произносится, а только делает паузу; на уровне «Вся» скобки и кавычки тоже делают паузу после своего названия. Паузы следуют длительности, выбранной в настройках."
     ],
     "tr": [
-      "1.3.0'da entegre edilen yapay zeka modeli kaldırıldı: sağladığı iyileştirme gerçekte yoktu ve sesi kötüleştiriyordu. Model, ONNX Runtime ve anahtar kaldırıldı. Eski yedekler sorunsuz geri yüklenmeye devam eder."
+      "Noktalama işaretlerindeki duraklamalar artık üç düzeyde de her işaretle tutarlı: normal okumadaki gibi duyuluyor ve duraklamadan önceki sözcük artık kesik çıkmıyor. Hiçbiri düzeyinde hiçbir işaret söylenmiyor ve hepsi duraklıyor, artık parantezler, köşeli ve süslü parantezler ve tırnak işaretleri de; Temel düzeyde virgül artık söylenmiyor, yalnızca duraklıyor; Tümü düzeyinde parantezler ve tırnaklar adlarından sonra da duraklıyor. Duraklamalar ayarlarda seçilen süreyi izliyor."
     ],
     "ja": [
-      "1.3.0で組み込んだAIモデルを削除しました。改善は実際にはなく、音声が悪化していました。モデル、ONNX Runtime、スイッチを取り除きました。古いバックアップも問題なく復元できます。"
+      "句読点のポーズが3つのレベルすべてで各記号と一致するようになりました。通常の読みと同じように聞こえ、ポーズの前の語が途切れなくなりました。「なし」ではどの記号も読み上げずすべてがポーズを取り、今回から丸括弧・角括弧・波括弧・引用符も含まれます。「基本」ではコンマは読み上げずポーズだけを取ります。「すべて」では括弧と引用符も名前の後にポーズを取ります。ポーズは設定で選んだ長さに従います。"
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.1/reloquence-full-1.3.1-1301-arm64-v8a-release.apk",
-      "sha256": "9b8f3736ddbfec3b7b44faebf455108832e5584df1fc6314a1f1552bc9d7396e",
-      "size": 26856924
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.2/reloquence-full-1.3.2-1302-arm64-v8a-release.apk",
+      "sha256": "7f5930f7f644e4556fcffbbaf1b2d22dc5f2639c3daab5ef8511c8d476647649",
+      "size": 26859299
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.1/reloquence-full-1.3.1-1301-armeabi-v7a-release.apk",
-      "sha256": "b74ed853a0eeb3ed9c7a81467dfcbb347c5b4cf4bb681f8ed85c6727d973e94b",
-      "size": 23763285
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.2/reloquence-full-1.3.2-1302-armeabi-v7a-release.apk",
+      "sha256": "239e137ccfd9d49f7c24c2e68d6a7a96a7b7a9e7197838f0fa4ef92dc86e8c38",
+      "size": 23765660
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.1/reloquence-full-1.3.1-1301-universal-release.apk",
-      "sha256": "db3be5ea5fe3f5ba67e47029b1bcca0e58e598be5800e485dabd72c7e32303d3",
-      "size": 45451312
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.2/reloquence-full-1.3.2-1302-universal-release.apk",
+      "sha256": "c0635a9566232997420832fa3c71d3c148a8af9beea85f789e0c6557a50a2c14",
+      "size": 45453687
     }
   ]
 }
