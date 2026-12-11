@@ -532,12 +532,14 @@ val renameApks = tasks.register("renameApks") {
 		val edition = if (isLite) "lite" else "full"
 		val versionName = editionVersionName
 		val versionCode = editionVersionCode
-		val dir = layout.buildDirectory.dir("outputs/apk/release").get().asFile
-		dir.listFiles(object : java.io.FileFilter {
-			override fun accept(f: java.io.File): Boolean =
-				f.name.startsWith("app-") &&
-					(f.name.endsWith("-release.apk") || f.name.endsWith("-release-unsigned.apk"))
-		})?.forEach { file ->
+		// Con flavors, AGP deja cada APK en outputs/apk/<forma>/release,
+		// no en outputs/apk/release. Se busca en todo el árbol para que
+		// teléfono y televisión se renombren igual.
+		val root = layout.buildDirectory.dir("outputs/apk").get().asFile
+		root.walkTopDown().filter { f ->
+			f.isFile && f.name.startsWith("app-") &&
+				(f.name.endsWith("-release.apk") || f.name.endsWith("-release-unsigned.apk"))
+		}.toList().forEach { file ->
 			val unsigned = file.name.endsWith("-release-unsigned.apk")
 			val base = file.name.removeSuffix(
 				if (unsigned) "-release-unsigned.apk" else "-release.apk"
@@ -599,14 +601,14 @@ val publishApks by tasks.registering {
 	dependsOn(renameApks)
 	outputs.upToDateWhen { false }
 	doLast {
-		val source = layout.buildDirectory.dir("outputs/apk/release").get().asFile
+		val source = layout.buildDirectory.dir("outputs/apk").get().asFile
 		val target = distDir.asFile
 		// Sin el versionCode en el prefijo: cada forma tiene el suyo y
 		// todas se copian igual.
 		val prefix = "reloquence-$edition-$editionVersionName-"
-		val apks = source.listFiles { file ->
+		val apks = source.walkTopDown().filter { file ->
 			file.isFile && file.name.startsWith(prefix) && file.name.endsWith(".apk")
-		}.orEmpty()
+		}.toList()
 		if (apks.isEmpty()) {
 			throw GradleException(
 				"No hay APK de $edition $editionVersionName ($editionVersionCode) en $source"
