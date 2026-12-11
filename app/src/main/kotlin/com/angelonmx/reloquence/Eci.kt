@@ -169,10 +169,19 @@ object Eci {
 	 *  orden que el motor los numera. Los primeros cuatro son la
 	 *  numeración de IBM y el resto son de openevv.
 	 *
-	 *  1.1.1: 22.050 es ahora la tasa de fábrica. Es la tasa a la que
-	 *  el motor genera su variante de banda ancha y la primera en la
-	 *  que el realce de claridad de [AudioFx] tiene banda que
-	 *  realzar; 11.025 sigue disponible para quien la prefiera. */
+	 *  1.1.1: 22.050 es la tasa de fábrica, la primera en la que la
+	 *  variante de banda ancha del motor tiene banda que entregar.
+	 *
+	 *  1.3.3 (experimento): el techo real del motor son 11.025 Hz. En
+	 *  banda ancha su salida ya viene a 22.050 (la voz de 11.025 por
+	 *  debajo de ~5,4 kHz y el segundo sintetizador por encima), y de
+	 *  ahí para arriba solo hay remuestreo: pedir 32.000, 44.100 o
+	 *  48.000 no le pide al motor nada que no esté dando. Lo que sí
+	 *  cambia a 48.000 es la cadena de efectos, donde el excitador de
+	 *  aire de [AudioFx] deja de plegar sus armónicos sobre la banda
+	 *  audible. Eso es post-procesado, no detalle nuevo de la voz.
+	 *  Por eso la tasa de fábrica sigue en 22.050 y las altas quedan
+	 *  como opción, que es lo que el autor pidió probar. */
 	const val DEFAULT_SAMPLE_RATE = 22050
 
 	val SAMPLE_RATES = intArrayOf(8000, 11025, 22050, 16000, 32000, 44100, 48000)

@@ -46,7 +46,9 @@ object VoicePlan {
 	 * motor ya tiene, y solo se aplica al valor de fábrica. En cuanto
 	 * alguien mueve el deslizador, manda su valor tal cual.
 	 */
-	const val PRESET_CLARITY_HEAD_SHIFT = -5
+	// 1.3.3: en 0, para que el tamaño de cabeza arranque en el valor de
+	// fábrica del motor (50) y no en 45. Ver el comentario de arriba.
+	const val PRESET_CLARITY_HEAD_SHIFT = 0
 
 	/** Tono base de último recurso si el preset no lo dice. */
 	const val DEFAULT_PITCH = 50
