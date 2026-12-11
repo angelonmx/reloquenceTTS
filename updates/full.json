@@ -2,80 +2,80 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence",
   "edition": "full",
-  "versionName": "1.3.3",
-  "versionCode": 1303,
+  "versionName": "1.3.4",
+  "versionCode": 1304,
   "publishedAt": "2026-12-11",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Android TV: la app ahora también funciona en un televisor. La pantalla de ajustes aparece en el lanzador de la tele, con su banner y su icono, y se maneja entera con el control remoto: el foco se ve en cada fila, arranca en la primera de cada apartado, los deslizadores se mueven con izquierda y derecha y la fila enfocada siempre se trae a la vista.",
-      "Artefactos separados por forma. El de teléfono (arm64-v8a y armeabi-v7a) pide pantalla táctil; el de televisión (arm64-v8a, armeabi-v7a y x86_64) no la pide, y el x86_64 está para poder probar en el emulador de Android TV. Cada forma lleva su propio versionCode.",
-      "En el teléfono no cambia nada: misma pantalla, mismos ajustes y la misma voz."
+      "Fuera la casilla de realce HD: el realce va siempre encendido, con el mismo sonido de antes.",
+      "Más cuerpo en la voz: la curva de claridad ya no recorta la zona de 170 y 310 Hz, así que la voz suena con más cuerpo y sigue sin distorsionar.",
+      "Se retiran las tasas de 32.000, 44.100 y 48.000 Hz. Quedan 8.000, 11.025, 16.000 y 22.050 Hz, que es el techo real del motor; quien tuviera una de las retiradas vuelve a 22.050."
     ],
     "en": [
-      "Android TV: the app now works on a television too. The settings screen appears in the TV launcher, with its banner and icon, and it is fully usable with the remote: focus is visible on every row, starts on the first row of each section, sliders move with left and right, and the focused row is always brought into view.",
-      "Artifacts are now split by form factor. The phone build (arm64-v8a and armeabi-v7a) requires a touchscreen; the TV build (arm64-v8a, armeabi-v7a and x86_64) does not, and x86_64 is there so the Android TV emulator can be used for testing. Each form factor has its own versionCode.",
-      "Nothing changes on the phone: same screen, same settings, same voice."
+      "The HD enhancement switch is gone: the enhancement is always on, with the same sound as before.",
+      "More body in the voice: the clarity curve no longer cuts the 170 and 310 Hz range, so the voice sounds fuller and still does not distort.",
+      "The 32,000, 44,100 and 48,000 Hz rates are retired. The list keeps 8,000, 11,025, 16,000 and 22,050 Hz, which is the engine's real ceiling; anyone who had one of the retired rates goes back to 22,050."
     ],
     "pt": [
-      "Android TV: agora o app também funciona numa televisão. A tela de ajustes aparece no launcher da TV, com o seu banner e o seu ícone, e é usada inteira com o controle remoto: o foco aparece em cada linha, começa na primeira de cada seção, os controles deslizantes se movem com esquerda e direita e a linha em foco é sempre trazida para a vista.",
-      "Artefatos separados por forma. O de telefone (arm64-v8a e armeabi-v7a) exige tela sensível ao toque; o de televisão (arm64-v8a, armeabi-v7a e x86_64) não exige, e o x86_64 está aí para poder testar no emulador de Android TV. Cada forma tem o seu próprio versionCode.",
-      "No telefone nada muda: mesma tela, mesmos ajustes e a mesma voz."
+      "A opção de realce HD desaparece: o realce fica sempre ligado, com o mesmo som de antes.",
+      "Mais corpo na voz: a curva de clareza já não corta a zona de 170 e 310 Hz, por isso a voz soa com mais corpo e continua sem distorcer.",
+      "As taxas de 32.000, 44.100 e 48.000 Hz saem. Ficam 8.000, 11.025, 16.000 e 22.050 Hz, que é o teto real do motor; quem tivesse uma das retiradas volta a 22.050."
     ],
     "fr": [
-      "Android TV : l'application fonctionne maintenant aussi sur un téléviseur. L'écran des réglages apparaît dans le lanceur de la TV, avec sa bannière et son icône, et se pilote entièrement avec la télécommande : le focus est visible sur chaque ligne, démarre sur la première de chaque section, les curseurs se déplacent avec gauche et droite et la ligne sélectionnée est toujours ramenée à l'écran.",
-      "Artefacts séparés par forme. Celui du téléphone (arm64-v8a et armeabi-v7a) exige un écran tactile ; celui de la télévision (arm64-v8a, armeabi-v7a et x86_64) ne l'exige pas, et le x86_64 sert à tester dans l'émulateur Android TV. Chaque forme a son propre versionCode.",
-      "Sur le téléphone, rien ne change : même écran, mêmes réglages et la même voix."
+      "Le réglage de renforcement HD disparaît : le renforcement est toujours actif, avec le même son qu'avant.",
+      "Plus de corps dans la voix : la courbe de clarté ne coupe plus la zone de 170 et 310 Hz, donc la voix a plus de corps et ne distord toujours pas.",
+      "Les fréquences de 32 000, 44 100 et 48 000 Hz sont retirées. Il reste 8 000, 11 025, 16 000 et 22 050 Hz, le plafond réel du moteur ; ceux qui en avaient une reviennent à 22 050."
     ],
     "it": [
-      "Android TV: ora l'app funziona anche su un televisore. La schermata delle impostazioni compare nel launcher della TV, con il suo banner e la sua icona, e si usa interamente con il telecomando: il focus si vede su ogni riga, parte dalla prima di ogni sezione, i cursori si spostano con sinistra e destra e la riga selezionata viene sempre portata in vista.",
-      "Artefatti separati per forma. Quello per telefono (arm64-v8a e armeabi-v7a) richiede lo schermo tattile; quello per televisione (arm64-v8a, armeabi-v7a e x86_64) no, e x86_64 serve per provare nell'emulatore di Android TV. Ogni forma ha il proprio versionCode.",
-      "Sul telefono non cambia nulla: stessa schermata, stesse impostazioni e stessa voce."
+      "L'interruttore del realce HD sparisce: il realce è sempre attivo, con lo stesso suono di prima.",
+      "Più corpo nella voce: la curva di chiarezza non taglia più la zona di 170 e 310 Hz, quindi la voce ha più corpo e continua a non distorcere.",
+      "Le frequenze di 32.000, 44.100 e 48.000 Hz vengono ritirate. Restano 8.000, 11.025, 16.000 e 22.050 Hz, il tetto reale del motore; chi ne aveva una torna a 22.050."
     ],
     "de": [
-      "Android TV: Die App funktioniert jetzt auch auf einem Fernseher. Die Einstellungen erscheinen im TV-Launcher, mit Banner und Symbol, und lassen sich komplett mit der Fernbedienung bedienen: Der Fokus ist in jeder Zeile sichtbar, startet in der ersten Zeile jedes Abschnitts, die Schieberegler lassen sich mit links und rechts bewegen, und die fokussierte Zeile wird immer ins Bild geholt.",
-      "Getrennte Artefakte pro Form. Das Telefon (arm64-v8a und armeabi-v7a) verlangt einen Touchscreen; das Fernsehen (arm64-v8a, armeabi-v7a und x86_64) nicht, und x86_64 ist für Tests im Android-TV-Emulator da. Jede Form hat ihren eigenen versionCode.",
-      "Auf dem Telefon ändert sich nichts: gleicher Bildschirm, gleiche Einstellungen, gleiche Stimme."
+      "Der Schalter für die HD-Verstärkung ist weg: die Verstärkung ist immer an, mit demselben Klang wie vorher.",
+      "Mehr Körper in der Stimme: die Klarheitskurve senkt den Bereich um 170 und 310 Hz nicht mehr ab, die Stimme klingt voller und verzerrt weiterhin nicht.",
+      "Die Raten 32.000, 44.100 und 48.000 Hz entfallen. Es bleiben 8.000, 11.025, 16.000 und 22.050 Hz, die echte Obergrenze der Engine; wer eine der entfallenen hatte, landet wieder bei 22.050."
     ],
     "pl": [
-      "Android TV: aplikacja działa teraz także na telewizorze. Ekran ustawień pojawia się w launcherze telewizora, z banerem i ikoną, i obsługuje się go w całości pilotem: fokus widać w każdym wierszu, zaczyna się w pierwszym wierszu każdej sekcji, suwaki przesuwa się w lewo i w prawo, a wiersz z fokusem jest zawsze przewijany do widoku.",
-      "Oddzielne artefakty dla każdej formy. Telefon (arm64-v8a i armeabi-v7a) wymaga ekranu dotykowego; telewizor (arm64-v8a, armeabi-v7a i x86_64) nie, a x86_64 jest po to, by móc testować w emulatorze Android TV. Każda forma ma własny versionCode.",
-      "Na telefonie nic się nie zmienia: ten sam ekran, te same ustawienia i ten sam głos."
+      "Przełącznik wzmocnienia HD znika: wzmocnienie jest zawsze włączone, z tym samym dźwiękiem co wcześniej.",
+      "Więcej ciała w głosie: krzywa klarowności nie ścina już pasma 170 i 310 Hz, więc głos brzmi pełniej i nadal nie zniekształca.",
+      "Częstotliwości 32 000, 44 100 i 48 000 Hz zostają wycofane. Zostają 8 000, 11 025, 16 000 i 22 050 Hz, czyli prawdziwy sufit silnika; kto miał jedną z wycofanych, wraca do 22 050."
     ],
     "ru": [
-      "Android TV: приложение теперь работает и на телевизоре. Экран настроек появляется в лаунчере телевизора, со своим баннером и значком, и полностью управляется пультом: фокус виден в каждой строке, начинается с первой строки каждого раздела, ползунки двигаются влево и вправо, а строка с фокусом всегда прокручивается в видимую область.",
-      "Артефакты разделены по форме. Телефонный (arm64-v8a и armeabi-v7a) требует сенсорного экрана; телевизионный (arm64-v8a, armeabi-v7a и x86_64) не требует, а x86_64 нужен, чтобы можно было проверять в эмуляторе Android TV. У каждой формы свой versionCode.",
-      "На телефоне ничего не меняется: тот же экран, те же настройки и тот же голос."
+      "Переключатель усиления HD убран: усиление всегда включено, звук тот же, что и раньше.",
+      "Больше тела в голосе: кривая ясности больше не срезает диапазон 170 и 310 Гц, поэтому голос звучит полнее и по-прежнему не искажается.",
+      "Частоты 32 000, 44 100 и 48 000 Гц убраны. Остаются 8 000, 11 025, 16 000 и 22 050 Гц, настоящий предел движка; у кого была одна из убранных, вернётся на 22 050."
     ],
     "tr": [
-      "Android TV: uygulama artık televizyonda da çalışıyor. Ayarlar ekranı TV başlatıcısında kendi bannerı ve simgesiyle görünüyor ve tamamen kumandayla kullanılıyor: odak her satırda görünüyor, her bölümün ilk satırında başlıyor, kaydırıcılar sol ve sağ ile hareket ediyor ve odaklanan satır her zaman görünür alana getiriliyor.",
-      "Artefaktlar forma göre ayrıldı. Telefon sürümü (arm64-v8a ve armeabi-v7a) dokunmatik ekran istiyor; televizyon sürümü (arm64-v8a, armeabi-v7a ve x86_64) istemiyor ve x86_64 Android TV emülatöründe test edebilmek için var. Her formun kendi versionCode'u var.",
-      "Telefonda hiçbir şey değişmiyor: aynı ekran, aynı ayarlar ve aynı ses."
+      "HD vurgu anahtarı kalktı: vurgu her zaman açık, ses eskisiyle aynı.",
+      "Seste daha fazla gövde: netlik eğrisi artık 170 ve 310 Hz bölgesini kesmiyor, ses daha dolgun duyuluyor ve yine bozulmuyor.",
+      "32.000, 44.100 ve 48.000 Hz hızları kaldırıldı. 8.000, 11.025, 16.000 ve 22.050 Hz kalıyor; bu, motorun gerçek tavanı. Kaldırılanlardan birini seçmiş olanlar 22.050'ye döner."
     ],
     "ja": [
-      "Android TV: テレビでも使えるようになりました。設定画面はテレビのランチャーにバナーとアイコン付きで表示され、リモコンだけで操作できます。フォーカスは各行で見え、各セクションの先頭行から始まり、スライダーは左右キーで動き、フォーカス中の行は常に画面内にスクロールされます。",
-      "アーティファクトを形態ごとに分けました。スマートフォン版(arm64-v8a と armeabi-v7a)はタッチスクリーンを要求します。テレビ版(arm64-v8a、armeabi-v7a、x86_64)は要求せず、x86_64 は Android TV エミュレーターで試すためのものです。各形態に独自の versionCode があります。",
-      "スマートフォンでは何も変わりません。同じ画面、同じ設定、同じ声です。"
+      "HD強調のスイッチを廃止しました。強調は常に有効で、音はこれまでと同じです。",
+      "声に厚みを加えました。明瞭度のカーブが170Hzと310Hz帯を削らなくなったので、声はより豊かに聞こえ、ひずみも出ません。",
+      "32,000Hz、44,100Hz、48,000Hzを廃止しました。8,000Hz、11,025Hz、16,000Hz、22,050Hzが残り、22,050Hzがエンジンの実際の上限です。廃止された値を選んでいた場合は22,050Hzに戻ります。"
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.3/reloquence-full-1.3.3-1303-phone-arm64-v8a-release.apk",
-      "sha256": "e9c427ccef6eb76c71704127ab98a11d941617c7035eaaf0b1534b45c14cc88c",
-      "size": 26868212
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.4/reloquence-full-1.3.4-1304-phone-arm64-v8a-release.apk",
+      "sha256": "bec6cfea17d679e89dbb3912fca8b42ec7af08d6194b762f38bf94530d70c0fa",
+      "size": 26870936
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.3/reloquence-full-1.3.3-1303-phone-armeabi-v7a-release.apk",
-      "sha256": "407c13857884222e11fa6d44266533c5ed1aab8f7f2f0ac1adce3affd65f18ab",
-      "size": 23774576
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.4/reloquence-full-1.3.4-1304-phone-armeabi-v7a-release.apk",
+      "sha256": "2ff2d8ea946173655d59f088a05cb970d08fd9a0d70dd0e356e23d91dff97643",
+      "size": 23777299
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.3/reloquence-full-1.3.3-1303-phone-universal-release.apk",
-      "sha256": "9e5eedf220aa1c52d01a47fcc17c8138816f1d1572fc74903693898dbfd70bd8",
-      "size": 45462601
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.4/reloquence-full-1.3.4-1304-phone-universal-release.apk",
+      "sha256": "a93fd96a2e095203967a9aa080c27ed4cf5db1e0f4ed77f0f06ab4785878d440",
+      "size": 45465322
     }
   ]
 }
