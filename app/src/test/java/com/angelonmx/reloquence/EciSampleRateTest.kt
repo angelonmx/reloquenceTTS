@@ -21,6 +21,21 @@ class EciSampleRateTest {
 	}
 
 	@Test
+	fun theListKeepsTheEnginesOwnOrder() {
+		// El número que viaja en PARAM_SAMPLE_RATE no es una posición
+		// libre: el motor lo interpreta con su tabla `ev_rateByCode` de
+		// native/openevv/src/eci/api/eci_env.c, que es 8000, 11025,
+		// 22050, 16000, 32000, 44100, 48000. Si esta lista se ordena,
+		// el motor sintetiza a una tasa y la reproducción usa otra, y la
+		// voz sale aguda: fue el fallo de la 1.3.4.
+		assertEquals(8000, Eci.SAMPLE_RATES[0])
+		assertEquals(11025, Eci.SAMPLE_RATES[1])
+		assertEquals(22050, Eci.SAMPLE_RATES[2])
+		assertEquals(16000, Eci.SAMPLE_RATES[3])
+		assertEquals(4, Eci.SAMPLE_RATES.size)
+	}
+
+	@Test
 	fun retiredRatesAreGoneAndLandOnTheDefault() {
 		// 1.3.4: 32.000, 44.100 y 48.000 ya no se ofrecen. Una
 		// preferencia guardada con una de ellas tiene que caer en
