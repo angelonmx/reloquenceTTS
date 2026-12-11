@@ -11,7 +11,7 @@ class AudioFxClarityTest {
 
 	@Test
 	fun hdImprovesSpeechBandBalanceWithoutDependingOnOutputRate() {
-		for (rate in intArrayOf(8000, 11025, 16000, 22050, 32000, 44100, 48000)) {
+		for (rate in Eci.SAMPLE_RATES) {
 			val untreatedLow = toneAmplitude(rate, 250, 250, hd = false, body = false)
 			val untreatedSpeech = toneAmplitude(rate, 3000, 3000, hd = false, body = false)
 			val clearLow = toneAmplitude(rate, 250, 250, hd = true, body = false)
@@ -28,7 +28,7 @@ class AudioFxClarityTest {
 
 	@Test
 	fun bodyAddsAudibleFundamentalAndHarmonicDensityAcrossRates() {
-		for (rate in intArrayOf(8000, 11025, 16000, 22050, 32000, 44100, 48000)) {
+		for (rate in Eci.SAMPLE_RATES) {
 			val plainFundamental = toneAmplitude(rate, 150, 150, hd = false, body = false)
 			val bodyFundamental = toneAmplitude(rate, 150, 150, hd = false, body = true)
 			val plainHarmonic = toneAmplitude(rate, 150, 450, hd = false, body = false)

@@ -1837,8 +1837,12 @@ class SettingsModel(private val app: Application) : ViewModel() {
 	}
 
 	fun chooseSampleRate(hz: Int) {
-		sampleRateHz = hz
-		settings.sampleRateHz = hz
+		// 1.3.4: la lista de tasas es la única fuente. Cualquier valor
+		// que no esté en ella (una llamada vieja, un perfil importado)
+		// cae en la de por defecto en vez de guardarse.
+		val valid = if (hz in Eci.SAMPLE_RATES) hz else Eci.DEFAULT_SAMPLE_RATE
+		sampleRateHz = valid
+		settings.sampleRateHz = valid
 		markVoiceManual()
 	}
 

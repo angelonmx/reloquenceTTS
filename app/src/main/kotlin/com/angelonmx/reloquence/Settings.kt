@@ -48,6 +48,7 @@ class Settings(context: Context) {
 		carryOverTheOldKeys()
 		carryOverMixInterval()
 		carryOverSampleRate()
+		trimRetiredSampleRates()
 		carryOverDictionaryLibrary()
 		prefs.registerOnSharedPreferenceChangeListener(watcher)
 	}
@@ -429,7 +430,10 @@ class Settings(context: Context) {
 	 *  realce HD. Apagado explícitamente devuelve el audio a la voz
 	 *  natural del motor. */
 	var hdEnhance: Boolean
-		get() = prefs.getBoolean(KEY_HD_ENHANCE, true)
+		// 1.3.4: el realce deja de ser una casilla. Siempre encendido:
+		// la clave se conserva para que los perfiles viejos se lean sin
+		// romperse, pero su valor ya no decide nada.
+		get() = true
 		set(value) = prefs.edit().putBoolean(KEY_HD_ENHANCE, value).apply()
 
 	/** Nombre del perfil de efectos en vigor, o nada (manual). */
@@ -903,6 +907,27 @@ class Settings(context: Context) {
 			.apply()
 	}
 
+	/**
+	 * 1.3.4: 32.000, 44.100 y 48.000 dejan de existir. Quien tuviera una
+	 * guardada vuelve a 22.050 una sola vez, al abrir, y no queda ningún
+	 * valor raro en las preferencias.
+	 *
+	 * Aunque esta migración no corriera, el valor guardado nunca se lee
+	 * tal cual: [sampleRateHz] lo pasa por `Eci.sampleRateIndex`, que
+	 * devuelve el índice del valor por defecto cuando el guardado ya no
+	 * está en la lista. Es decir, el respaldo existe por los dos lados.
+	 */
+	private fun trimRetiredSampleRates() {
+		if (prefs.getBoolean(KEY_SAMPLE_RATE_TRIMMED, false)) return
+		val stored = prefs.getInt(KEY_SAMPLE_RATE, Eci.DEFAULT_SAMPLE_RATE)
+		val edit = prefs.edit()
+		if (stored !in Eci.SAMPLE_RATES) {
+			edit.putInt(KEY_SAMPLE_RATE, Eci.DEFAULT_SAMPLE_RATE)
+		}
+		edit.putBoolean(KEY_SAMPLE_RATE_TRIMMED, true)
+			.apply()
+	}
+
 	private fun carryOverDictionaryLibrary() {
 		if (prefs.contains(KEY_DICTIONARY_LIBRARY)) return
 		val path = dictionaryPath ?: return
@@ -1335,6 +1360,8 @@ class Settings(context: Context) {
 
 		const val KEY_VOICE = "voice_preset"
 		const val KEY_SAMPLE_RATE = "sample_rate_hz"
+		/** 1.3.4: marca de que ya se pasaron a 22.050 las tasas retiradas. */
+		const val KEY_SAMPLE_RATE_TRIMMED = "sample_rate_trimmed"
 		const val KEY_DEFAULT_LANGUAGE = "default_language"
 		const val KEY_ABBREVIATIONS = "abbreviations"
 		/** 4.3: ignorar los códigos de voz (`` `v ``) del texto y de

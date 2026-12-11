@@ -439,7 +439,7 @@
 	<string name="update_notification_failed_text">設定 > アップデート を開いて、もう一度お試しください。</string>
 	<string name="action_open">開く</string>
 	<string name="action_change">変更</string>
-	<string name="sample_rate_hint">22,050 Hzでは広帯域の音声がそのまま保たれ、子音の強調は各サンプリング周波数に合わせて調整されます。8,000 Hzと11,025 Hzでは高域が制限されます。それより高い周波数でも、エンジンが生成しない細部は加わりません。</string>
+	<string name="sample_rate_hint">22,050 Hzでは広帯域の音声がそのまま保たれ、子音の強調は各サンプリング周波数に合わせて調整されます。8,000 Hzと11,025 Hzでは高域が制限されます。</string>
 	<string name="about_tarsos_notice">オーディオエフェクトには、Joren Six氏によるTarsosDSP 2.5がGPL-3.0のもとで含まれています。本プログラムはこの条件で配布され、ライセンスに従って共有でき、無保証で提供されます。ソースコードはGitHubで入手できます。</string>
 	<string name="about_tarsos_source">GitHubのソースコード</string>
 	<string name="about_tarsos_license_title">GNU一般公衆利用許諾契約書 バージョン3</string>

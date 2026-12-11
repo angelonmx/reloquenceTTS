@@ -163,15 +163,19 @@ object AudioFx {
 	/** Las diez bandas del ecualizador, en hercios. Las que queden
 	 *  por encima de lo que la tasa actual da (Nyquist) se saltan. */
 	val EQ_FREQS = intArrayOf(60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000)
-	private val CLARITY_EQ_DB = intArrayOf(0, -1, -1, 0, 0, 3, 1, 0, 0, 0)
+	// 1.3.4: sin tasas por encima de 22.050, las bandas de 12, 14 y
+	// 16 kHz quedan siempre sobre Nyquist y se saltan (ver [Peaking]).
+	// Quedan en cero para no dejar código esperando algo que ya no puede
+	// pasar.
+	// 1.3.4: 170 y 310 Hz pasan de -1 a 0. Eran la única resta en la
+	// zona del cuerpo de voz: quitarla devuelve ese cuerpo sin tocar
+	// ningún otro ajuste de ganancia, y la cadena no cambia de nivel.
+	private val CLARITY_EQ_DB = intArrayOf(0, 0, 0, 0, 0, 3, 1, 0, 0, 0)
 
 	/** Realce HD moderado. No se debe aumentar el brillo solo porque
 	 *  suba la tasa de muestreo: eso no crea detalle en la síntesis
 	 *  y terminaba exagerando siseos y sibilantes. */
 	fun hdAmount(rateHz: Int): Int = when {
-		rateHz >= 48000 -> 35
-		rateHz >= 44100 -> 32
-		rateHz >= 32000 -> 28
 		rateHz >= 22050 -> 24
 		rateHz >= 16000 -> 20
 		else -> 12

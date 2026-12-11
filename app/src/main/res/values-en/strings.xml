@@ -173,7 +173,7 @@
 	<string name="notif_text_missing">Missing permissions: %1$s. Tap to open settings.</string>
 
 	<string name="sample_rate_label">Sample rate</string>
-	<string name="sample_rate_hint">At 22,050 Hz the full wideband voice is preserved, and consonant enhancement adapts to each rate. 8,000 and 11,025 Hz limit high frequencies. Higher rates cannot add detail the engine does not generate.</string>
+	<string name="sample_rate_hint">At 22,050 Hz the full wideband voice is preserved, and consonant enhancement adapts to each rate. 8,000 and 11,025 Hz limit high frequencies.</string>
 	<string name="hertz">%1$d Hz</string>
 
 	<string name="eq_label">Equalizer</string>

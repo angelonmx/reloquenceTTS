@@ -562,11 +562,6 @@ private fun VozScreen(state: SettingsModel, modifier: Modifier = Modifier, onBac
 			modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
 		)
 		SwitchRow(
-			label = stringResource(R.string.hd_enhance_label),
-			checked = state.hdEnhance,
-			onChange = state::chooseHdEnhance
-		)
-		SwitchRow(
 			label = stringResource(R.string.body_label),
 			checked = state.bodyEnabled,
 			onChange = state::chooseBody
@@ -1195,11 +1190,6 @@ private fun FxScreen(state: SettingsModel, modifier: Modifier = Modifier, onBack
 				onChoose = { state.chooseDeesserDepth(REVERB_OPTIONS[it]) }
 			)
 		}
-		SwitchRow(
-			label = stringResource(R.string.hd_enhance_label),
-			checked = state.hdEnhance,
-			onChange = state::chooseHdEnhance
-		)
 		SectionHeader(stringResource(R.string.section_space))
 		SwitchRow(
 			label = stringResource(R.string.reverb_label),
@@ -3288,7 +3278,6 @@ private fun describeVoicePatch(patch: Settings.VoicePatch): List<String> {
 	)
 	out.add(stringResource(R.string.hertz, patch.sampleRateHz))
 	if (patch.body) out.add(stringResource(R.string.body_label))
-	if (patch.hdEnhance) out.add(stringResource(R.string.hd_enhance_label))
 	return out
 }
 

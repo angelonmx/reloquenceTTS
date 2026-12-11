@@ -182,7 +182,7 @@
 	<string name="notif_text_missing">Faltan permisos: %1$s. Toca para abrir los ajustes.</string>
 
 	<string name="sample_rate_label">Frecuencia de muestreo</string>
-	<string name="sample_rate_hint">A 22.050 Hz se conserva la banda ancha completa y el realce de consonantes se adapta a cada tasa. 8.000 y 11.025 Hz limitan los agudos. Las tasas mayores no añaden detalle que el motor no genere.</string>
+	<string name="sample_rate_hint">A 22.050 Hz se conserva la banda ancha completa y el realce de consonantes se adapta a cada tasa. 8.000 y 11.025 Hz limitan los agudos.</string>
 	<string name="hertz">%1$d Hz</string>
 
 	<string name="eq_label">Ecualizador</string>

@@ -439,7 +439,7 @@
 	<string name="update_notification_failed_text">Ayarlar > Güncellemeler\'i açıp tekrar deneyin.</string>
 	<string name="action_open">Aç</string>
 	<string name="action_change">Değiştir</string>
-	<string name="sample_rate_hint">22.050 Hz’de tam geniş bantlı ses korunur ve ünsüz vurgulaması her örnekleme hızına uyum sağlar. 8.000 ve 11.025 Hz tiz sesleri sınırlar. Daha yüksek hızlar, motorun üretmediği ayrıntıyı eklemez.</string>
+	<string name="sample_rate_hint">22.050 Hz’de tam geniş bantlı ses korunur ve ünsüz vurgulaması her örnekleme hızına uyum sağlar. 8.000 ve 11.025 Hz tiz sesleri sınırlar.</string>
 	<string name="about_tarsos_notice">Ses efektleri, Joren Six tarafından geliştirilen TarsosDSP 2.5’i GPL-3.0 lisansı altında içerir. Program bu koşullarla dağıtılır, lisansa uygun olarak paylaşılabilir ve garanti verilmeden sunulur. Kaynak koduna GitHub’dan ulaşılabilir.</string>
 	<string name="about_tarsos_source">GitHub’da kaynak kodu</string>
 	<string name="about_tarsos_license_title">GNU Genel Kamu Lisansı sürüm 3</string>
