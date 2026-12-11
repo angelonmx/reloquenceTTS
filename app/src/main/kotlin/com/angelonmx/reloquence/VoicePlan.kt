@@ -45,9 +45,14 @@ object VoicePlan {
 	 * los medios. No es un ecualizador: es el parámetro de voz que el
 	 * motor ya tiene, y solo se aplica al valor de fábrica. En cuanto
 	 * alguien mueve el deslizador, manda su valor tal cual.
+	 *
+	 * 1.3.3: en 0. El valor de fábrica del motor es 50 y con el -5 de
+	 * 1.1.1 el deslizador arrancaba en 45; el autor pidió que arranque
+	 * en 50, así que el ajuste deja de aplicarse. La constante se
+	 * queda con su razonamiento porque volver atrás es cambiar este
+	 * número, y porque el resto del código sigue pasando por
+	 * [presetValue] en vez de leer el preset crudo.
 	 */
-	// 1.3.3: en 0, para que el tamaño de cabeza arranque en el valor de
-	// fábrica del motor (50) y no en 45. Ver el comentario de arriba.
 	const val PRESET_CLARITY_HEAD_SHIFT = 0
 
 	/** Tono base de último recurso si el preset no lo dice. */
