@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "applicationId": "com.angelonmx.reloquence.lite",
+  "edition": "lite",
+  "versionName": "1.3.3",
+  "versionCode": 101303,
+  "publishedAt": "2026-12-11",
+  "minSdk": 23,
+  "notes": {
+    "es": [
+      "Android TV: la app ahora también funciona en un televisor. La pantalla de ajustes aparece en el lanzador de la tele, con su banner y su icono, y se maneja entera con el control remoto: el foco se ve en cada fila, arranca en la primera de cada apartado, los deslizadores se mueven con izquierda y derecha y la fila enfocada siempre se trae a la vista.",
+      "Artefactos separados por forma. El de teléfono (arm64-v8a y armeabi-v7a) pide pantalla táctil; el de televisión (arm64-v8a, armeabi-v7a y x86_64) no la pide, y el x86_64 está para poder probar en el emulador de Android TV. Cada forma lleva su propio versionCode.",
+      "En el teléfono no cambia nada: misma pantalla, mismos ajustes y la misma voz."
+    ],
+    "en": [
+      "Android TV: the app now works on a television too. The settings screen appears in the TV launcher, with its banner and icon, and it is fully usable with the remote: focus is visible on every row, starts on the first row of each section, sliders move with left and right, and the focused row is always brought into view.",
+      "Artifacts are now split by form factor. The phone build (arm64-v8a and armeabi-v7a) requires a touchscreen; the TV build (arm64-v8a, armeabi-v7a and x86_64) does not, and x86_64 is there so the Android TV emulator can be used for testing. Each form factor has its own versionCode.",
+      "Nothing changes on the phone: same screen, same settings, same voice."
+    ],
+    "pt": [
+      "Android TV: agora o app também funciona numa televisão. A tela de ajustes aparece no launcher da TV, com o seu banner e o seu ícone, e é usada inteira com o controle remoto: o foco aparece em cada linha, começa na primeira de cada seção, os controles deslizantes se movem com esquerda e direita e a linha em foco é sempre trazida para a vista.",
+      "Artefatos separados por forma. O de telefone (arm64-v8a e armeabi-v7a) exige tela sensível ao toque; o de televisão (arm64-v8a, armeabi-v7a e x86_64) não exige, e o x86_64 está aí para poder testar no emulador de Android TV. Cada forma tem o seu próprio versionCode.",
+      "No telefone nada muda: mesma tela, mesmos ajustes e a mesma voz."
+    ],
+    "fr": [
+      "Android TV : l'application fonctionne maintenant aussi sur un téléviseur. L'écran des réglages apparaît dans le lanceur de la TV, avec sa bannière et son icône, et se pilote entièrement avec la télécommande : le focus est visible sur chaque ligne, démarre sur la première de chaque section, les curseurs se déplacent avec gauche et droite et la ligne sélectionnée est toujours ramenée à l'écran.",
+      "Artefacts séparés par forme. Celui du téléphone (arm64-v8a et armeabi-v7a) exige un écran tactile ; celui de la télévision (arm64-v8a, armeabi-v7a et x86_64) ne l'exige pas, et le x86_64 sert à tester dans l'émulateur Android TV. Chaque forme a son propre versionCode.",
+      "Sur le téléphone, rien ne change : même écran, mêmes réglages et la même voix."
+    ],
+    "it": [
+      "Android TV: ora l'app funziona anche su un televisore. La schermata delle impostazioni compare nel launcher della TV, con il suo banner e la sua icona, e si usa interamente con il telecomando: il focus si vede su ogni riga, parte dalla prima di ogni sezione, i cursori si spostano con sinistra e destra e la riga selezionata viene sempre portata in vista.",
+      "Artefatti separati per forma. Quello per telefono (arm64-v8a e armeabi-v7a) richiede lo schermo tattile; quello per televisione (arm64-v8a, armeabi-v7a e x86_64) no, e x86_64 serve per provare nell'emulatore di Android TV. Ogni forma ha il proprio versionCode.",
+      "Sul telefono non cambia nulla: stessa schermata, stesse impostazioni e stessa voce."
+    ],
+    "de": [
+      "Android TV: Die App funktioniert jetzt auch auf einem Fernseher. Die Einstellungen erscheinen im TV-Launcher, mit Banner und Symbol, und lassen sich komplett mit der Fernbedienung bedienen: Der Fokus ist in jeder Zeile sichtbar, startet in der ersten Zeile jedes Abschnitts, die Schieberegler lassen sich mit links und rechts bewegen, und die fokussierte Zeile wird immer ins Bild geholt.",
+      "Getrennte Artefakte pro Form. Das Telefon (arm64-v8a und armeabi-v7a) verlangt einen Touchscreen; das Fernsehen (arm64-v8a, armeabi-v7a und x86_64) nicht, und x86_64 ist für Tests im Android-TV-Emulator da. Jede Form hat ihren eigenen versionCode.",
+      "Auf dem Telefon ändert sich nichts: gleicher Bildschirm, gleiche Einstellungen, gleiche Stimme."
+    ],
+    "pl": [
+      "Android TV: aplikacja działa teraz także na telewizorze. Ekran ustawień pojawia się w launcherze telewizora, z banerem i ikoną, i obsługuje się go w całości pilotem: fokus widać w każdym wierszu, zaczyna się w pierwszym wierszu każdej sekcji, suwaki przesuwa się w lewo i w prawo, a wiersz z fokusem jest zawsze przewijany do widoku.",
+      "Oddzielne artefakty dla każdej formy. Telefon (arm64-v8a i armeabi-v7a) wymaga ekranu dotykowego; telewizor (arm64-v8a, armeabi-v7a i x86_64) nie, a x86_64 jest po to, by móc testować w emulatorze Android TV. Każda forma ma własny versionCode.",
+      "Na telefonie nic się nie zmienia: ten sam ekran, te same ustawienia i ten sam głos."
+    ],
+    "ru": [
+      "Android TV: приложение теперь работает и на телевизоре. Экран настроек появляется в лаунчере телевизора, со своим баннером и значком, и полностью управляется пультом: фокус виден в каждой строке, начинается с первой строки каждого раздела, ползунки двигаются влево и вправо, а строка с фокусом всегда прокручивается в видимую область.",
+      "Артефакты разделены по форме. Телефонный (arm64-v8a и armeabi-v7a) требует сенсорного экрана; телевизионный (arm64-v8a, armeabi-v7a и x86_64) не требует, а x86_64 нужен, чтобы можно было проверять в эмуляторе Android TV. У каждой формы свой versionCode.",
+      "На телефоне ничего не меняется: тот же экран, те же настройки и тот же голос."
+    ],
+    "tr": [
+      "Android TV: uygulama artık televizyonda da çalışıyor. Ayarlar ekranı TV başlatıcısında kendi bannerı ve simgesiyle görünüyor ve tamamen kumandayla kullanılıyor: odak her satırda görünüyor, her bölümün ilk satırında başlıyor, kaydırıcılar sol ve sağ ile hareket ediyor ve odaklanan satır her zaman görünür alana getiriliyor.",
+      "Artefaktlar forma göre ayrıldı. Telefon sürümü (arm64-v8a ve armeabi-v7a) dokunmatik ekran istiyor; televizyon sürümü (arm64-v8a, armeabi-v7a ve x86_64) istemiyor ve x86_64 Android TV emülatöründe test edebilmek için var. Her formun kendi versionCode'u var.",
+      "Telefonda hiçbir şey değişmiyor: aynı ekran, aynı ayarlar ve aynı ses."
+    ],
+    "ja": [
+      "Android TV: テレビでも使えるようになりました。設定画面はテレビのランチャーにバナーとアイコン付きで表示され、リモコンだけで操作できます。フォーカスは各行で見え、各セクションの先頭行から始まり、スライダーは左右キーで動き、フォーカス中の行は常に画面内にスクロールされます。",
+      "アーティファクトを形態ごとに分けました。スマートフォン版(arm64-v8a と armeabi-v7a)はタッチスクリーンを要求します。テレビ版(arm64-v8a、armeabi-v7a、x86_64)は要求せず、x86_64 は Android TV エミュレーターで試すためのものです。各形態に独自の versionCode があります。",
+      "スマートフォンでは何も変わりません。同じ画面、同じ設定、同じ声です。"
+    ]
+  },
+  "apks": [
+    {
+      "abi": "arm64-v8a",
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.3/reloquence-lite-1.3.3-1303-tv-arm64-v8a-release.apk",
+      "sha256": "a3ce59c3230ba7ebc7c7f18db291b1ce8688fc54a5bda690d47e5f2a6a35f664",
+      "size": 7284153
+    },
+    {
+      "abi": "armeabi-v7a",
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.3/reloquence-lite-1.3.3-1303-tv-armeabi-v7a-release.apk",
+      "sha256": "e6a164be3e00b89b3db8a5f03ebfe940a314a8bdb61b7b18d776388103bee28a",
+      "size": 6849839
+    },
+    {
+      "abi": "universal",
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.3/reloquence-lite-1.3.3-1303-tv-universal-release.apk",
+      "sha256": "1398d106072044e6a83313e9f55b7e5b3b7c88c1f7b9bfdc6d1d569931d5444a",
+      "size": 9292445
+    }
+  ]
+}
