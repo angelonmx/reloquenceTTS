@@ -429,7 +429,10 @@ class Settings(context: Context) {
 	 *  realce HD. Apagado explícitamente devuelve el audio a la voz
 	 *  natural del motor. */
 	var hdEnhance: Boolean
-		get() = prefs.getBoolean(KEY_HD_ENHANCE, false)
+		// 1.3.4: el realce deja de ser una casilla. Siempre encendido:
+		// la clave se conserva para que los perfiles viejos se lean sin
+		// romperse, pero su valor ya no decide nada.
+		get() = true
 		set(value) = prefs.edit().putBoolean(KEY_HD_ENHANCE, value).apply()
 
 	/** Nombre del perfil de efectos en vigor, o nada (manual). */
@@ -782,7 +785,7 @@ class Settings(context: Context) {
 				.putInt(KEY_MIX_PARTNER, 1)
 				.putInt(KEY_MIX_INTERVAL, DEFAULT_MIX_WORDS)
 				.putBoolean(KEY_BODY, true)
-				.putBoolean(KEY_HD_ENHANCE, false)
+				.putBoolean(KEY_HD_ENHANCE, true)
 		}
 	}
 

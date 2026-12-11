@@ -335,7 +335,10 @@ object AudioFx {
 		// nada. A 22.050 esos armónicos se plegaban (alias) sobre la
 		// banda audible; a 48.000 existen de verdad. Es aire inventado,
 		// no detalle de la voz.
-		private val air: Exciter? = if (hd > 0) {
+		// Solo desde 32 kHz: la banda llega a 11 kHz y por debajo de
+		// 26 kHz de tasa eso queda pegado a Nyquist, donde el filtro se
+		// degenera. A 22.050 el sonido es exactamente el de siempre.
+		private val air: Exciter? = if (hd > 0 && rateHz >= 32000) {
 			Exciter(rateHz, hd * 15 / 100 / 100.0, 6000.0, 11000.0)
 		} else null
 		private val clarity: Peaking? = if (hd > 0) {
