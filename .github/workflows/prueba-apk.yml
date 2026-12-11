@@ -4,6 +4,8 @@ name: Prueba (APK de depuración)
 # versión. No publica nada, no firma con la clave de release y no toca
 # main: deja los APK de depuración como artefacto del run.
 on:
+  push:
+    branches: [ 1.3.4-realce-siempre ]
   workflow_dispatch:
 
 permissions:
