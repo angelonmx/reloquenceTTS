@@ -9,8 +9,57 @@ plugins {
 	alias(libs.plugins.kotlin.serialization)
 }
 
-val abis = (findProperty("evvdroid.abis") as String? ?: "arm64-v8a,armeabi-v7a")
-	.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+/**
+ * 1.4: una arquitectura por forma, no una lista para todo.
+ *
+ * Teléfono y televisión no necesitan lo mismo: el televisor suma
+ * x86_64 porque el emulador de Android TV de casi cualquier
+ * computadora es x86_64, y sin esa ABI no hay manera de probar la
+ * pantalla con un control remoto antes de tener la tele. El teléfono
+ * no la lleva: no hay teléfonos x86_64 y solo engorda el paquete.
+ *
+ * El motor nativo se compila una sola vez por build, con la unión de
+ * todas las formas ([allAbis]), porque `build-native.sh` es una tarea
+ * única del proyecto; lo que cambia por flavor es lo que se empaqueta,
+ * que es `abiFilters` (ver `productFlavors`).
+ */
+val phoneAbis = listOf("arm64-v8a", "armeabi-v7a")
+val tvAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+// El día que haya flavor de reloj: solo arm64-v8a.
+// val wearAbis = listOf("arm64-v8a")
+
+/**
+ * `-Pevvdroid.abis=...` sigue sirviendo para comprobaciones rápidas: si
+ * viene, cada forma se recorta a esa lista, que es lo que hace el flujo
+ * de release para no compilar x86_64 en la nube. Si el recorte deja una
+ * forma sin ninguna ABI se ignora, porque un flavor sin arquitecturas
+ * no compila.
+ */
+val abisOverride = (findProperty("evvdroid.abis") as String?)
+	?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }
+	?.takeIf { it.isNotEmpty() }
+
+fun abisFor(form: List<String>): List<String> {
+	if (abisOverride == null) return form
+	val kept = form.filter { it in abisOverride }
+	return if (kept.isEmpty()) form else kept
+}
+
+val phoneAbisFinal = abisFor(phoneAbis)
+val tvAbisFinal = abisFor(tvAbis)
+val allAbis = (phoneAbisFinal + tvAbisFinal).distinct()
+
+/**
+ * Un versionCode por forma. Android solo compara versionCode dentro de
+ * un mismo artefacto, pero Google Play exige que sean únicos entre las
+ * formas de una misma app, y separarlos desde ahora deja el camino
+ * hecho para el reloj. La app de teléfono conserva el número de
+ * `version.properties`; la de televisión suma 100.000.
+ */
+val formCodePhone = 0
+val formCodeTv = 100_000
+// val formCodeWear = 200_000
+
 val rulesForm = findProperty("evvdroid.rules") as String? ?: "c"
 
 /**
@@ -226,7 +275,7 @@ val buildNative by tasks.registering(Exec::class) {
 	inputs.file(rootProject.layout.projectDirectory.file(".gitmodules"))
 	inputs.file(script)
 	inputs.file(layout.projectDirectory.file("src/main/cpp/evv_jni.c"))
-	inputs.property("abis", abis)
+	inputs.property("abis", allAbis)
 	inputs.property("rules", rulesForm)
 	inputs.property("langs", languages)
 	// 4.4: la edición va como entrada porque decide los módulos que
@@ -251,7 +300,7 @@ val buildNative by tasks.registering(Exec::class) {
 		"bash"
 	}
 	commandLine(shell, script.asFile.absolutePath)
-	environment("ABIS", abis.joinToString(" "))
+	environment("ABIS", allAbis.joinToString(" "))
 	environment("RULES", rulesForm)
 	environment("LANGS", languages)
 	environment("OUT", nativeOut.get().asFile.absolutePath)
@@ -296,6 +345,10 @@ android {
 		// 5.4: el manifiesto que le corresponde a esta edición y la
 		// base desde la que se descarga. Ver [updateBaseUrl].
 		buildConfigField("String", "UPDATE_EDITION", "\"${if (isLite) "lite" else "full"}\"")
+		// 1.4: la forma va aparte de la edición, para que el manifiesto de
+		// actualizaciones de la tele (`full-tv.json`) no tenga que tocar el
+		// de la edición ni el historial de cambios.
+		buildConfigField("String", "UPDATE_FORM", "\"phone\"")
 		buildConfigField(
 			"String", "UPDATE_BASE_URL",
 			"\"${updateBaseUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\""
@@ -312,9 +365,52 @@ android {
 		versionCode = editionVersionCode
 		versionName = editionVersionName
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-		ndk {
-			abiFilters += abis
+		// Las ABIs no se fijan aquí: cada forma pone las suyas en
+		// `productFlavors`, un poco más abajo.
+	}
+
+	/**
+	 * 1.4: una dimensión de flavors por forma.
+	 *
+	 * Es lo que separa los artefactos sin duplicar el código: el mismo
+	 * motor, la misma pantalla y los mismos ajustes, con manifiesto,
+	 * iconos y arquitecturas propios de cada aparato. El `applicationId`
+	 * es el mismo en las dos, que es lo que Play necesita para tratarlas
+	 * como formas de la misma app.
+	 */
+	flavorDimensions += "form"
+
+	productFlavors {
+		/**
+		 * Teléfono: las dos arquitecturas ARM de siempre y pantalla
+		 * táctil exigida (lo declara su manifiesto), así que Play no
+		 * ofrece este artefacto a un televisor ni a un reloj.
+		 */
+		create("phone") {
+			dimension = "form"
+			versionCode = editionVersionCode + formCodePhone
+			ndk { abiFilters += phoneAbisFinal }
 		}
+
+		/**
+		 * Televisión: suma x86_64 para el emulador, no pide pantalla
+		 * táctil, y su manifiesto trae el banner y la entrada del
+		 * lanzador de TV. Su versionCode va 100.000 arriba.
+		 */
+		create("tv") {
+			dimension = "form"
+			versionCode = editionVersionCode + formCodeTv
+			buildConfigField("String", "UPDATE_FORM", "\"tv\"")
+			ndk { abiFilters += tvAbisFinal }
+		}
+
+		// El día que haya reloj: otro flavor con la misma forma,
+		// `versionCode = editionVersionCode + formCodeWear`, abiFilters
+		// solo arm64-v8a, y su manifiesto con
+		// <uses-feature android:name="android.hardware.type.watch" /> y
+		// el <meta-data> com.google.android.wearable.standalone. Además
+		// necesita su propia pantalla: la de teléfono no entra en 192 dp
+		// redondos.
 	}
 
 	sourceSets.getByName("androidTest") {
@@ -400,7 +496,7 @@ android {
 		abi {
 			isEnable = (findProperty("evvdroid.abiSplits") as String?)?.toBoolean() ?: true
 			reset()
-			include(*abis.toTypedArray())
+			include(*allAbis.toTypedArray())
 			isUniversalApk = true
 		}
 	}
@@ -505,7 +601,9 @@ val publishApks by tasks.registering {
 	doLast {
 		val source = layout.buildDirectory.dir("outputs/apk/release").get().asFile
 		val target = distDir.asFile
-		val prefix = "reloquence-$edition-$editionVersionName-$editionVersionCode-"
+		// Sin el versionCode en el prefijo: cada forma tiene el suyo y
+		// todas se copian igual.
+		val prefix = "reloquence-$edition-$editionVersionName-"
 		val apks = source.listFiles { file ->
 			file.isFile && file.name.startsWith(prefix) && file.name.endsWith(".apk")
 		}.orEmpty()

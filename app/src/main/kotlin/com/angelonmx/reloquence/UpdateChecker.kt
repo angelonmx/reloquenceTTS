@@ -55,8 +55,15 @@ object UpdateChecker {
 		data class Failed(val failure: UpdateFailure) : Result
 	}
 
-	fun manifestUrl(): String =
-		"${BuildConfig.UPDATE_BASE_URL}/${BuildConfig.UPDATE_EDITION}.json"
+	fun manifestUrl(): String {
+		// La edición sigue siendo `full` o `lite`; la forma se suma aparte
+		// ("-tv") para que cada artefacto tenga su propio manifiesto y
+		// ninguno ofrezca el APK de la otra forma. El de teléfono se queda
+		// con el nombre de siempre, así que un teléfono no cambia de URL.
+		val form = BuildConfig.UPDATE_FORM
+		val suffix = if (form.isEmpty() || form == "phone") "" else "-$form"
+		return "${BuildConfig.UPDATE_BASE_URL}/${BuildConfig.UPDATE_EDITION}$suffix.json"
+	}
 
 	/**
 	 * Comprueba si hay una versión nueva para esta instalación.

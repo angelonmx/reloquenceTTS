@@ -51,7 +51,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Pruebas unitarias
-        run: ./gradlew testDebugUnitTest
+        # 1.4: con flavors por forma, `testDebugUnitTest` es ambiguo
+        # (hay testPhoneDebugUnitTest y testTvDebugUnitTest). Se corren
+        # las dos.
+        run: ./gradlew testPhoneDebugUnitTest testTvDebugUnitTest
 
       - name: Compila la edición Lite en la nube
         run: ./gradlew assembleRelease "-Pevvdroid.edition=lite"

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<!-- Teléfono: pantalla táctil exigida.
+	     Ya era el valor por defecto, pero decirlo aquí es lo que impide
+	     que Google Play ofrezca este artefacto a un televisor, que no
+	     tiene táctil, o a un reloj. La app de TV es la que sí se
+	     declara sin táctil. -->
+	<uses-feature android:name="android.hardware.touchscreen" android:required="true" />
+
+</manifest>
