@@ -439,7 +439,7 @@
 	<string name="update_notification_failed_text">Otwórz Ustawienia > Aktualizacje i spróbuj ponownie.</string>
 	<string name="action_open">Otwórz</string>
 	<string name="action_change">Zmień</string>
-	<string name="sample_rate_hint">Przy 22 050 Hz zachowany jest pełny szerokopasmowy głos, a wzmocnienie spółgłosek dostosowuje się do każdej częstotliwości. 8 000 i 11 025 Hz ograniczają wysokie tony. Wyższe częstotliwości nie dodają szczegółów, których silnik nie generuje.</string>
+	<string name="sample_rate_hint">Przy 22 050 Hz zachowany jest pełny szerokopasmowy głos, a wzmocnienie spółgłosek dostosowuje się do każdej częstotliwości. 8 000 i 11 025 Hz ograniczają wysokie tony..</string>
 	<string name="about_tarsos_notice">Efekty dźwiękowe zawierają TarsosDSP 2.5 autorstwa Jorena Six na licencji GPL-3.0. Program jest rozpowszechniany na tych warunkach, może być udostępniany zgodnie z licencją i jest dostarczany bez gwarancji. Kod źródłowy jest dostępny na GitHubie.</string>
 	<string name="about_tarsos_source">Kod źródłowy na GitHubie</string>
 	<string name="about_tarsos_license_title">Powszechna Licencja Publiczna GNU wersja 3</string>

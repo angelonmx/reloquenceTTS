@@ -184,7 +184,11 @@ object Eci {
 	 *  como opción, que es lo que el autor pidió probar. */
 	const val DEFAULT_SAMPLE_RATE = 22050
 
-	val SAMPLE_RATES = intArrayOf(8000, 11025, 22050, 16000, 32000, 44100, 48000)
+	// 1.3.4: fuera 32.000, 44.100 y 48.000. El motor sintetiza hasta
+	// 11.025 Hz y la banda ancha hasta 22.050: por encima de eso no hay
+	// nada que ganar, solo remuestreo. Se quedan las que el motor usa de
+	// verdad, con 22.050 como techo y valor por defecto.
+	val SAMPLE_RATES = intArrayOf(8000, 11025, 16000, 22050)
 
 	fun sampleRateHz(index: Int): Int =
 		SAMPLE_RATES.getOrElse(index) { DEFAULT_SAMPLE_RATE }

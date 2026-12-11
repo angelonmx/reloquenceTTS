@@ -440,7 +440,7 @@
 	<string name="update_notification_failed_text">Öffne Einstellungen > Aktualisierungen und versuche es erneut.</string>
 	<string name="action_open">Öffnen</string>
 	<string name="action_change">Ändern</string>
-	<string name="sample_rate_hint">Bei 22.050 Hz bleibt die volle Breitbandstimme erhalten, und die Konsonantenverstärkung passt sich jeder Rate an. 8.000 und 11.025 Hz begrenzen die Höhen. Höhere Raten fügen keine Details hinzu, die die Engine nicht erzeugt.</string>
+	<string name="sample_rate_hint">Bei 22.050 Hz bleibt die volle Breitbandstimme erhalten, und die Konsonantenverstärkung passt sich jeder Rate an. 8.000 und 11.025 Hz begrenzen die Höhen.</string>
 	<string name="about_tarsos_notice">Die Audioeffekte enthalten TarsosDSP 2.5 von Joren Six unter GPL-3.0. Das Programm wird unter diesen Bedingungen verbreitet, darf gemäß der Lizenz weitergegeben werden und wird ohne Gewährleistung bereitgestellt. Der Quellcode ist auf GitHub verfügbar.</string>
 	<string name="about_tarsos_source">Quellcode auf GitHub</string>
 	<string name="about_tarsos_license_title">GNU General Public License Version 3</string>

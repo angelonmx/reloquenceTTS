@@ -163,19 +163,19 @@ object AudioFx {
 	/** Las diez bandas del ecualizador, en hercios. Las que queden
 	 *  por encima de lo que la tasa actual da (Nyquist) se saltan. */
 	val EQ_FREQS = intArrayOf(60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000)
-	// 1.3.3: las bandas de 12, 14 y 16 kHz dejan de estar en cero. Solo
-	// existen a partir de 26 kHz de tasa (por debajo quedan sobre
-	// Nyquist y se saltan, ver [Peaking]), y a 48 kHz realzan el aire
-	// que genera el excitador, que es lo único que hay ahí arriba.
-	private val CLARITY_EQ_DB = intArrayOf(0, -1, -1, 0, 0, 3, 2, 1, 1, 1)
+	// 1.3.4: sin tasas por encima de 22.050, las bandas de 12, 14 y
+	// 16 kHz quedan siempre sobre Nyquist y se saltan (ver [Peaking]).
+	// Quedan en cero para no dejar código esperando algo que ya no puede
+	// pasar.
+	// 1.3.4: 170 y 310 Hz pasan de -1 a 0. Eran la única resta en la
+	// zona del cuerpo de voz: quitarla devuelve ese cuerpo sin tocar
+	// ningún otro ajuste de ganancia, y la cadena no cambia de nivel.
+	private val CLARITY_EQ_DB = intArrayOf(0, 0, 0, 0, 0, 3, 1, 0, 0, 0)
 
 	/** Realce HD moderado. No se debe aumentar el brillo solo porque
 	 *  suba la tasa de muestreo: eso no crea detalle en la síntesis
 	 *  y terminaba exagerando siseos y sibilantes. */
 	fun hdAmount(rateHz: Int): Int = when {
-		rateHz >= 48000 -> 35
-		rateHz >= 44100 -> 32
-		rateHz >= 32000 -> 28
 		rateHz >= 22050 -> 24
 		rateHz >= 16000 -> 20
 		else -> 12
@@ -329,18 +329,6 @@ object AudioFx {
 		// Curva de inteligibilidad: despeja suavemente los medios
 		// bajos y realza la zona de consonantes. El EQ del usuario,
 		// que corre después, puede ajustar o revertir estas bandas.
-		// 1.3.3: aire por encima de 11 kHz. Es un segundo excitador sobre
-		// la banda de 6 a 11 kHz: su deformación no lineal genera
-		// armónicos que caen entre 12 y 21 kHz, donde el motor no pone
-		// nada. A 22.050 esos armónicos se plegaban (alias) sobre la
-		// banda audible; a 48.000 existen de verdad. Es aire inventado,
-		// no detalle de la voz.
-		// Solo desde 32 kHz: la banda llega a 11 kHz y por debajo de
-		// 26 kHz de tasa eso queda pegado a Nyquist, donde el filtro se
-		// degenera. A 22.050 el sonido es exactamente el de siempre.
-		private val air: Exciter? = if (hd > 0 && rateHz >= 32000) {
-			Exciter(rateHz, hd * 15 / 100 / 100.0, 6000.0, 11000.0)
-		} else null
 		private val clarity: Peaking? = if (hd > 0) {
 			Peaking(rateHz, CLARITY_EQ_DB)
 		} else null
@@ -365,7 +353,6 @@ object AudioFx {
 			tape == null && sub == null &&
 			tarsosEffects == null && phaserFx == null && phone == null && lowcut == null &&
 			reverb == null && exciter == null && warm == null && clarity == null && hdPresence == null &&
-			air == null &&
 			deess == null && driveFx == null && normFx == null &&
 			bodyBass == null && bodyTop == null && bodyHarmonics == null &&
 			bodyAir == null && boost == 1.0
@@ -395,7 +382,6 @@ object AudioFx {
 			val fPresence = presence
 			val fHdPresence = hdPresence
 			val fExciter = exciter
-			val fAir = air
 			val fDrive = driveFx
 			val fDeess = deess
 			val fGate = noiseGate
@@ -443,7 +429,6 @@ object AudioFx {
 				if (fPresence != null) s = fPresence.run(s)
 				if (fHdPresence != null) s = fHdPresence.run(s)
 				if (fExciter != null) s = fExciter.run(s)
-				if (fAir != null) s = fAir.run(s)
 				if (fDrive != null) s = fDrive.run(s)
 				if (fDeess != null) s = fDeess.run(s)
 				if (fGate != null) s = fGate.run(s)
@@ -898,18 +883,13 @@ object AudioFx {
 
 		/** Excitador de claridad: realza armónicos con saturación
 		 *  suave sobre la banda alta. [mix] de 0 a 1. */
-		private class Exciter(
-			rateHz: Int,
-			private val mix: Double,
-			loHz: Double = 3000.0,
-			hiHz: Double = 7000.0
-		) {
+		private class Exciter(rateHz: Int, private val mix: Double) {
 			// La banda a excitar, de 3 a 7 kHz. Antes era un paso
 			// alto de 4 kHz con el coeficiente invertido, asi que
 			// excitaba desde 638 Hz (mas armónicos en toda la voz) y
 			// ademas con una ganancia de -25 dB: dos fallos, o sea
 			// que no se oia.
-			private val band = Band(rateHz, loHz, hiHz)
+			private val band = Band(rateHz, 3000.0, 7000.0)
 
 			fun run(s: Double): Double {
 				val norm = s / 32768.0

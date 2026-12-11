@@ -439,7 +439,7 @@
 	<string name="update_notification_failed_text">Abra Definições > Atualizações e tente novamente.</string>
 	<string name="action_open">Abrir</string>
 	<string name="action_change">Alterar</string>
-	<string name="sample_rate_hint">A 22.050 Hz mantém-se a voz de banda larga completa e o realce das consoantes adapta-se a cada taxa. 8.000 e 11.025 Hz limitam os agudos. Taxas mais altas não acrescentam detalhe que o motor não gera.</string>
+	<string name="sample_rate_hint">A 22.050 Hz mantém-se a voz de banda larga completa e o realce das consoantes adapta-se a cada taxa. 8.000 e 11.025 Hz limitam os agudos.</string>
 	<string name="about_tarsos_notice">Os efeitos de áudio incluem o TarsosDSP 2.5, de Joren Six, sob GPL-3.0. O programa é distribuído nesses termos, pode ser partilhado de acordo com a licença e é oferecido sem garantia. O código-fonte está disponível no GitHub.</string>
 	<string name="about_tarsos_source">Código-fonte no GitHub</string>
 	<string name="about_tarsos_license_title">Licença Pública Geral GNU versão 3</string>

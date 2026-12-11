@@ -440,7 +440,7 @@
 	<string name="update_notification_failed_text">Ouvrez Paramètres > Mises à jour et réessayez.</string>
 	<string name="action_open">Ouvrir</string>
 	<string name="action_change">Modifier</string>
-	<string name="sample_rate_hint">À 22 050 Hz, la voix large bande est conservée en entier et le renforcement des consonnes s’adapte à chaque fréquence. 8 000 et 11 025 Hz limitent les aigus. Des fréquences plus élevées n’ajoutent aucun détail que le moteur ne produit pas.</string>
+	<string name="sample_rate_hint">À 22 050 Hz, la voix large bande est conservée en entier et le renforcement des consonnes s’adapte à chaque fréquence. 8 000 et 11 025 Hz limitent les aigus.</string>
 	<string name="about_tarsos_notice">Les effets audio incluent TarsosDSP 2.5, de Joren Six, sous GPL-3.0. Le programme est distribué selon ces conditions, peut être partagé conformément à la licence et est fourni sans garantie. Le code source est disponible sur GitHub.</string>
 	<string name="about_tarsos_source">Code source sur GitHub</string>
 	<string name="about_tarsos_license_title">Licence publique générale GNU version 3</string>
