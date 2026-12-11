@@ -78,6 +78,12 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.navigation.compose.NavHost
@@ -160,43 +166,52 @@ fun SettingsScreen(
 			)
 		}
 	) { inset ->
-		NavHost(
-			navController = nav,
-			startDestination = "main",
-			modifier = Modifier.padding(inset)
+		Box(
+			modifier = Modifier
+				.fillMaxSize()
+				.padding(inset)
 		) {
-			composable("main") {
-				MainScreen(onOpen = { nav.navigate(it) })
-			}
-			composable("voz") {
-				VozScreen(state = state, onBack = { nav.popBackStack() })
-			}
-			composable("pron") {
-				PronScreen(state = state, onBack = { nav.popBackStack() })
-			}
-			composable("dict") {
-				DictScreen(state = state, onBack = { nav.popBackStack() })
-			}
-			composable("fx") {
-				FxScreen(state = state, onBack = { nav.popBackStack() })
-			}
-			composable("history") {
-				HistoryScreen(state = state, onBack = { nav.popBackStack() })
-			}
-			composable("backup") {
-				BackupScreen(state = state, onBack = { nav.popBackStack() })
-			}
-			composable("permisos") {
-				PermisosScreen(onBack = { nav.popBackStack() })
-			}
-			composable("diagnostico") {
-				DiagnosticsScreen(state = state, onBack = { nav.popBackStack() })
-			}
-			composable("updates") {
-				UpdatesScreen(updates = updates, onBack = { nav.popBackStack() })
-			}
-			composable("about") {
-				AboutScreen(state = state, onBack = { nav.popBackStack() })
+			// Android TV: al abrir la pantalla y al cambiar de
+			// apartado, el foco arranca en la primera fila.
+			TvInitialFocus(route)
+			NavHost(
+				navController = nav,
+				startDestination = "main",
+				modifier = Modifier.fillMaxSize()
+			) {
+				composable("main") {
+					MainScreen(onOpen = { nav.navigate(it) })
+				}
+				composable("voz") {
+					VozScreen(state = state, onBack = { nav.popBackStack() })
+				}
+				composable("pron") {
+					PronScreen(state = state, onBack = { nav.popBackStack() })
+				}
+				composable("dict") {
+					DictScreen(state = state, onBack = { nav.popBackStack() })
+				}
+				composable("fx") {
+					FxScreen(state = state, onBack = { nav.popBackStack() })
+				}
+				composable("history") {
+					HistoryScreen(state = state, onBack = { nav.popBackStack() })
+				}
+				composable("backup") {
+					BackupScreen(state = state, onBack = { nav.popBackStack() })
+				}
+				composable("permisos") {
+					PermisosScreen(onBack = { nav.popBackStack() })
+				}
+				composable("diagnostico") {
+					DiagnosticsScreen(state = state, onBack = { nav.popBackStack() })
+				}
+				composable("updates") {
+					UpdatesScreen(updates = updates, onBack = { nav.popBackStack() })
+				}
+				composable("about") {
+					AboutScreen(state = state, onBack = { nav.popBackStack() })
+				}
 			}
 		}
 	}
@@ -328,6 +343,7 @@ private fun MainScreen(modifier: Modifier = Modifier, onOpen: (String) -> Unit) 
 					style = MaterialTheme.typography.bodyLarge,
 					modifier = Modifier
 						.fillMaxWidth()
+						.tvFocusHighlight()
 						.clickable(onClickLabel = stringResource(R.string.action_open)) { onOpen(entry.route) }
 						.padding(vertical = 12.dp)
 				)
@@ -406,6 +422,7 @@ private fun CategoryCard(
 	Card(
 		modifier = Modifier
 			.fillMaxWidth()
+			.tvFocusHighlight()
 			.clickable(onClickLabel = stringResource(R.string.action_open), onClick = onClick)
 			.clearAndSetSemantics {
 				contentDescription = "$title. $subtitle"
@@ -3293,6 +3310,7 @@ private fun ChoiceRow(
 		style = MaterialTheme.typography.bodyLarge,
 		modifier = Modifier
 			.fillMaxWidth()
+			.tvFocusHighlight()
 			.clickable(onClickLabel = stringResource(R.string.action_change)) { open = true }
 			.padding(horizontal = 16.dp, vertical = 14.dp)
 			.clearAndSetSemantics {
@@ -3319,6 +3337,7 @@ private fun ChoiceRow(
 						Row(
 							modifier = Modifier
 								.fillMaxWidth()
+								.tvFocusHighlight()
 								.selectable(
 									selected = at == chosen,
 									onClick = {
@@ -3400,6 +3419,18 @@ private fun SliderRow(
 			),
 			modifier = Modifier
 				.fillMaxWidth()
+				// Android TV: izquierda y derecha mueven el valor, y
+				// arriba y abajo siguen cambiando de fila.
+				.tvFocusHighlight()
+				.onPreviewKeyEvent { ev ->
+					if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+					when (ev.key) {
+						Key.DirectionLeft -> { commit(index - 1); true }
+						Key.DirectionRight -> { commit(index + 1); true }
+						else -> false
+					}
+				}
+				.focusable()
 				.semantics {
 					contentDescription = label
 					stateDescription = now
@@ -3418,6 +3449,7 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
 	Row(
 		modifier = Modifier
 			.fillMaxWidth()
+			.tvFocusHighlight()
 			.clickable { onChange(!checked) }
 			.padding(horizontal = 16.dp, vertical = 14.dp)
 			.clearAndSetSemantics {
@@ -3462,6 +3494,7 @@ private fun ValueRow(label: String, value: String, onClick: () -> Unit) {
 		style = MaterialTheme.typography.bodyLarge,
 		modifier = Modifier
 			.fillMaxWidth()
+			.tvFocusHighlight()
 			.clickable(onClickLabel = stringResource(R.string.action_change), onClick = onClick)
 			.padding(horizontal = 16.dp, vertical = 14.dp)
 			.clearAndSetSemantics {
@@ -3479,6 +3512,7 @@ private fun SelectRow(label: String, value: String, checked: Boolean, onToggle: 
 	Row(
 		modifier = Modifier
 			.fillMaxWidth()
+			.tvFocusHighlight()
 			.clickable(onClick = onToggle)
 			.padding(horizontal = 16.dp, vertical = 8.dp)
 			.clearAndSetSemantics {
@@ -3506,6 +3540,7 @@ private fun ActionRow(label: String, onClick: () -> Unit) {
 		style = MaterialTheme.typography.bodyLarge,
 		modifier = Modifier
 			.fillMaxWidth()
+			.tvFocusHighlight()
 			.clickable(onClick = onClick)
 			.padding(horizontal = 16.dp, vertical = 14.dp)
 			.clearAndSetSemantics {

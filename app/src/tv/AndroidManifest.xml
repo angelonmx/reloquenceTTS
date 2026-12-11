@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<!-- Android TV.
+	     Un televisor no tiene pantalla táctil ni "faketouch" (el toque
+	     emulado con el puntero del control), y Google Play filtra por
+	     eso: sin estas dos declaraciones la app no aparece en la tienda
+	     de una tele. `leanback` en false es lo que dice "también corre
+	     en TV"; con true, Play la dejaría solo en TV. -->
+	<uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+	<uses-feature android:name="android.hardware.faketouch" android:required="false" />
+	<uses-feature android:name="android.software.leanback" android:required="false" />
+
+	<!-- El banner de 320x180 con el nombre de la app, que es el punto de
+	     entrada en el lanzador del televisor. -->
+	<application android:banner="@drawable/tv_banner">
+
+		<!-- La misma pantalla de ajustes, alcanzable desde el lanzador de
+		     la tele. No hay una actividad aparte porque todo lo que se
+		     toca en la app está en esta pantalla y una segunda entrada
+		     solo agregaría un paso. -->
+		<activity android:name=".SettingsActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+			</intent-filter>
+		</activity>
+	</application>
+
+</manifest>

@@ -89,7 +89,18 @@ jobs:
           echo "Firma configurada."
 
       - name: Compila edición Full (motor nativo + APKs firmados)
-        run: ./gradlew clean assembleRelease "-Pevvdroid.abis=arm64-v8a,armeabi-v7a"
+        run: ./gradlew clean assembleRelease
+
+      - name: Descarta APKs de una ABI que la forma no usa
+        run: |
+          set -euo pipefail
+          # El flavor de telefono no lleva x86 ni x86_64. Si el
+          # empaquetado dejara un APK vacio de esas ABIs, no tiene que
+          # llegar ni a la release ni al manifiesto.
+          for edition in full lite; do
+            rm -f "dist/$edition/release/"*-phone-x86_64-release.apk "dist/$edition/release/"*-phone-x86-release.apk
+          done
+          ls -l dist/full/release/ dist/lite/release/ 2>/dev/null || true
 
       - name: Verifica los APKs de Full
         run: |
@@ -98,7 +109,7 @@ jobs:
           test -n "$(ls -A dist/full/release/*.apk 2>/dev/null)"
 
       - name: Compila edición Lite (motor nativo + APKs firmados)
-        run: ./gradlew clean assembleRelease "-Pevvdroid.abis=arm64-v8a,armeabi-v7a" "-Pevvdroid.edition=lite"
+        run: ./gradlew clean assembleRelease "-Pevvdroid.edition=lite"
 
       - name: Verifica los APKs de Lite
         run: |
@@ -143,6 +154,13 @@ jobs:
 
             - Full: `com.angelonmx.reloquence`
             - Lite: `com.angelonmx.reloquence.lite`
+
+            Cada edición viene en dos artefactos, separados por forma:
+
+            - `-phone-`: teléfono, arm64-v8a y armeabi-v7a. Pide pantalla táctil.
+            - `-tv-`: Android TV, arm64-v8a, armeabi-v7a y x86_64 (x86_64 para el emulador). No pide táctil, trae banner y entrada en el lanzador de la tele.
+
+            En un teléfono va el de teléfono; en una tele o en el emulador de Android TV, el de televisión.
           draft: false
           prerelease: false
           fail_on_unmatched_files: true
@@ -193,48 +211,58 @@ jobs:
               changelog = json.load(handle)
 
           os.makedirs("updates", exist_ok=True)
+          # 1.4: cada forma publica su propio manifiesto. El de teléfono
+          # conserva el nombre de siempre (full.json, lite.json) y el de
+          # televisión lleva -tv, que es exactamente lo que busca
+          # UpdateChecker.manifestUrl() con BuildConfig.UPDATE_FORM. El
+          # versionCode de la tele va 100.000 arriba, igual que en
+          # app/build.gradle.kts (formCodeTv).
+          form_offsets = {"phone": 0, "tv": 100_000}
           for edition in ("full", "lite"):
               version_name = prop(f"{edition}.versionName")
-              version_code = int(prop(f"{edition}.versionCode"))
+              base_code = int(prop(f"{edition}.versionCode"))
               entries = changelog.get("editions", {}).get(edition, [])
-              entry = next((e for e in entries if e.get("versionCode") == version_code), {})
-              apks = []
-              for path in sorted(glob.glob(f"dist/{edition}/release/*.apk")):
-                  name = os.path.basename(path)
-                  match = re.search(r"-(arm64-v8a|armeabi-v7a|x86_64|x86|universal)-release\.apk$", name)
-                  if not match:
-                      raise SystemExit(f"No se pudo leer la ABI de {name}")
-                  digest = hashlib.sha256()
-                  with open(path, "rb") as handle:
-                      for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-                          digest.update(chunk)
-                  apks.append({
-                      "abi": match.group(1),
-                      "url": f"{base}/{name}",
-                      "sha256": digest.hexdigest(),
-                      "size": os.path.getsize(path),
-                  })
-              if not apks:
-                  raise SystemExit(f"No hay APK de {edition}")
-              manifest = {
-                  "schema": 1,
-                  "applicationId": app_ids[edition],
-                  "edition": edition,
-                  "versionName": version_name,
-                  "versionCode": version_code,
-                  "publishedAt": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
-                  "minSdk": 23,
-                  "notes": entry.get("notes", {}),
-                  "apks": apks,
-              }
-              with open(f"updates/{edition}.json", "w", encoding="utf-8") as handle:
-                  json.dump(manifest, handle, ensure_ascii=False, indent=2)
-                  handle.write("\n")
-              print(f"{edition}: {len(apks)} APK, {version_name} ({version_code})")
+              entry = next((e for e in entries if e.get("versionCode") == base_code), {})
+              for form, offset in form_offsets.items():
+                  apks = []
+                  for path in sorted(glob.glob(f"dist/{edition}/release/*.apk")):
+                      name = os.path.basename(path)
+                      if f"-{form}-" not in name:
+                          continue
+                      match = re.search(r"-(arm64-v8a|armeabi-v7a|x86_64|x86|universal)-release\.apk$", name)
+                      if not match:
+                          raise SystemExit(f"No se pudo leer la ABI de {name}")
+                      digest = hashlib.sha256()
+                      with open(path, "rb") as handle:
+                          for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                              digest.update(chunk)
+                      apks.append({
+                          "abi": match.group(1),
+                          "url": f"{base}/{name}",
+                          "sha256": digest.hexdigest(),
+                          "size": os.path.getsize(path),
+                      })
+                  if not apks:
+                      raise SystemExit(f"No hay APK de {edition} para {form}")
+                  suffix = "" if form == "phone" else f"-{form}"
+                  manifest = {
+                      "schema": 1,
+                      "applicationId": app_ids[edition],
+                      "edition": edition,
+                      "versionName": version_name,
+                      "versionCode": base_code + offset,
+                      "publishedAt": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+                      "minSdk": 23,
+                      "notes": entry.get("notes", {}),
+                      "apks": apks,
+                  }
+                  with open(f"updates/{edition}{suffix}.json", "w", encoding="utf-8") as handle:
+                      json.dump(manifest, handle, ensure_ascii=False, indent=2)
+                      handle.write("\n")
+                  print(f"{edition}{suffix}: {len(apks)} APK, {version_name} ({base_code + offset})")
           PY
-          cat updates/full.json
-          cat updates/lite.json
+          cat updates/*.json
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
-          git add updates/full.json updates/lite.json
+          git add updates
           git commit -m "Actualiza manifiestos updates/ para ${TAG}" || echo "No hubo cambios en los manifiestos"
           git push origin HEAD:main
