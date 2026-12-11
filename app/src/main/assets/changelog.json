@@ -3,6 +3,43 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.3.5",
+        "versionCode": 1305,
+        "date": "2026-12-11",
+        "notes": {
+          "es": [
+            "Se corrige el realce de la 1.3.4: había quedado con más graves y menos presencia de la cuenta. La voz vuelve a sonar como debe."
+          ],
+          "en": [
+            "Fixes the 1.3.4 enhancement: it ended up with more bass and less presence than intended. The voice sounds the way it should again."
+          ],
+          "pt": [
+            "Corrige o realce da 1.3.4: tinha ficado com mais graves e menos presença do que devia. A voz volta a soar como deve."
+          ],
+          "fr": [
+            "Corrige le renforcement de la 1.3.4 : il avait plus de graves et moins de présence que prévu. La voix sonne de nouveau comme elle doit."
+          ],
+          "it": [
+            "Corregge il realce della 1.3.4: era rimasto con più bassi e meno presenza del dovuto. La voce torna a suonare come deve."
+          ],
+          "de": [
+            "Korrigiert die Verstärkung aus 1.3.4: Sie hatte mehr Bass und weniger Präsenz als vorgesehen. Die Stimme klingt wieder so, wie sie soll."
+          ],
+          "pl": [
+            "Poprawia wzmocnienie z 1.3.4: miało więcej dołu i mniej obecności, niż powinno. Głos znów brzmi tak, jak ma."
+          ],
+          "ru": [
+            "Исправляет усиление из 1.3.4: в нём было больше низа и меньше присутствия, чем нужно. Голос снова звучит как должен."
+          ],
+          "tr": [
+            "1.3.4'teki vurguyu düzeltir: olması gerekenden daha fazla bas ve daha az varlık kalmıştı. Ses yeniden olması gerektiği gibi."
+          ],
+          "ja": [
+            "1.3.4の強調を修正しました。低音が強すぎ、明瞭さが足りませんでした。声は本来の音に戻ります。"
+          ]
+        }
+      },
+      {
         "versionName": "1.3.4",
         "versionCode": 1304,
         "date": "2026-12-11",
@@ -587,6 +624,43 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.3.5",
+        "versionCode": 1305,
+        "date": "2026-12-11",
+        "notes": {
+          "es": [
+            "Se corrige el realce de la 1.3.4: había quedado con más graves y menos presencia de la cuenta. La voz vuelve a sonar como debe."
+          ],
+          "en": [
+            "Fixes the 1.3.4 enhancement: it ended up with more bass and less presence than intended. The voice sounds the way it should again."
+          ],
+          "pt": [
+            "Corrige o realce da 1.3.4: tinha ficado com mais graves e menos presença do que devia. A voz volta a soar como deve."
+          ],
+          "fr": [
+            "Corrige le renforcement de la 1.3.4 : il avait plus de graves et moins de présence que prévu. La voix sonne de nouveau comme elle doit."
+          ],
+          "it": [
+            "Corregge il realce della 1.3.4: era rimasto con più bassi e meno presenza del dovuto. La voce torna a suonare come deve."
+          ],
+          "de": [
+            "Korrigiert die Verstärkung aus 1.3.4: Sie hatte mehr Bass und weniger Präsenz als vorgesehen. Die Stimme klingt wieder so, wie sie soll."
+          ],
+          "pl": [
+            "Poprawia wzmocnienie z 1.3.4: miało więcej dołu i mniej obecności, niż powinno. Głos znów brzmi tak, jak ma."
+          ],
+          "ru": [
+            "Исправляет усиление из 1.3.4: в нём было больше низа и меньше присутствия, чем нужно. Голос снова звучит как должен."
+          ],
+          "tr": [
+            "1.3.4'teki vurguyu düzeltir: olması gerekenden daha fazla bas ve daha az varlık kalmıştı. Ses yeniden olması gerektiği gibi."
+          ],
+          "ja": [
+            "1.3.4の強調を修正しました。低音が強すぎ、明瞭さが足りませんでした。声は本来の音に戻ります。"
+          ]
+        }
+      },
       {
         "versionName": "1.3.4",
         "versionCode": 1304,
