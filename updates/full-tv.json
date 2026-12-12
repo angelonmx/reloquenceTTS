@@ -2,80 +2,70 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence",
   "edition": "full",
-  "versionName": "1.3.4",
-  "versionCode": 101304,
-  "publishedAt": "2026-12-11",
+  "versionName": "1.3.5",
+  "versionCode": 101305,
+  "publishedAt": "2026-12-12",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Fuera la casilla de realce HD: el realce va siempre encendido, con el mismo sonido de antes.",
-      "Más cuerpo en la voz: la curva de claridad ya no recorta la zona de 170 y 310 Hz, así que la voz suena con más cuerpo y sigue sin distorsionar.",
-      "Se retiran las tasas de 32.000, 44.100 y 48.000 Hz. Quedan 8.000, 11.025, 16.000 y 22.050 Hz, que es el techo real del motor; quien tuviera una de las retiradas vuelve a 22.050."
+      "Se corrige un fallo de la 1.3.4: la voz salía aguda y acelerada porque el motor sintetizaba a 16.000 Hz y se reproducía a 22.050. El tono vuelve a ser el de siempre.",
+      "El realce vuelve a la curva de la versión de prueba, la que se aprobó de oído."
     ],
     "en": [
-      "The HD enhancement switch is gone: the enhancement is always on, with the same sound as before.",
-      "More body in the voice: the clarity curve no longer cuts the 170 and 310 Hz range, so the voice sounds fuller and still does not distort.",
-      "The 32,000, 44,100 and 48,000 Hz rates are retired. The list keeps 8,000, 11,025, 16,000 and 22,050 Hz, which is the engine's real ceiling; anyone who had one of the retired rates goes back to 22,050."
+      "Fixes a 1.3.4 bug: the voice came out high and fast because the engine synthesised at 16,000 Hz and it was played at 22,050. The pitch is back to normal.",
+      "The enhancement is back to the curve from the test build, the one approved by ear."
     ],
     "pt": [
-      "A opção de realce HD desaparece: o realce fica sempre ligado, com o mesmo som de antes.",
-      "Mais corpo na voz: a curva de clareza já não corta a zona de 170 e 310 Hz, por isso a voz soa com mais corpo e continua sem distorcer.",
-      "As taxas de 32.000, 44.100 e 48.000 Hz saem. Ficam 8.000, 11.025, 16.000 e 22.050 Hz, que é o teto real do motor; quem tivesse uma das retiradas volta a 22.050."
+      "Corrige um erro da 1.3.4: a voz saía aguda e acelerada porque o motor sintetizava a 16.000 Hz e era reproduzido a 22.050. O tom volta ao normal.",
+      "O realce volta à curva da versão de teste, a que foi aprovada de ouvido."
     ],
     "fr": [
-      "Le réglage de renforcement HD disparaît : le renforcement est toujours actif, avec le même son qu'avant.",
-      "Plus de corps dans la voix : la courbe de clarté ne coupe plus la zone de 170 et 310 Hz, donc la voix a plus de corps et ne distord toujours pas.",
-      "Les fréquences de 32 000, 44 100 et 48 000 Hz sont retirées. Il reste 8 000, 11 025, 16 000 et 22 050 Hz, le plafond réel du moteur ; ceux qui en avaient une reviennent à 22 050."
+      "Corrige un défaut de la 1.3.4 : la voix sortait aiguë et accélérée parce que le moteur synthétisait à 16 000 Hz et la lecture se faisait à 22 050. Le ton est revenu à la normale.",
+      "Le renforcement revient à la courbe de la version de test, celle validée à l'oreille."
     ],
     "it": [
-      "L'interruttore del realce HD sparisce: il realce è sempre attivo, con lo stesso suono di prima.",
-      "Più corpo nella voce: la curva di chiarezza non taglia più la zona di 170 e 310 Hz, quindi la voce ha più corpo e continua a non distorcere.",
-      "Le frequenze di 32.000, 44.100 e 48.000 Hz vengono ritirate. Restano 8.000, 11.025, 16.000 e 22.050 Hz, il tetto reale del motore; chi ne aveva una torna a 22.050."
+      "Corregge un difetto della 1.3.4: la voce usciva acuta e accelerata perché il motore sintetizzava a 16.000 Hz e veniva riprodotta a 22.050. Il tono torna normale.",
+      "Il realce torna alla curva della versione di prova, quella approvata a orecchio."
     ],
     "de": [
-      "Der Schalter für die HD-Verstärkung ist weg: die Verstärkung ist immer an, mit demselben Klang wie vorher.",
-      "Mehr Körper in der Stimme: die Klarheitskurve senkt den Bereich um 170 und 310 Hz nicht mehr ab, die Stimme klingt voller und verzerrt weiterhin nicht.",
-      "Die Raten 32.000, 44.100 und 48.000 Hz entfallen. Es bleiben 8.000, 11.025, 16.000 und 22.050 Hz, die echte Obergrenze der Engine; wer eine der entfallenen hatte, landet wieder bei 22.050."
+      "Behebt einen Fehler in 1.3.4: Die Stimme kam hoch und schnell heraus, weil die Engine mit 16.000 Hz synthetisierte und mit 22.050 Hz abgespielt wurde. Die Tonhöhe ist wieder normal.",
+      "Die Verstärkung kehrt zur Kurve der Testversion zurück, der nach Gehör bestätigten."
     ],
     "pl": [
-      "Przełącznik wzmocnienia HD znika: wzmocnienie jest zawsze włączone, z tym samym dźwiękiem co wcześniej.",
-      "Więcej ciała w głosie: krzywa klarowności nie ścina już pasma 170 i 310 Hz, więc głos brzmi pełniej i nadal nie zniekształca.",
-      "Częstotliwości 32 000, 44 100 i 48 000 Hz zostają wycofane. Zostają 8 000, 11 025, 16 000 i 22 050 Hz, czyli prawdziwy sufit silnika; kto miał jedną z wycofanych, wraca do 22 050."
+      "Poprawia błąd z 1.3.4: głos wychodził wysoki i przyspieszony, bo silnik syntezował z 16 000 Hz, a odtwarzanie szło z 22 050. Wysokość dźwięku wraca do normy.",
+      "Wzmocnienie wraca do krzywej z wersji testowej, tej zatwierdzonej na słuch."
     ],
     "ru": [
-      "Переключатель усиления HD убран: усиление всегда включено, звук тот же, что и раньше.",
-      "Больше тела в голосе: кривая ясности больше не срезает диапазон 170 и 310 Гц, поэтому голос звучит полнее и по-прежнему не искажается.",
-      "Частоты 32 000, 44 100 и 48 000 Гц убраны. Остаются 8 000, 11 025, 16 000 и 22 050 Гц, настоящий предел движка; у кого была одна из убранных, вернётся на 22 050."
+      "Исправляет ошибку 1.3.4: голос звучал высоко и ускоренно, потому что движок синтезировал на 16 000 Гц, а воспроизведение шло на 22 050. Тон снова обычный.",
+      "Усиление возвращается к кривой из тестовой версии, той, что одобрили на слух."
     ],
     "tr": [
-      "HD vurgu anahtarı kalktı: vurgu her zaman açık, ses eskisiyle aynı.",
-      "Seste daha fazla gövde: netlik eğrisi artık 170 ve 310 Hz bölgesini kesmiyor, ses daha dolgun duyuluyor ve yine bozulmuyor.",
-      "32.000, 44.100 ve 48.000 Hz hızları kaldırıldı. 8.000, 11.025, 16.000 ve 22.050 Hz kalıyor; bu, motorun gerçek tavanı. Kaldırılanlardan birini seçmiş olanlar 22.050'ye döner."
+      "1.3.4'teki bir hatayı düzeltir: motor 16.000 Hz'de sentezleyip 22.050 Hz'de çalındığı için ses tiz ve hızlı çıkıyordu. Ton yeniden normal.",
+      "Vurgu, kulakla onaylanan test sürümünün eğrisine dönüyor."
     ],
     "ja": [
-      "HD強調のスイッチを廃止しました。強調は常に有効で、音はこれまでと同じです。",
-      "声に厚みを加えました。明瞭度のカーブが170Hzと310Hz帯を削らなくなったので、声はより豊かに聞こえ、ひずみも出ません。",
-      "32,000Hz、44,100Hz、48,000Hzを廃止しました。8,000Hz、11,025Hz、16,000Hz、22,050Hzが残り、22,050Hzがエンジンの実際の上限です。廃止された値を選んでいた場合は22,050Hzに戻ります。"
+      "1.3.4の不具合を修正しました。エンジンが16,000Hzで合成し、22,050Hzで再生していたため、声が高く速くなっていました。音の高さが元に戻ります。",
+      "強調は、耳で確認したテスト版のカーブに戻ります。"
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.4/reloquence-full-1.3.4-1304-tv-arm64-v8a-release.apk",
-      "sha256": "55dce51686fdf33ff12bcf36454ba8df5a25de2d6c31400af2aeabdafbab1ec2",
-      "size": 26877342
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.5/reloquence-full-1.3.5-1305-tv-arm64-v8a-release.apk",
+      "sha256": "44e5f37b6e76191fa4bbaea25aa28d7cfc0a22d365753023c9a0429d687ceb4c",
+      "size": 26879794
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.4/reloquence-full-1.3.4-1304-tv-armeabi-v7a-release.apk",
-      "sha256": "79bf2778014306a5997274c77ce0ee0f6ce21a48cb29c57fee96a350860d066a",
-      "size": 23783711
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.5/reloquence-full-1.3.5-1305-tv-armeabi-v7a-release.apk",
+      "sha256": "304f28bbc8692fe2552ca05cdfb51b683353826cc963ae4be93e41b93cbe0b2b",
+      "size": 23786160
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.4/reloquence-full-1.3.4-1304-tv-universal-release.apk",
-      "sha256": "d07e7c5758a7834d9103463c4fcbc8d2aa3ec1f274f04055de3653ebb2cee3b1",
-      "size": 45471726
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.5/reloquence-full-1.3.5-1305-tv-universal-release.apk",
+      "sha256": "c82780a3587ce85fc94efaa876bb70ac5b4be23526d7d5c46185889276334f31",
+      "size": 45474178
     }
   ]
 }
