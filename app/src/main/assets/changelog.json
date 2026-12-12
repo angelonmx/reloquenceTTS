@@ -3,6 +3,53 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.3.5",
+        "versionCode": 1305,
+        "date": "2026-12-11",
+        "notes": {
+          "es": [
+            "Se corrige un fallo de la 1.3.4: la voz salía aguda y acelerada porque el motor sintetizaba a 16.000 Hz y se reproducía a 22.050. El tono vuelve a ser el de siempre.",
+            "El realce vuelve a la curva de la versión de prueba, la que se aprobó de oído."
+          ],
+          "en": [
+            "Fixes a 1.3.4 bug: the voice came out high and fast because the engine synthesised at 16,000 Hz and it was played at 22,050. The pitch is back to normal.",
+            "The enhancement is back to the curve from the test build, the one approved by ear."
+          ],
+          "pt": [
+            "Corrige um erro da 1.3.4: a voz saía aguda e acelerada porque o motor sintetizava a 16.000 Hz e era reproduzido a 22.050. O tom volta ao normal.",
+            "O realce volta à curva da versão de teste, a que foi aprovada de ouvido."
+          ],
+          "fr": [
+            "Corrige un défaut de la 1.3.4 : la voix sortait aiguë et accélérée parce que le moteur synthétisait à 16 000 Hz et la lecture se faisait à 22 050. Le ton est revenu à la normale.",
+            "Le renforcement revient à la courbe de la version de test, celle validée à l'oreille."
+          ],
+          "it": [
+            "Corregge un difetto della 1.3.4: la voce usciva acuta e accelerata perché il motore sintetizzava a 16.000 Hz e veniva riprodotta a 22.050. Il tono torna normale.",
+            "Il realce torna alla curva della versione di prova, quella approvata a orecchio."
+          ],
+          "de": [
+            "Behebt einen Fehler in 1.3.4: Die Stimme kam hoch und schnell heraus, weil die Engine mit 16.000 Hz synthetisierte und mit 22.050 Hz abgespielt wurde. Die Tonhöhe ist wieder normal.",
+            "Die Verstärkung kehrt zur Kurve der Testversion zurück, der nach Gehör bestätigten."
+          ],
+          "pl": [
+            "Poprawia błąd z 1.3.4: głos wychodził wysoki i przyspieszony, bo silnik syntezował z 16 000 Hz, a odtwarzanie szło z 22 050. Wysokość dźwięku wraca do normy.",
+            "Wzmocnienie wraca do krzywej z wersji testowej, tej zatwierdzonej na słuch."
+          ],
+          "ru": [
+            "Исправляет ошибку 1.3.4: голос звучал высоко и ускоренно, потому что движок синтезировал на 16 000 Гц, а воспроизведение шло на 22 050. Тон снова обычный.",
+            "Усиление возвращается к кривой из тестовой версии, той, что одобрили на слух."
+          ],
+          "tr": [
+            "1.3.4'teki bir hatayı düzeltir: motor 16.000 Hz'de sentezleyip 22.050 Hz'de çalındığı için ses tiz ve hızlı çıkıyordu. Ton yeniden normal.",
+            "Vurgu, kulakla onaylanan test sürümünün eğrisine dönüyor."
+          ],
+          "ja": [
+            "1.3.4の不具合を修正しました。エンジンが16,000Hzで合成し、22,050Hzで再生していたため、声が高く速くなっていました。音の高さが元に戻ります。",
+            "強調は、耳で確認したテスト版のカーブに戻ります。"
+          ]
+        }
+      },
+      {
         "versionName": "1.3.4",
         "versionCode": 1304,
         "date": "2026-12-11",
@@ -587,6 +634,53 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.3.5",
+        "versionCode": 1305,
+        "date": "2026-12-11",
+        "notes": {
+          "es": [
+            "Se corrige un fallo de la 1.3.4: la voz salía aguda y acelerada porque el motor sintetizaba a 16.000 Hz y se reproducía a 22.050. El tono vuelve a ser el de siempre.",
+            "El realce vuelve a la curva de la versión de prueba, la que se aprobó de oído."
+          ],
+          "en": [
+            "Fixes a 1.3.4 bug: the voice came out high and fast because the engine synthesised at 16,000 Hz and it was played at 22,050. The pitch is back to normal.",
+            "The enhancement is back to the curve from the test build, the one approved by ear."
+          ],
+          "pt": [
+            "Corrige um erro da 1.3.4: a voz saía aguda e acelerada porque o motor sintetizava a 16.000 Hz e era reproduzido a 22.050. O tom volta ao normal.",
+            "O realce volta à curva da versão de teste, a que foi aprovada de ouvido."
+          ],
+          "fr": [
+            "Corrige un défaut de la 1.3.4 : la voix sortait aiguë et accélérée parce que le moteur synthétisait à 16 000 Hz et la lecture se faisait à 22 050. Le ton est revenu à la normale.",
+            "Le renforcement revient à la courbe de la version de test, celle validée à l'oreille."
+          ],
+          "it": [
+            "Corregge un difetto della 1.3.4: la voce usciva acuta e accelerata perché il motore sintetizzava a 16.000 Hz e veniva riprodotta a 22.050. Il tono torna normale.",
+            "Il realce torna alla curva della versione di prova, quella approvata a orecchio."
+          ],
+          "de": [
+            "Behebt einen Fehler in 1.3.4: Die Stimme kam hoch und schnell heraus, weil die Engine mit 16.000 Hz synthetisierte und mit 22.050 Hz abgespielt wurde. Die Tonhöhe ist wieder normal.",
+            "Die Verstärkung kehrt zur Kurve der Testversion zurück, der nach Gehör bestätigten."
+          ],
+          "pl": [
+            "Poprawia błąd z 1.3.4: głos wychodził wysoki i przyspieszony, bo silnik syntezował z 16 000 Hz, a odtwarzanie szło z 22 050. Wysokość dźwięku wraca do normy.",
+            "Wzmocnienie wraca do krzywej z wersji testowej, tej zatwierdzonej na słuch."
+          ],
+          "ru": [
+            "Исправляет ошибку 1.3.4: голос звучал высоко и ускоренно, потому что движок синтезировал на 16 000 Гц, а воспроизведение шло на 22 050. Тон снова обычный.",
+            "Усиление возвращается к кривой из тестовой версии, той, что одобрили на слух."
+          ],
+          "tr": [
+            "1.3.4'teki bir hatayı düzeltir: motor 16.000 Hz'de sentezleyip 22.050 Hz'de çalındığı için ses tiz ve hızlı çıkıyordu. Ton yeniden normal.",
+            "Vurgu, kulakla onaylanan test sürümünün eğrisine dönüyor."
+          ],
+          "ja": [
+            "1.3.4の不具合を修正しました。エンジンが16,000Hzで合成し、22,050Hzで再生していたため、声が高く速くなっていました。音の高さが元に戻ります。",
+            "強調は、耳で確認したテスト版のカーブに戻ります。"
+          ]
+        }
+      },
       {
         "versionName": "1.3.4",
         "versionCode": 1304,

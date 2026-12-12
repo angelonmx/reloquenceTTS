@@ -167,10 +167,14 @@ object AudioFx {
 	// 16 kHz quedan siempre sobre Nyquist y se saltan (ver [Peaking]).
 	// Quedan en cero para no dejar código esperando algo que ya no puede
 	// pasar.
-	// 1.3.4: 170 y 310 Hz pasan de -1 a 0. Eran la única resta en la
-	// zona del cuerpo de voz: quitarla devuelve ese cuerpo sin tocar
-	// ningún otro ajuste de ganancia, y la cadena no cambia de nivel.
-	private val CLARITY_EQ_DB = intArrayOf(0, 0, 0, 0, 0, 3, 1, 0, 0, 0)
+	// 1.3.5: vuelve la curva que el autor aprobó de oído en la versión
+	// de prueba. La 1.3.4 la había dejado en 0 en 170 y 310 Hz y en +1
+	// en 6 kHz, o sea con más graves y menos presencia de la cuenta: con
+	// Q de 1 las dos bandas graves se solapan y suman cerca de 2 dB en
+	// la zona donde vive la fundamental de la voz, y eso sonaba
+	// embarrado. Las de 12, 14 y 16 kHz quedan en cero porque a 22.050
+	// Hz se saltan por Nyquist y no se oyen.
+	private val CLARITY_EQ_DB = intArrayOf(0, -1, -1, 0, 0, 3, 2, 0, 0, 0)
 
 	/** Realce HD moderado. No se debe aumentar el brillo solo porque
 	 *  suba la tasa de muestreo: eso no crea detalle en la síntesis

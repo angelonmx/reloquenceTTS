@@ -184,11 +184,17 @@ object Eci {
 	 *  como opción, que es lo que el autor pidió probar. */
 	const val DEFAULT_SAMPLE_RATE = 22050
 
-	// 1.3.4: fuera 32.000, 44.100 y 48.000. El motor sintetiza hasta
-	// 11.025 Hz y la banda ancha hasta 22.050: por encima de eso no hay
-	// nada que ganar, solo remuestreo. Se quedan las que el motor usa de
-	// verdad, con 22.050 como techo y valor por defecto.
-	val SAMPLE_RATES = intArrayOf(8000, 11025, 16000, 22050)
+	// 1.3.5: fuera 32.000, 44.100 y 48.000, pero **en el orden del
+	// motor**. Esta lista no es una lista de opciones: el número que se
+	// manda con PARAM_SAMPLE_RATE es la posición aquí, y el motor lo lee
+	// con su propia tabla, `ev_rateByCode` en
+	// native/openevv/src/eci/api/eci_env.c: 8000, 11025, 22050, 16000,
+	// 32000, 44100, 48000. Por eso 22.050 va en la posición 2 y 16.000
+	// en la 3, y por eso no se ordena: en la 1.3.4 se ordenó y el motor
+	// sintetizaba a 16.000 mientras se reproducía a 22.050, así que la
+	// voz salía aguda. La pantalla la ordena aparte, en
+	// `SettingsModel.RATES`, que es solo presentación.
+	val SAMPLE_RATES = intArrayOf(8000, 11025, 22050, 16000)
 
 	fun sampleRateHz(index: Int): Int =
 		SAMPLE_RATES.getOrElse(index) { DEFAULT_SAMPLE_RATE }
