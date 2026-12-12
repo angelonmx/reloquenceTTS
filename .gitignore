@@ -6,6 +6,8 @@ build/
 # Android
 local.properties
 *.apk
+# 1.3.5: los archivos de firma que apksigner deja al lado del APK.
+*.idsig
 *.aab
 *.ap_
 *.dex
