@@ -470,7 +470,23 @@ class SettingsModel(private val app: Application) : ViewModel() {
 		rebuildListed()
 	}
 
-	val gender: Int get() = shape[Eci.VOICE_GENDER] ?: 0
+	/**
+	 * El género que la pantalla enseña: lo que el usuario eligió y, si
+	 * no eligió nada, el de la voz.
+	 *
+	 * 1.3.6: antes caía en 0 a secas, así que sin tocar nada Shelley,
+	 * Bobby, Sandy y Grandma se anunciaban como hombre. El motor nunca
+	 * las habló así (el plan ya usa el género del preset), pero la
+	 * pantalla decía otra cosa. Ahora cae al mismo sitio que los demás
+	 * parámetros: el preset de la voz elegida, leído del motor, y 0 solo
+	 * si el motor aún no abrió.
+	 */
+	val gender: Int
+		get() = shape[Eci.VOICE_GENDER]
+			?: VoicePlan.defaultValue(
+				Eci.VOICE_GENDER,
+				preview?.presetShape(voice) ?: emptyMap()
+			)
 
 	init {
 		// 4.3: la pantalla se apunta a los cambios de los ajustes. Va

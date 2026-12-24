@@ -3,6 +3,43 @@
   "editions": {
     "full": [
       {
+        "versionName": "1.3.6",
+        "versionCode": 1306,
+        "date": "2026-12-24",
+        "notes": {
+          "es": [
+            "El género de la voz ahora sale de la propia voz. Antes, si no se elegía a mano, todas se anunciaban como hombre, incluidas Shelley, Bobby, Sandy y Grandma."
+          ],
+          "en": [
+            "The voice's gender now comes from the voice itself. Before, unless it was chosen by hand, every voice was announced as male, Shelley, Bobby, Sandy and Grandma included."
+          ],
+          "pt": [
+            "O gênero da voz agora vem da própria voz. Antes, sem escolhê-lo à mão, todas se anunciavam como homem, incluindo Shelley, Bobby, Sandy e Grandma."
+          ],
+          "fr": [
+            "Le genre de la voix vient maintenant de la voix elle-même. Avant, sans le choisir à la main, toutes s'annonçaient comme homme, y compris Shelley, Bobby, Sandy et Grandma."
+          ],
+          "it": [
+            "Il genere della voce ora viene dalla voce stessa. Prima, se non si sceglieva a mano, tutte si annunciavano come uomo, comprese Shelley, Bobby, Sandy e Grandma."
+          ],
+          "de": [
+            "Das Geschlecht der Stimme kommt jetzt von der Stimme selbst. Vorher wurden ohne eigene Auswahl alle als männlich angesagt, auch Shelley, Bobby, Sandy und Grandma."
+          ],
+          "pl": [
+            "Płeć głosu pochodzi teraz z samego głosu. Wcześniej, bez ręcznego wyboru, każdy głos był zapowiadany jako męski, także Shelley, Bobby, Sandy i Grandma."
+          ],
+          "ru": [
+            "Пол голоса теперь берётся из самого голоса. Раньше, если не выбрать вручную, все голоса объявлялись мужскими, включая Shelley, Bobby, Sandy и Grandma."
+          ],
+          "ja": [
+            "声の性別が声そのものから決まるようになりました。これまでは手動で選ばない限り、Shelley、Bobby、Sandy、Grandma も含めてすべて男性として扱われていました。"
+          ],
+          "tr": [
+            "Sesin cinsiyeti artık sesin kendisinden geliyor. Önceden elle seçilmediğinde Shelley, Bobby, Sandy ve Grandma dahil tüm sesler erkek olarak bildiriliyordu."
+          ]
+        }
+      },
+      {
         "versionName": "1.3.5",
         "versionCode": 1305,
         "date": "2026-12-11",
@@ -634,6 +671,43 @@
       }
     ],
     "lite": [
+      {
+        "versionName": "1.3.6",
+        "versionCode": 1306,
+        "date": "2026-12-24",
+        "notes": {
+          "es": [
+            "El género de la voz ahora sale de la propia voz. Antes, si no se elegía a mano, todas se anunciaban como hombre, incluidas Shelley, Bobby, Sandy y Grandma."
+          ],
+          "en": [
+            "The voice's gender now comes from the voice itself. Before, unless it was chosen by hand, every voice was announced as male, Shelley, Bobby, Sandy and Grandma included."
+          ],
+          "pt": [
+            "O gênero da voz agora vem da própria voz. Antes, sem escolhê-lo à mão, todas se anunciavam como homem, incluindo Shelley, Bobby, Sandy e Grandma."
+          ],
+          "fr": [
+            "Le genre de la voix vient maintenant de la voix elle-même. Avant, sans le choisir à la main, toutes s'annonçaient comme homme, y compris Shelley, Bobby, Sandy et Grandma."
+          ],
+          "it": [
+            "Il genere della voce ora viene dalla voce stessa. Prima, se non si sceglieva a mano, tutte si annunciavano come uomo, comprese Shelley, Bobby, Sandy e Grandma."
+          ],
+          "de": [
+            "Das Geschlecht der Stimme kommt jetzt von der Stimme selbst. Vorher wurden ohne eigene Auswahl alle als männlich angesagt, auch Shelley, Bobby, Sandy und Grandma."
+          ],
+          "pl": [
+            "Płeć głosu pochodzi teraz z samego głosu. Wcześniej, bez ręcznego wyboru, każdy głos był zapowiadany jako męski, także Shelley, Bobby, Sandy i Grandma."
+          ],
+          "ru": [
+            "Пол голоса теперь берётся из самого голоса. Раньше, если не выбрать вручную, все голоса объявлялись мужскими, включая Shelley, Bobby, Sandy и Grandma."
+          ],
+          "ja": [
+            "声の性別が声そのものから決まるようになりました。これまでは手動で選ばない限り、Shelley、Bobby、Sandy、Grandma も含めてすべて男性として扱われていました。"
+          ],
+          "tr": [
+            "Sesin cinsiyeti artık sesin kendisinden geliyor. Önceden elle seçilmediğinde Shelley, Bobby, Sandy ve Grandma dahil tüm sesler erkek olarak bildiriliyordu."
+          ]
+        }
+      },
       {
         "versionName": "1.3.5",
         "versionCode": 1305,
