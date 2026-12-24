@@ -2,70 +2,60 @@
   "schema": 1,
   "applicationId": "com.angelonmx.reloquence",
   "edition": "full",
-  "versionName": "1.3.5",
-  "versionCode": 1305,
-  "publishedAt": "2026-12-12",
+  "versionName": "1.3.6",
+  "versionCode": 1306,
+  "publishedAt": "2026-12-24",
   "minSdk": 23,
   "notes": {
     "es": [
-      "Se corrige un fallo de la 1.3.4: la voz salía aguda y acelerada porque el motor sintetizaba a 16.000 Hz y se reproducía a 22.050. El tono vuelve a ser el de siempre.",
-      "El realce vuelve a la curva de la versión de prueba, la que se aprobó de oído."
+      "El género de la voz ahora sale de la propia voz. Antes, si no se elegía a mano, todas se anunciaban como hombre, incluidas Shelley, Bobby, Sandy y Grandma."
     ],
     "en": [
-      "Fixes a 1.3.4 bug: the voice came out high and fast because the engine synthesised at 16,000 Hz and it was played at 22,050. The pitch is back to normal.",
-      "The enhancement is back to the curve from the test build, the one approved by ear."
+      "The voice's gender now comes from the voice itself. Before, unless it was chosen by hand, every voice was announced as male, Shelley, Bobby, Sandy and Grandma included."
     ],
     "pt": [
-      "Corrige um erro da 1.3.4: a voz saía aguda e acelerada porque o motor sintetizava a 16.000 Hz e era reproduzido a 22.050. O tom volta ao normal.",
-      "O realce volta à curva da versão de teste, a que foi aprovada de ouvido."
+      "O gênero da voz agora vem da própria voz. Antes, sem escolhê-lo à mão, todas se anunciavam como homem, incluindo Shelley, Bobby, Sandy e Grandma."
     ],
     "fr": [
-      "Corrige un défaut de la 1.3.4 : la voix sortait aiguë et accélérée parce que le moteur synthétisait à 16 000 Hz et la lecture se faisait à 22 050. Le ton est revenu à la normale.",
-      "Le renforcement revient à la courbe de la version de test, celle validée à l'oreille."
+      "Le genre de la voix vient maintenant de la voix elle-même. Avant, sans le choisir à la main, toutes s'annonçaient comme homme, y compris Shelley, Bobby, Sandy et Grandma."
     ],
     "it": [
-      "Corregge un difetto della 1.3.4: la voce usciva acuta e accelerata perché il motore sintetizzava a 16.000 Hz e veniva riprodotta a 22.050. Il tono torna normale.",
-      "Il realce torna alla curva della versione di prova, quella approvata a orecchio."
+      "Il genere della voce ora viene dalla voce stessa. Prima, se non si sceglieva a mano, tutte si annunciavano come uomo, comprese Shelley, Bobby, Sandy e Grandma."
     ],
     "de": [
-      "Behebt einen Fehler in 1.3.4: Die Stimme kam hoch und schnell heraus, weil die Engine mit 16.000 Hz synthetisierte und mit 22.050 Hz abgespielt wurde. Die Tonhöhe ist wieder normal.",
-      "Die Verstärkung kehrt zur Kurve der Testversion zurück, der nach Gehör bestätigten."
+      "Das Geschlecht der Stimme kommt jetzt von der Stimme selbst. Vorher wurden ohne eigene Auswahl alle als männlich angesagt, auch Shelley, Bobby, Sandy und Grandma."
     ],
     "pl": [
-      "Poprawia błąd z 1.3.4: głos wychodził wysoki i przyspieszony, bo silnik syntezował z 16 000 Hz, a odtwarzanie szło z 22 050. Wysokość dźwięku wraca do normy.",
-      "Wzmocnienie wraca do krzywej z wersji testowej, tej zatwierdzonej na słuch."
+      "Płeć głosu pochodzi teraz z samego głosu. Wcześniej, bez ręcznego wyboru, każdy głos był zapowiadany jako męski, także Shelley, Bobby, Sandy i Grandma."
     ],
     "ru": [
-      "Исправляет ошибку 1.3.4: голос звучал высоко и ускоренно, потому что движок синтезировал на 16 000 Гц, а воспроизведение шло на 22 050. Тон снова обычный.",
-      "Усиление возвращается к кривой из тестовой версии, той, что одобрили на слух."
-    ],
-    "tr": [
-      "1.3.4'teki bir hatayı düzeltir: motor 16.000 Hz'de sentezleyip 22.050 Hz'de çalındığı için ses tiz ve hızlı çıkıyordu. Ton yeniden normal.",
-      "Vurgu, kulakla onaylanan test sürümünün eğrisine dönüyor."
+      "Пол голоса теперь берётся из самого голоса. Раньше, если не выбрать вручную, все голоса объявлялись мужскими, включая Shelley, Bobby, Sandy и Grandma."
     ],
     "ja": [
-      "1.3.4の不具合を修正しました。エンジンが16,000Hzで合成し、22,050Hzで再生していたため、声が高く速くなっていました。音の高さが元に戻ります。",
-      "強調は、耳で確認したテスト版のカーブに戻ります。"
+      "声の性別が声そのものから決まるようになりました。これまでは手動で選ばない限り、Shelley、Bobby、Sandy、Grandma も含めてすべて男性として扱われていました。"
+    ],
+    "tr": [
+      "Sesin cinsiyeti artık sesin kendisinden geliyor. Önceden elle seçilmediğinde Shelley, Bobby, Sandy ve Grandma dahil tüm sesler erkek olarak bildiriliyordu."
     ]
   },
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.5/reloquence-full-1.3.5-1305-phone-arm64-v8a-release.apk",
-      "sha256": "18b55596a7737ef9ec7ac9e1d93346b1f041ece8b6c1254294ad30b79a3abd4a",
-      "size": 26873410
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.6/reloquence-full-1.3.6-1306-phone-arm64-v8a-release.apk",
+      "sha256": "f88d97cfd86bce1af6bdd97c30ee1182a453ffd674701db1f798d06f55a9168d",
+      "size": 26875153
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.5/reloquence-full-1.3.5-1305-phone-armeabi-v7a-release.apk",
-      "sha256": "034b78e32bc245a5e6e45e8d730f87eb4fac4f93b2509be141e5143c9429ced1",
-      "size": 23779772
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.6/reloquence-full-1.3.6-1306-phone-armeabi-v7a-release.apk",
+      "sha256": "32708e77f1d2a1e4470db62f56686778ef10308192e9ca102e49b72fbb175600",
+      "size": 23781517
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.5/reloquence-full-1.3.5-1305-phone-universal-release.apk",
-      "sha256": "c743598cb0b43ba94a51ddbeefec6c34adf0a047233a206e136dfeab7e843bc2",
-      "size": 45467801
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.6/reloquence-full-1.3.6-1306-phone-universal-release.apk",
+      "sha256": "1f032165cad74b262a0947778d93363b9921c4a97114d1e7931c33a49d106023",
+      "size": 45469540
     }
   ]
 }
