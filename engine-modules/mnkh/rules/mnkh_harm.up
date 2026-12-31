@@ -1,0 +1,54 @@
+# The harmony class of a word, read off its first vowel.
+#
+# Khalkha words are all one class: the first vowel settles it and every later
+# vowel agrees. The letters cannot see across the consonants between them, so
+# the question is asked of the whole word instead, and this answers it: scan
+# from the start of the word to the first vowel, and say whether it is a front
+# one. и is neutral and passes the class on, so it is stepped over like a
+# consonant.
+rule mnkh_first_vowel_front takes 2 from it_phone.obj
+  bare
+  afresh
+  call ZZfence_null
+  call lpta_loadp arg 1
+  call setscan_nof_r 1
+  if answer is not 0
+    go to back
+  end
+place loop
+  call test_string_s 1 1 sym fr_e
+  if answer is 0
+    go to front
+  end
+  call test_string_s 1 1 sym fr_y
+  if answer is 0
+    go to front
+  end
+  call test_string_s 1 1 sym fr_q
+  if answer is 0
+    go to front
+  end
+  call test_string_s 1 1 sym fr_a
+  if answer is 0
+    go to back
+  end
+  call test_string_s 1 1 sym fr_o
+  if answer is 0
+    go to back
+  end
+  call test_string_s 1 1 sym fr_u
+  if answer is 0
+    go to back
+  end
+  call advance_tok
+  if answer is not 0
+    go to back
+  end
+  go to loop
+place front
+  call fence 1 sym fence_03
+  answer 0
+place back
+  call fence 1 sym fence_03
+  answer 1
+end

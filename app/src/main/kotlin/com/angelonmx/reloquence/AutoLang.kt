@@ -46,12 +46,14 @@ object AutoLang {
 	 *  "spa". Sin esta tabla nada casa y nada cambia nunca. */
 	private val TO_ISO3 = mapOf(
 		"en" to "eng", "es" to "spa", "fr" to "fra", "de" to "deu", "it" to "ita",
-		"fi" to "fin", "pt" to "por"
+		"fi" to "fin", "pt" to "por",
+		// Etapa 1 del mongol: el detector lo llama "mn" y el motor "mon".
+		"mn" to "mon"
 	)
 
 	private val TO_ISO1 = mapOf(
 		"eng" to "en", "spa" to "es", "fra" to "fr", "deu" to "de", "ita" to "it",
-		"fin" to "fi", "por" to "pt"
+		"fin" to "fi", "por" to "pt", "mon" to "mn"
 	)
 
 	/**

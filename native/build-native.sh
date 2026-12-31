@@ -84,6 +84,21 @@ for patch in "$here"/patches/*.patch; do
 	echo "applied $(basename "$patch")"
 done
 
+# The engine's own language modules come from upstream and stay there. A module
+# that is ours -- the Mongolian one, so far -- lives in engine-modules/ here and
+# is laid into the engine by its own script, the way the patches above are.
+#
+# Only the modules this build actually compiles are laid down: the Lite edition
+# carries neither this one nor any other, and copying it there would be work
+# with nothing to show for it.
+for d in "$root"/engine-modules/*/; do
+	[ -d "$d" ] || continue
+	tag=$(basename "$d")
+	case " $LANGS " in
+		*" lang/$tag "*) bash "$here/sync-engine-modules.sh" "lang/$tag" ;;
+	esac
+done
+
 # Every directory the engine's headers sit in, the same set its Makefile builds
 # its own include path from. They stay relative because the link below runs
 # from the engine's own directory.

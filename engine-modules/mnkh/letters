@@ -1,0 +1,99 @@
+# Mongolian letter-to-sound, over the Latin letters the Cyrillic arrives as
+# (mnkh.codepoints maps each Cyrillic letter onto one of these).
+#
+# Etapa 1: un brazo por letra. Las vocales ya son las del mongol y no las del
+# italiano: o dice c, la abierta, que es la о del mongol; u dice o, más
+# cerrada, que es lo más cerca que este módulo tiene de la у.
+#
+# ө llega como y y ү como q, cada una con su sonido: ө dice 8 (/ɵ/) y ү dice Y
+# (/ʏ/). у sigue diciendo o, que es lo más cerca de /ʊ/ que hay aquí.
+#
+# Lo que falta: la armonía vocálica sobre las vocales escritas а/о/у, y la
+# reducción de las vocales que no van en la primera sílaba.
+
+rules in it_phone.obj named apply_ital_%s_rules
+a piece runs from 864 to 872
+a word runs from 704 to 712
+
+
+letter a
+  a  says ae where the word passes mnkh_first_vowel_front
+  a  says a
+
+letter b
+  b  says b
+
+letter c
+  c  says C
+
+letter d
+  d  says d
+
+letter e
+  e  says e
+
+letter f
+  f  says f
+
+letter g
+  g at start  says g
+  g  says q
+
+letter h
+  h  says nothing
+
+letter i
+  i  says i
+
+letter j
+  j  says J
+
+letter k
+  k  says k
+
+letter l
+  l  says l
+
+letter m
+  m  says m
+
+letter n
+  n  says n
+
+letter o
+  o  says 8 where the word passes mnkh_first_vowel_front
+  o  says c
+
+letter p
+  p  says p
+
+letter r
+  r  says r
+
+letter s
+  s  says s
+
+letter t
+  t  says t
+
+letter u
+  u  says ue where the word passes mnkh_first_vowel_front
+  u  says o
+
+letter v
+  v  says v
+
+letter w
+  w  says w
+
+letter x
+  x  says h
+
+letter y
+  y  says 8
+
+letter z
+  z  says z
+
+letter q
+  q  says ue

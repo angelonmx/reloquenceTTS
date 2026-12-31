@@ -172,7 +172,10 @@ layout.buildDirectory.set(rootProject.layout.projectDirectory.dir("app/build/$ed
 // 1.1: el finés (`fifi`) y el portugués de Brasil (`ptbr`) se
 // suman a los diez módulos de 1.0. Los dos son módulos completos
 // --reglas, constantes y voces--, no variantes de otro idioma.
-val fullLangs = "lang/enus lang/eses lang/esus lang/engb lang/frfr lang/frca lang/dede lang/itit lang/jajp lang/plpl lang/fifi lang/ptbr"
+// Etapa 1 del mongol: `lang/mnkh` es un módulo experimental que sale del
+// italiano, con reglas, letras y números propios. Va en la edición
+// completa y no en la Lite, que solo lleva los dos españoles.
+val fullLangs = "lang/enus lang/eses lang/esus lang/engb lang/frfr lang/frca lang/dede lang/itit lang/jajp lang/plpl lang/fifi lang/ptbr lang/mnkh"
 val liteLangs = "lang/eses lang/esus"
 val defaultLangs = if (isLite) liteLangs else fullLangs
 val languages = findProperty("evvdroid.langs") as String? ?: defaultLangs
@@ -271,9 +274,16 @@ val buildNative by tasks.registering(Exec::class) {
 	// directory because there are none at the moment, and git does not carry an
 	// empty one.
 	inputs.files(rootProject.fileTree("native/patches"))
+	// The Mongolian module is ours rather than the engine's: it lives in
+	// engine-modules/ and the script lays it into the engine before the tables
+	// are written. It is an input because changing it changes the libraries,
+	// and it is not the engine's own sources, which are deliberately absent
+	// above.
+	inputs.files(rootProject.fileTree("engine-modules"))
 	inputs.file(rootProject.layout.projectDirectory.file("native/android.mk"))
 	inputs.file(rootProject.layout.projectDirectory.file(".gitmodules"))
 	inputs.file(script)
+	inputs.file(rootProject.layout.projectDirectory.file("native/sync-engine-modules.sh"))
 	inputs.file(layout.projectDirectory.file("src/main/cpp/evv_jni.c"))
 	inputs.property("abis", allAbis)
 	inputs.property("rules", rulesForm)

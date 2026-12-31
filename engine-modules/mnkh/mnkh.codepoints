@@ -1,0 +1,88 @@
+# What each of Mongolian's own characters arrives as: the code point a
+# caller writes, and the byte its alphabet knows that character by.
+#
+# Etapa 1: cada letra cirílica llega como la letra latina cuyo sonido
+# italiano ya existe en el módulo, así que el alfabeto no cambia en nada y
+# la conversión de letra a sonido que trae el italiano se encarga. Suena a
+# italiano leyendo cirílico, que es lo que esta etapa promete.
+#
+# Las que se apartan: ө dice o (no hay ɵ), х dice k (no hay /x/ ni /h/),
+# ц dice z, que en italiano es la africada, ч dice c, ш y щ dicen s porque
+# una sola letra no puede pedir el dígrafo sci, y ъ y ь dicen h, que en
+# italiano es muda.
+#
+# Las mayúsculas llegan como su minúscula.
+
+
+0430 61   # а -> a
+0431 62   # б -> b
+0432 76   # в -> v
+0433 67   # г -> g
+0434 64   # д -> d
+0435 65   # е -> e
+0451 6f   # ё -> o
+0436 6a   # ж -> j
+0437 7a   # з -> z
+0438 69   # и -> i
+0439 69   # й -> i
+043a 6b   # к -> k
+043b 6c   # л -> l
+043c 6d   # м -> m
+043d 6e   # н -> n
+043e 6f   # о -> o
+04e9 79   # ө -> y (its own phoneme now)
+043f 70   # п -> p
+0440 72   # р -> r
+0441 73   # с -> s
+0442 74   # т -> t
+0443 75   # у -> u
+04af 75   # ү -> u: digits are read as numbers, every other character is taken
+0444 66   # ф -> f
+0445 78   # х -> x (its own phoneme now)
+0446 7a   # ц -> z
+0447 63   # ч -> c
+0448 73   # ш -> s
+0449 73   # щ -> s
+044a 68   # ъ -> h
+044b 69   # ы -> i
+044c 68   # ь -> h
+044d 65   # э -> e
+044e 75   # ю -> u
+044f 61   # я -> a
+
+# And the capitals, which arrive as their own lowercase.
+0410 61   # А -> a
+0411 62   # Б -> b
+0412 76   # В -> v
+0413 67   # Г -> g
+0414 64   # Д -> d
+0415 65   # Е -> e
+0401 6f   # Ё -> o
+0416 6a   # Ж -> j
+0417 7a   # З -> z
+0418 69   # И -> i
+0419 69   # Й -> i
+041a 6b   # К -> k
+041b 6c   # Л -> l
+041c 6d   # М -> m
+041d 6e   # Н -> n
+041e 6f   # О -> o
+04e8 79   # Ө -> y
+041f 70   # П -> p
+0420 72   # Р -> r
+0421 73   # С -> s
+0422 74   # Т -> t
+0423 75   # У -> u
+04ae 75   # Ү -> u
+0424 66   # Ф -> f
+0425 78   # Х -> x
+0426 7a   # Ц -> z
+0427 63   # Ч -> c
+0428 73   # Ш -> s
+0429 73   # Щ -> s
+042a 68   # Ъ -> h
+042b 69   # Ы -> i
+042c 68   # Ь -> h
+042d 65   # Э -> e
+042e 75   # Ю -> u
+042f 61   # Я -> a
