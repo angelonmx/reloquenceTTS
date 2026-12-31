@@ -13,6 +13,17 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)
 engine="$here/openevv"
 
+# If this build fails after the engine moved, the first thing worth knowing is
+# that it moved. update-engine.sh leaves a note in build/; this is what reads it.
+engine_note() {
+	[ -f "$root/build/engine-update.txt" ] || return 0
+	echo >&2
+	echo "!! the engine was updated in this build:" >&2
+	sed 's/^/!!   /' "$root/build/engine-update.txt" >&2
+	echo "!! a failure that arrived with it is not the same as one that was always there." >&2
+}
+trap engine_note ERR
+
 ABIS=${ABIS:-"arm64-v8a armeabi-v7a x86_64"}
 API=${API:-21}
 RULES=${RULES:-c}
@@ -63,6 +74,13 @@ if [ ! -f "$engine/Makefile" ]; then
 	echo "native/openevv is empty; run: git submodule update --init --recursive" >&2
 	exit 1
 fi
+
+# The engine is somebody else's and his fixes are worth having without going to
+# look for them, so this asks upstream once per build and moves the submodule to
+# what it answers. It says when it moved, and leaves the note the trap above
+# reads. A build with no network carries on with the engine it already has, and
+# ENGINE_UPDATE=0 (or -Pevvdroid.engineUpdate=false) turns the whole thing off.
+bash "$here/update-engine.sh"
 
 # What the engine needs before it is right on this architecture. Each is a bug
 # in openevv rather than a change for Android, and each is written up in its

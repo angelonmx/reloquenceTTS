@@ -32,6 +32,25 @@ Es lo que se copió, no un cambio en el submódulo; los parches de
 `native/patches` dejan el árbol sucio de la misma manera. `git submodule
 status` sigue diciendo el mismo commit.
 
+## El motor se actualiza solo
+
+Antes de compilar, `native/update-engine.sh` le pregunta a upstream una vez y
+mueve el submódulo a lo último que haya (`origin/main`), y después
+`sync-engine-modules.sh` vuelve a poner el módulo encima. Así una corrección de
+Mudb0y llega sin ir a buscarla y el mongol sigue ahí.
+
+- Cuando el motor se mueve lo dice, con el commit de antes y el de ahora.
+- Si la compilación falla después de moverse, el error lo repite: un fallo que
+  llegó con la actualización no es lo mismo que uno que ya estaba.
+- Sin red no se rompe nada: el `fetch` que no puede terminar lo dice y se sigue
+  con el motor que ya está.
+- Se apaga con `ENGINE_UPDATE=0` o con `-Pevvdroid.engineUpdate=false`.
+- El submódulo queda por delante del commit que guarda el repo; para que un
+  clon nuevo lo traiga hay que `git add native/openevv` y commitear el puntero.
+  El script lo avisa cuando pasa.
+
+A mano: `bash native/update-engine.sh`.
+
 ## Reconstruir las tablas
 
 Los `.c` que el motor versiona para cada idioma (`delta_authored`,

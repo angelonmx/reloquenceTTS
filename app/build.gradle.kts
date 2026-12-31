@@ -251,6 +251,14 @@ val updateBaseUrl = (
  */
 val skipNative = (findProperty("evvdroid.skipNative") as String?)?.toBoolean() ?: false
 
+// The engine is somebody else's, and his fixes are worth having without going
+// to look for them: the build asks upstream once and moves the submodule to
+// what it answers before compiling, and our own modules are laid on top after
+// it. On by default. -Pevvdroid.engineUpdate=false builds the engine the
+// submodule already has, and a build with no network does the same by itself:
+// a fetch that cannot finish says so and carries on.
+val engineUpdate = (findProperty("evvdroid.engineUpdate") as String?) ?: "true"
+
 // Release signing, from a keystore.properties the repo does not carry. Without
 // it a clone still builds and the release APK comes out unsigned.
 val keystore = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { where ->
@@ -284,10 +292,14 @@ val buildNative by tasks.registering(Exec::class) {
 	inputs.file(rootProject.layout.projectDirectory.file(".gitmodules"))
 	inputs.file(script)
 	inputs.file(rootProject.layout.projectDirectory.file("native/sync-engine-modules.sh"))
+	inputs.file(rootProject.layout.projectDirectory.file("native/update-engine.sh"))
 	inputs.file(layout.projectDirectory.file("src/main/cpp/evv_jni.c"))
 	inputs.property("abis", allAbis)
 	inputs.property("rules", rulesForm)
 	inputs.property("langs", languages)
+	// Turning the engine update off changes what gets compiled, so it is an
+	// input like the rest.
+	inputs.property("engineUpdate", engineUpdate)
 	// 4.4: la edición va como entrada porque decide los módulos que
 	// se compilan. Sin esto, construir la Lite después de la normal
 	// daría por buena la biblioteca de la normal, que ya trae los
@@ -296,7 +308,9 @@ val buildNative by tasks.registering(Exec::class) {
 	// 5.4: el commit del motor también decide el resultado. Sin esto,
 	// la caché de compilación de GitHub Actions podría reutilizar las
 	// bibliotecas de un commit anterior después de actualizar el
-	// submódulo.
+	// submódulo. Con la actualización automática este valor es el de
+	// antes de moverse, así que la compilación siguiente vuelve a
+	// correr una vez más: de más, nunca de menos.
 	val engineCommit = providers.exec {
 		commandLine("git", "-C", engine.asFile.absolutePath, "rev-parse", "HEAD")
 		isIgnoreExitValue = true
@@ -314,6 +328,7 @@ val buildNative by tasks.registering(Exec::class) {
 	environment("RULES", rulesForm)
 	environment("LANGS", languages)
 	environment("OUT", nativeOut.get().asFile.absolutePath)
+	environment("ENGINE_UPDATE", engineUpdate)
 	doFirst {
 		if (!engine.file("Makefile").asFile.exists()) {
 			throw GradleException("native/openevv is empty. Run: git submodule update --init --recursive")
