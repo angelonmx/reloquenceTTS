@@ -4,7 +4,7 @@
   "edition": "lite",
   "versionName": "1.3.6",
   "versionCode": 1306,
-  "publishedAt": "2026-12-24",
+  "publishedAt": "2027-01-01",
   "minSdk": 23,
   "notes": {
     "es": [
@@ -41,21 +41,21 @@
   "apks": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.6/reloquence-lite-1.3.6-1306-phone-arm64-v8a-release.apk",
-      "sha256": "8cf0471671ac15655cd8bf946ff2210c1e8c8aecbe598716b16b1bdd2a2e0d5e",
-      "size": 7284634
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.4.0/reloquence-lite-1.3.6-1306-phone-arm64-v8a-release.apk",
+      "sha256": "1145347672a5a5c79658970ef502851ba41a0a06ea5bb803c70820bf60661a72",
+      "size": 7285151
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.6/reloquence-lite-1.3.6-1306-phone-armeabi-v7a-release.apk",
-      "sha256": "0ef9c95371328860ae23f91d7792a8aa3fdae1071dfd98889478a1f45e89daed",
-      "size": 6850311
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.4.0/reloquence-lite-1.3.6-1306-phone-armeabi-v7a-release.apk",
+      "sha256": "62016e2387bcd44a614e6aa74e591696131dce938908b21384da80699c7cfaa8",
+      "size": 6850828
     },
     {
       "abi": "universal",
-      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.3.6/reloquence-lite-1.3.6-1306-phone-universal-release.apk",
-      "sha256": "d958a2ba83ad575c4ad6dffd7c037c5841ae151c08977fee7e3a90ba15a51738",
-      "size": 9292930
+      "url": "https://github.com/angelonmx/reloquenceTTS/releases/download/v1.4.0/reloquence-lite-1.3.6-1306-phone-universal-release.apk",
+      "sha256": "9fdce0b5fa7e34842d54f29285892089e2271a113ce40ccfd2a4ee0060d11546",
+      "size": 9293456
     }
   ]
 }
