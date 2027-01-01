@@ -1,0 +1,86 @@
+# Bytes a rule of ours names by address, laid down by tools/rules/consts.py
+# into delta_authored_mnkh.c and recorded in rules/symbols. See the top of
+# that tool for what the bytes are: not ASCII, but one code per character in
+# the alphabet the statement type declares.
+#
+# 6.1's own strings, which the rules lifted out of it in ut_norm.up test
+# against and lay down.
+bytes eti_null         00
+bytes eti_s_e90e6      48
+bytes eti_s_e90e7      47
+bytes eti_s_e90e8      51
+bytes eti_s_e90e9      60
+bytes eti_s_e90ea      49
+bytes eti_s_e90eb      a8
+bytes eti_s_e90ec      ac
+bytes eti_s_e90ed      41
+bytes eti_s_e910c      43
+bytes eti_s_e910e      42
+bytes eti_s_e910f      45
+bytes eti_s_e9110      44
+bytes eti_s_e9111      40
+bytes eti_s_e9112      04
+bytes eti_s_e9113      46
+bytes eti_s_e9114      46 47
+bytes eti_s_e912a      a7
+bytes eti_s_e912b      4c
+bytes eti_s_e912c      ab
+bytes eti_s_e912f      50
+bytes eti_s_e9130      53
+bytes eti_s_e9131      52
+bytes eti_s_e9132      5e
+bytes eti_s_e9133      5f
+bytes eti_s_e9139      48 48
+bytes eti_s_e913b      54
+bytes eti_s_e913c      41 48
+bytes eti_s_e913e      c7
+bytes say_25           71
+bytes fr_a             01
+bytes fr_e             02
+bytes fr_o             04
+bytes fr_q             17
+bytes fr_u             05
+bytes fr_y             1e
+bytes say_1d           1d
+bytes mn_num_2        1d 04 04 18   # хоёр, 4 characters
+bytes mn_num_3        0f 05 18 01 1b   # гурав, 5 characters
+bytes mn_num_4        0d 1e 18 1e 1b   # дөрөв, 5 characters
+bytes mn_num_5        1a 01 1b   # тав, 3 characters
+bytes mn_num_6        1f 05 18 0f 01 01   # зургаа, 6 characters
+bytes mn_num_7        0d 04 13 04 04   # долоо, 5 characters
+bytes mn_num_8        15 01 03 14   # найм, 4 characters
+bytes mn_num_9        02 19   # ес, 2 characters
+bytes mn_num_0        1a 02 0f   # тэг, 3 characters
+bytes mn_num_1        15 02 0f   # нэг, 3 characters
+bytes mn_num_10       01 18 1b 01 15   # арван, 5 characters (used where a unit follows)
+
+bytes mn_num_10a      01 18 01 1b      # арав, 4 characters (ten on its own)
+bytes mn_tens_20      1d 04 18 03 15      # хорин, 5 characters
+bytes mn_num_1sp     48 15 02 0f   # space + нэг, 4 characters
+bytes mn_tens_30      0f 05 0c 03 15   # гучин, 5 characters
+bytes mn_tens_80      15 01 03 15      # наян, 4 characters
+bytes mn_tens_90      02 18 1e 15      # ерэн, 4 characters
+bytes say_0e           0e
+bytes mn_hundred     1f 05 05      # зуу, 3 characters
+bytes mn_t_11    01 18 1b 01 15 15 02 0f   # арваннэг, 8 characters
+bytes mn_t_12    01 18 1b 01 15 48 1d 04 04 18   # арван хоёр, 10 characters
+bytes mn_t_13    01 18 1b 01 15 48 0f 05 18 01 1b   # арван гурав, 11 characters
+bytes mn_t_16    01 18 1b 01 15 1f 05 18 0f 01 01   # арванзургаа, 11 characters
+bytes mn_t_17    01 18 1b 01 15 48 0d 04 13 04 04   # арван долоо, 11 characters
+bytes mn_t_19    01 18 1b 01 15 48 02 19   # арван ес, 8 characters
+bytes mn_tens_40 0d 1e 0c 03 15   # дөчин, 5 characters
+bytes mn_tens_50 1a 01 1b 03 15   # тавин, 5 characters
+bytes mn_tens_60 11 01 18 01 15   # жаран, 5 characters
+bytes mn_tens_70 0d 01 13 01 15   # далан, 5 characters
+bytes mn_tens_80 15 01 03 15   # наян, 4 characters
+bytes mn_thousand    14 1e 15 0f 01   # мянга, 5 characters
+bytes mn_t_14        01 18 1b 01 15 48 0d 1e 18 1e 1b   # арван дөрөв, 11 characters
+bytes mn_t_15        01 18 1b 01 15 1a 01 1b   # арвантав, 8 characters
+bytes mn_t_18        01 18 1b 01 15 48 15 01 03 14   # арван найм, 10 characters
+bytes mn_thousand_m  14 1e 15 0f 01   # мянга (multiplier form), 5 characters
+
+bytes mn_hundred_w   1f 05 05 00   # зуу + terminator, for the ZZinsert_l_1_4 family
+
+bytes mn_thousand_w  14 1e 15 0f 01 00   # мянга + terminator, for the ZZinsert_l_1_6 family
+
+bytes mn_hundred_n   1f 05 05 15   # зуун, the hundred before a unit

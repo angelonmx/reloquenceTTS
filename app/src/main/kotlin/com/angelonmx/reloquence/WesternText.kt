@@ -43,6 +43,19 @@ object WesternText {
 	private const val HIGHEST = 0xFF
 
 	/**
+	 * Las letras que un módulo declara en su `<tag>.codepoints` y que, por
+	 * tanto, el motor sabe convertir él mismo.
+	 *
+	 * Hoy es el alfabeto mongol en cirílico (`lang/mnkh/mnkh.codepoints`):
+	 * 35 letras y sus mayúsculas. Lo que no esté aquí se queda como antes,
+	 * un espacio, que es lo que [fallback] hace con un carácter que el
+	 * motor no puede decir: una letra cirílica fuera del alfabeto mongol
+	 * (і, є, ґ) se calla en vez de llegar como un byte suelto que el motor
+	 * leería como otra letra.
+	 */
+	private const val OWN_LETTERS = "абвгдеёжзийклмнопрстуүфхцчшщъыьэюяө"
+
+	/**
 	 * Los bytes para entregarle al motor, sin un terminador:
 	 * el lado nativo añade uno, y un cero en cualquier lugar
 	 * dentro terminaría el texto temprano, así que no hay
@@ -99,6 +112,47 @@ object WesternText {
 		}
 		return out
 	}
+
+	/**
+	 * [encode] para un idioma que trae sus propias letras y las entrega en
+	 * UTF-8, para que el motor las convierta con la tabla del módulo
+	 * ([OWN_LETTERS]).
+	 *
+	 * Es el mismo recorrido que [encode] -- los símbolos tipográficos a
+	 * palabras, los controles a espacio, los acentos fuera -- con una
+	 * diferencia: lo que sale en UTF-8 no se puede mezclar con bytes
+	 * sueltos, porque el motor convierte el texto entero o no lo toca. Así
+	 * que lo que no es ASCII ni una letra propia se queda en lo que
+	 * [fallback] da, y si eso trae un byte alto se vuelve espacio. Lo que
+	 * vuelve es ASCII y cirílico, y en UTF-8.
+	 */
+	fun encodeKeepingOwn(text: String): ByteArray {
+		val composed = Normalizer.normalize(text, Normalizer.Form.NFC)
+		val flat = StringBuilder(composed.length)
+		var i = 0
+		while (i < composed.length) {
+			val c = composed[i]
+			val plain = PLAIN[c]
+			when {
+				plain != null -> flat.append(plain)
+				c.code == 0 -> flat.append(' ')
+				Character.isISOControl(c) -> flat.append(' ')
+				c.code < 0x80 -> flat.append(c)
+				isOwnLetter(c) -> flat.append(c)
+				else -> {
+					val one = fallback(composed, i)
+					flat.append(if (one.all { it.code < 0x80 }) one else " ")
+				}
+			}
+			i += if (isPairedHighSurrogate(composed, i)) 2 else 1
+		}
+		return flat.toString().toByteArray(Charsets.UTF_8)
+	}
+
+	/** Si [c] es una de las letras que el módulo declara, en cualquiera de
+	 *  sus dos cajas: el cirílico llega en mayúscula y en minúscula. */
+	private fun isOwnLetter(c: Char): Boolean =
+		c in OWN_LETTERS || c.lowercaseChar() in OWN_LETTERS
 
 	/** Un surrogate alto que sí lleva su bajo detrás, o sea un
 	 *  carácter de más de un byte. */

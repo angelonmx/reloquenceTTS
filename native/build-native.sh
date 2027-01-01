@@ -13,6 +13,17 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)
 engine="$here/openevv"
 
+# If this build fails after the engine moved, the first thing worth knowing is
+# that it moved. update-engine.sh leaves a note in build/; this is what reads it.
+engine_note() {
+	[ -f "$root/build/engine-update.txt" ] || return 0
+	echo >&2
+	echo "!! the engine was updated in this build:" >&2
+	sed 's/^/!!   /' "$root/build/engine-update.txt" >&2
+	echo "!! a failure that arrived with it is not the same as one that was always there." >&2
+}
+trap engine_note ERR
+
 ABIS=${ABIS:-"arm64-v8a armeabi-v7a x86_64"}
 API=${API:-21}
 RULES=${RULES:-c}
@@ -64,6 +75,13 @@ if [ ! -f "$engine/Makefile" ]; then
 	exit 1
 fi
 
+# The engine is somebody else's and his fixes are worth having without going to
+# look for them, so this asks upstream once per build and moves the submodule to
+# what it answers. It says when it moved, and leaves the note the trap above
+# reads. A build with no network carries on with the engine it already has, and
+# ENGINE_UPDATE=0 (or -Pevvdroid.engineUpdate=false) turns the whole thing off.
+bash "$here/update-engine.sh"
+
 # What the engine needs before it is right on this architecture. Each is a bug
 # in openevv rather than a change for Android, and each is written up in its
 # own file; the submodule stays as upstream left it.
@@ -82,6 +100,21 @@ for patch in "$here"/patches/*.patch; do
 		exit 1
 	fi
 	echo "applied $(basename "$patch")"
+done
+
+# The engine's own language modules come from upstream and stay there. A module
+# that is ours -- the Mongolian one, so far -- lives in engine-modules/ here and
+# is laid into the engine by its own script, the way the patches above are.
+#
+# Only the modules this build actually compiles are laid down: the Lite edition
+# carries neither this one nor any other, and copying it there would be work
+# with nothing to show for it.
+for d in "$root"/engine-modules/*/; do
+	[ -d "$d" ] || continue
+	tag=$(basename "$d")
+	case " $LANGS " in
+		*" lang/$tag "*) bash "$here/sync-engine-modules.sh" "lang/$tag" ;;
+	esac
 done
 
 # Every directory the engine's headers sit in, the same set its Makefile builds

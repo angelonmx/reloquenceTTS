@@ -237,7 +237,11 @@ object Eci {
 		0x00070000 to Triple("por", "BRA", ""),
 		0x00080000 to Triple("jpn", "JPN", ""),
 		0x00090000 to Triple("fin", "FIN", ""),
-		0x00110000 to Triple("pol", "POL", "")
+		0x00110000 to Triple("pol", "POL", ""),
+		// Etapa 1 del mongol: familia doce, 0x0C0000. Libre de las que usó
+		// IBM (1 a 5 y 8) y de las cuatro que el romanizador se queda (6,
+		// 10, 11 y 16). Ver lang/mnkh/NOTES.md.
+		0x000C0000 to Triple("mon", "MNG", "")
 	)
 
 	/**
@@ -263,23 +267,50 @@ object Eci {
 	 */
 	private val SHIFT_JIS = setOf(0x00080000)
 
+	/**
+	 * Los idiomas cuyas letras propias no están en el juego occidental y
+	 * que el motor sabe leer por sí mismo.
+	 *
+	 * El mongol llega en cirílico, que en UTF-8 son dos bytes por letra, y
+	 * el motor lee un byte por carácter. `lang/mnkh/mnkh.codepoints` dice a
+	 * qué byte llega cada letra cirílica, y el motor lo aplica él mismo
+	 * sobre el texto UTF-8 cuando el módulo declara caracteres propios
+	 * (`utf8ToWestern`, en src/eci/synth/eci_synthtext.c). Así que aquí lo
+	 * único que hay que hacer es no romper el cirílico antes de
+	 * entregarlo: [WesternText] lo dejaría en un espacio por letra.
+	 *
+	 * Es la etapa 1: el módulo dice qué suena cada letra, y el cirílico
+	 * llega entero. Una letra que el módulo no declare se calla en vez de
+	 * llegar como un byte suelto que el motor leería como otra cosa.
+	 */
+	private val OWN_CODEPOINTS = setOf(0x000C0000)
+
 	/** Si el motor de este idioma lee un juego de caracteres propio.
 	 *
 	 * Lo que decide es cuál de los dos hay que usar, y está en
 	 * [encode]. Va aparte porque [EvvEngine.speak] lo pregunta por
 	 * cada trozo y no tiene que pagar el precio de codificar para
 	 * averiguarlo. */
-	fun needsItsOwnCodeSet(language: Int): Boolean =
-		language and UNICODE_CODE_SET.inv() in SHIFT_JIS
+	fun needsItsOwnCodeSet(language: Int): Boolean {
+		val base = language and UNICODE_CODE_SET.inv()
+		return base in SHIFT_JIS || base in OWN_CODEPOINTS
+	}
 
 	/** El texto de este idioma, en los bytes que su motor lee. */
 	fun encode(text: String, language: Int): ByteArray {
-		if (!needsItsOwnCodeSet(language)) {
+		val base = language and UNICODE_CODE_SET.inv()
+		return when {
+			base in SHIFT_JIS -> SHIFT_JIS_ENCODER.encode(latinise(text))
+			// Etapa 1 del mongol: las letras propias viajan en UTF-8 y el
+			// motor las convierte con la tabla del módulo. Lo que la app
+			// traduce a palabras o a ASCII sigue pasando por
+			// [WesternText], que es lo que deja el texto en lo que el
+			// motor lee.
+			base in OWN_CODEPOINTS -> WesternText.encodeKeepingOwn(text)
 			// El resto de idiomas leen el byte tal cual, y el texto de
 			// Android es UTF-8.
-			return text.toByteArray(Charsets.UTF_8)
+			else -> text.toByteArray(Charsets.UTF_8)
 		}
-		return SHIFT_JIS_ENCODER.encode(latinise(text))
 	}
 
 	/**
@@ -359,7 +390,8 @@ object Eci {
 		0x00070000 to "pt-BR",
 		0x00080000 to "ja-JP",
 		0x00090000 to "fi-FI",
-		0x00110000 to "pl-PL"
+		0x00110000 to "pl-PL",
+		0x000C0000 to "mn-MN"
 	)
 
 	/** El módulo de español latinoamericano. */
@@ -454,7 +486,7 @@ object Eci {
 		"es-ES" to "ESP", "es-419" to "419",
 		"fr-FR" to "FRA", "fr-CA" to "CAN",
 		"de-DE" to "DEU", "it-IT" to "ITA", "ja-JP" to "JPN",
-		"pt-BR" to "BRA", "fi-FI" to "FIN"
+		"pt-BR" to "BRA", "fi-FI" to "FIN", "mn-MN" to "MNG"
 	)
 
 	fun tagCountry(tag: String): String? = TAG_COUNTRY[tag]
@@ -571,7 +603,10 @@ object Eci {
 		0x00020000 to "Español (España)",
 		0x00020001 to "Español (Latinoamérica)",
 		0x00070000 to "Portugués (Brasil)",
-		0x00090000 to "Finés (Finlandia)"
+		0x00090000 to "Finés (Finlandia)",
+		// El nombre del sistema para el mongol depende del idioma del
+		// aparato; este no.
+		0x000C0000 to "Mongol (Mongolia)"
 	)
 
 	/** Nombre del idioma para mostrar. */
